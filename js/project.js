@@ -45,12 +45,12 @@ document.getElementById('case').innerHTML = `
     ${p.hideTags ? '' : `<div><dt>Tags</dt><dd>${p.tags.join(', ')}</dd></div>`}
     ${p.skills ? `<div class="wide"><dt>Skills</dt><dd>${p.skills.join(' · ')}</dd></div>` : ''}
     ${p.tools ? `<div class="wide"><dt>Tools</dt><dd>${p.tools.join(' · ')}</dd></div>` : ''}
-    ${p.link ? `<div><dt>Live</dt><dd><a href="${p.link}" target="_blank" rel="noopener">Open ↗</a></dd></div>` : ''}
+    ${p.link ? `<div><dt>Live</dt><dd><a class="case__live" href="${p.link}" target="_blank" rel="noopener">View the final website ↗</a></dd></div>` : ''}
   </dl>
   ${p.gallery
     ? `${p.heroTop ? `<figure class="case__heroimg"><img src="${p.hero}" alt="${p.heroAlt || p.title}">${p.heroCaption ? `<figcaption>${fmt(p.heroCaption)}</figcaption>` : ''}</figure>` : ''}<div class="case__gallery${p.gallery.some(g => g.half) ? ' case__gallery--pairs' : ''}">${p.gallery.map(g => `
     ${g.essay ? `<article class="case__essay"><h3>${g.essay.title}</h3>${g.essay.body.map(t => `<p>${fmt(t)}</p>`).join('')}${g.essay.refs ? `<h4>References</h4><ol>${g.essay.refs.map(r => `<li>${r}</li>`).join('')}</ol>` : ''}</article>` : `
-    <figure class="case__viz${g.half ? ' case__viz--half' : ''}">${g.label ? `<h3>${g.label}</h3>` : ''}${g.img ? `<a href="${g.img}" target="_blank" rel="noopener" title="Open full size"><img src="${g.img}" alt="${g.title}" loading="lazy"></a>` : `<iframe src="${g.src}" title="${g.title}" loading="eager"></iframe>`}${g.cap ? `<figcaption>${g.kicker ? `<span>${g.kicker}</span>` : ''}${fmt(g.cap)}</figcaption>` : ''}</figure>`}`).join('')}
+    <figure class="case__viz${g.half ? ' case__viz--half' : ''}${g.join ? ' case__viz--join' : ''}">${g.label ? `<h3>${g.label}</h3>` : ''}${g.img ? `<a href="${g.img}" target="_blank" rel="noopener" title="Open full size"><img src="${g.img}" alt="${g.title}" loading="lazy"></a>` : `<iframe src="${g.src}" title="${g.title}" loading="eager"></iframe>`}${g.cap ? `<figcaption>${g.kicker ? `<span>${g.kicker}</span>` : ''}${fmt(g.cap)}</figcaption>` : ''}</figure>`}`).join('')}
   </div>`
     : p.heroEmbed
     ? `<figure class="case__hero case__hero--embed"><iframe src="${p.heroEmbed}" title="${p.title}, interactive" loading="eager"></iframe></figure>`

@@ -15,7 +15,7 @@ const row = p => `
         <span class="index__num">${String(++n).padStart(2, '0')}</span>
         <span class="index__title">${p.title}</span>
         <span class="index__line">${p.oneLiner}</span>
-        <span class="index__meta">${p.tags.slice(0, 2).join(' · ')}<br>${p.year}</span>
+        <span class="index__meta">${(p.listTags || p.tags.slice(0, 2)).join(' · ')}<br>${p.year}</span>
       </a>
     </li>`;
 

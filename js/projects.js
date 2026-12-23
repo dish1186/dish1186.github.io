@@ -13,7 +13,7 @@ export const projects = [
     duration: 'One-week sprint, Sept 2026',
     tags: ['systems mapping', 'speculative design', 'information design'],   // still used on the home list
     hideTags: true,
-    skills: ['Research', 'Systems mapping', 'Speculative design', 'Information design', 'Illustration', 'Writing'],
+    skills: ['Design research', 'Systems mapping', 'Speculative design', 'Information design', 'Illustration', 'Writing'],
     tools: ['Figma'],
     oneLiner: 'A speculative civic interface that makes the water, health and land costs of data centers physically tangible.',
     hero: 'assets/projects/polycene/hero.jpg',   // home-list image
@@ -54,23 +54,28 @@ export const projects = [
     id: 'moving-normal',
     title: 'Boiling Frogs',
     year: '2026',
-    context: 'Harvard MDE · Studio I, Project 2: AI-Augmented Storytelling with Data',
-    role: 'Visual direction and spec; data pipeline and AI auditing; scroll-story build',
-    duration: '4 weeks, jury Oct 7, 2026 · with Gina Hollenbach',
-    tags: ['data storytelling', 'scrollytelling', 'D3', 'AI auditing'],   // still used on the home list
+    context: 'Harvard MDE Studio Project',
+    duration: 'Fall 2026',
+    tags: ['data viz', 'scrollytelling', 'D3', 'AI auditing'],   // still used on the home list
+    listTags: ['UI/UX', 'data viz', 'scrollytelling'],
     hideTags: true,
-    skills: ['Data storytelling', 'Scrollytelling', 'Interaction design', 'Information design', 'Sentiment analysis', 'AI auditing'],
-    tools: ['D3.js', 'GSAP ScrollTrigger', 'JavaScript', 'Python', 'OpenAQ', 'Reddit (Arctic Shift)'],
-    oneLiner: 'A scroll story asking whether people react to bad air because it’s harmful, or because it’s unusual: nine U.S. cities, their worst week of air, and what they said about it on Reddit.',
+    skills: ['Interactive visualization', 'Scrollytelling', 'Web scraping', 'API data collection', 'Data cleaning', 'Data integration', 'NLP', 'Sentiment analysis', 'LLM evaluation'],
+    tools: ['Python', 'pandas', 'D3.js', 'JavaScript', 'HTML', 'CSS', 'GitHub', 'Claude'],
+    oneLiner: 'A scroll story asking whether people react to bad air because it’s harmful, or because it’s unusual.',
     hero: 'assets/projects/moving-normal/hero.jpg',   // home-list image
     link: 'https://dish1186.github.io/studio-dataviz/',
     // overview screen: the visualizations and interactions, as screen recordings
     gallery: [
-      { title: 'San Francisco air fence', label: 'Ten years of San Francisco air, raised into fences', src: 'work/boiling-frogs/fence.html?v=20261223a', kicker: 'Form study · San Francisco, 2016–Sep 2026', cap: 'Before the city study, a form study after the USGS fence diagrams. Each wall stacks four strata: PM2.5 from the sensors, haze you can see, the share of local news about air, and air-purifier searches. Days that were unusual for San Francisco push up through the layers. Switch the grid, drag to rotate, hover for any day.' },
-      { title: 'Tone stars, two cities side by side', label: 'How each city’s air talk leaned', src: 'work/boiling-frogs/bf/stars.html?v=20261223a', kicker: 'Sentiment · tone stars', cap: 'Each star is one city’s air talk in its worst week, split into four tones. Left of the red line is reacting, right is living with it. Bakersfield’s unhealthy air drew mostly enduring; Indianapolis, with rarer bad air, reacted. Pick any two cities, then click a tone to read the comments.' },
-      { title: 'How people talked: ridgelines', label: 'How people talked', src: 'work/boiling-frogs/bf/viz.html?part=dens&v=20261223a', kicker: 'Ridgelines', cap: 'One hill per city, from alarm to normalizing, ordered by bad-air days a year.' },
-      { title: 'What people said: trembling quotes', label: 'What people said', src: 'work/boiling-frogs/bf/viz.html?part=quotes&v=20261223a', kicker: 'Trembling quotes', cap: 'Quotes shake harder the closer they sit to alarm. Re-sort the cities, filter to one, or tune the motion.' },
-      { title: 'The words they chose: word cloud', label: 'The words they chose', src: 'work/boiling-frogs/bf/viz.html?part=cloud&v=20261223a', kicker: 'Filterable word cloud', cap: 'Each word once, sized by use and coloured by the tone that used it most. Filter by body and health, protection or visibility. All three charts use the 337 hand-coded comments.' },
+      { essay: { title: 'About the project', body: [
+        'Do people react to bad air because it’s harmful, or because it’s unusual for where they live? Boiling Frogs looks at nine U.S. cities. Some, like Bakersfield, live with polluted air most of the year; others, like Indianapolis, rarely see it. The question is whether the second group reacts more strongly to a single bad week.',
+        'I co-designed and built the interactive scroll story, wrote the pipeline that gathers and combines ten years of air, news, search, and Reddit data, and ran and hand-checked the sentiment analysis.',
+        'The charts below are the interactive pieces of the final story.',
+      ] } },
+      { title: 'San Francisco air fence', label: 'San Francisco air, 2016–2026: what environmental sensors measured against what people saw, read and searched', src: 'work/boiling-frogs/fence.html?v=20261223d', kicker: 'San Francisco, 2016–Sep 2026', cap: 'This interactive visualizes PM2.5 levels from air sensors (OpenAQ), how hazy the sky looked (METAR airport visibility reports), the share of local news about air quality (Media Cloud), and searches for air purifiers (Google Trends). I made this early form exploration to get a feel for the combined data before designing the final charts.' },
+      { title: 'Tone stars, two cities side by side', label: 'Cities used to bad air quality talked about it differently from cities that aren’t', src: 'work/boiling-frogs/bf/stars.html?v=20261223h' },
+      { title: 'How people talked: ridgelines', join: true, src: 'work/boiling-frogs/bf/viz.html?part=dens&v=20261223c' },
+      { title: 'What people said: trembling quotes', label: 'Real Reddit comments from each city, colored by tone', src: 'work/boiling-frogs/bf/viz.html?part=quotes&v=20261223d' },
+      { title: 'The words they chose: word cloud', label: 'The words behind the tones, further grouped', src: 'work/boiling-frogs/bf/viz.html?part=cloud&v=20261223c' },
     ],
     ctas: [
       { href: 'https://dish1186.github.io/studio-dataviz/', label: 'Open the live story' },
@@ -100,8 +105,8 @@ export const projects = [
     ],
     tags: ['physical computing', 'haptics', 'ESP32', 'data pipeline'],   // still used on the home list
     hideTags: true,
-    skills: ['Speculative design', 'Worldbuilding', 'Industrial design / CAD', 'Soft materials / felting', 'Electronics', 'Embedded firmware', 'Haptic design', 'Field testing & calibration', 'Data analysis'],
-    tools: ['XIAO ESP32S3', 'DRV2605L + LRAs', 'TCA9548A', 'WLED', 'Peltier', 'Supabase', 'HapticGen'],
+    skills: ['Industrial design', 'CAD', 'Electronics', 'Embedded systems', 'Haptics', 'Prototyping', 'User testing', 'Data analysis'],
+    tools: ['ESP32', 'Supabase'],
     oneLiner: 'A sensory archive that records how a day outdoors feels, then plays it back through a felt haptic pebble, a glowing base and a web archive.',
     hero: 'assets/projects/orbit/hero.jpg',   // home-list image
     gallery: [
@@ -153,8 +158,8 @@ export const projects = [
     ],
     tags: ['e-textiles', 'TinyML', 'p5.js', 'GLSL'],   // still used on the home list
     hideTags: true,
-    skills: ['E-textiles', 'Hand weaving', 'Electronics', 'TinyML / gesture classification', 'Embedded firmware', 'Generative visuals', 'Creative coding', 'Business model'],
-    tools: ['Feather ESP32 V2', 'MXC400x accelerometer', 'Capacitive copper-silk yarn', 'Hand loom', 'p5.js', 'GLSL', 'Web Serial'],
+    skills: ['E-textiles', 'Hand weaving', 'Electronics', 'Embedded systems', 'Machine learning (TinyML)', 'Creative coding', 'Interactive visualization'],
+    tools: ['ESP32', 'JavaScript', 'p5.js', 'GLSL'],
     oneLiner: 'A hand-woven sensing-fiber wrist sleeve whose on-wrist neural net turns crowd movement into live generative visuals.',
     hero: 'assets/projects/crowd-signal/hero.jpg',   // home-list image
     gallery: [
@@ -184,7 +189,7 @@ export const projects = [
     duration: 'Fall 2026 · semester-long team project',
     tags: ['UI', 'product', 'AI', 'civic'],   // still used on the home list
     hideTags: true,
-    skills: ['UI design', 'Interaction design', 'Visual language', 'Motion and animated demo', 'Illustration', 'UX research'],
+    skills: ['UI design', 'Interaction design', 'UX research', 'Prototyping', 'Motion design', 'Illustration'],
     oneLiner: 'A tabletop device and phone app that help parents follow and speak up in IEP meetings. MARA listens and suggests; the parent decides.',
     hero: 'assets/projects/mara/render.png',
     heroTop: true,   // show the hero above the gallery
@@ -228,7 +233,7 @@ export const projects = [
     duration: 'Fall 2026 · concept and clickable prototype, not yet tested with clinicians',
     tags: ['UX', 'healthcare', 'research'],   // still used on the home list
     hideTags: true,
-    skills: ['UX research', 'Information architecture', 'Form and flow design', 'Data visualization', 'Prototyping'],
+    skills: ['UX research', 'Information architecture', 'User flows', 'Data visualization', 'Prototyping'],
     oneLiner: 'A shared database concept that lets clinicians log ulnar nerve repair cases so electrical stimulation studies can finally be compared.',
     hero: 'assets/projects/estim-database/hero.jpg',   // home-list image
     // overview screen: the 13-screen prototype, as screen recordings (all numbers are simulated)
@@ -262,8 +267,8 @@ export const projects = [
     ],
     tags: ['web design', 'brand', 'front-end'],   // still used on the home list
     hideTags: true,
-    skills: ['Web design', 'Visual identity', 'Interaction design', 'Front-end development', 'Copywriting'],
-    tools: ['HTML', 'CSS', 'JavaScript'],
+    skills: ['Web design', 'Front-end development', 'Branding', 'Copywriting'],
+    tools: ['HTML', 'CSS', 'JavaScript', 'GitHub'],
     oneLiner: 'A one-page site for a distance-running coach: a pixel-art relay hero, his PRs as proof, and an intake form that books a free consult.',
     hero: 'assets/projects/xcoaching/hero.jpg',   // home-list image
     gallery: [
@@ -281,9 +286,9 @@ export const projects = [
     duration: 'Fall 2026 · Personal project',
     tags: ['market research', 'data viz', 'NLP', 'running'],   // still used on the home list
     hideTags: true,
-    skills: ['Market research', 'Web scraping', 'Data cleaning & anonymization', 'NLP / topic modeling', 'AI-assisted qualitative coding', 'Interactive data visualization', 'Information design'],
-    tools: ['Python', 'pandas', 'sentence-transformers', 'BERTopic', 'UMAP', 'HDBSCAN', 'Canvas', 'JavaScript'],
-    oneLiner: 'What runners talk about, how they measure effort, and what gets in the way. From 64,107 forum messages.',
+    skills: ['Market research', 'Web scraping', 'Data cleaning', 'NLP', 'Topic modeling', 'Interactive visualization'],
+    tools: ['Python', 'pandas', 'JavaScript', 'HTML'],
+    oneLiner: 'Using data visualization for market research on running technology.',
     hero: 'assets/projects/runner-map/hero.jpg',   // home-list image
     // overview screen: the finished visualizations only; the story lives in work/runner-map/story.html
     gallery: [
@@ -306,7 +311,7 @@ export const projects = [
     duration: '2025 · material speculation',
     tags: ['material speculation', 'somatic object'],   // still used on the home list
     hideTags: true,
-    skills: ['Material speculation', 'Somatic design', '3D modeling', 'Illustration'],
+    skills: ['Material research', 'Speculative design', '3D modeling', 'Illustration'],
     oneLiner: 'Multi-sensory grounding objects whose material shifts with use, mirroring the nervous system’s own settling.',
     hero: 'assets/projects/tangent/group.jpg',
     gallery: [
@@ -324,7 +329,7 @@ export const projects = [
     duration: '2022 · working prototype',
     tags: ['medical engineering', 'women’s health'],   // still used on the home list
     hideTags: true,
-    skills: ['Medical engineering', 'Clinical research', 'CAD', '3D printing', 'Silicone mold fabrication', 'Bench testing', 'Animal, rheological and slip testing', 'Regulatory research', 'Project management', 'Digital and physical prototyping'],
+    skills: ['Medical device design', 'CAD', '3D printing', 'Silicone molding', 'Mechanical testing', 'Animal testing', 'Regulatory research', 'Prototyping', 'Project management'],
     oneLiner: 'A non-invasive, adjustable cervical support for short cervixes, as an alternative to surgical intervention.',
     hero: 'assets/projects/cervicinch/hero.jpg',
     gallery: [
@@ -351,7 +356,7 @@ export const projects = [
     duration: '2021 · conceptual design',
     tags: ['neuro-inclusive design', 'soft wearable'],   // still used on the home list
     hideTags: true,
-    skills: ['Neuro-inclusive design', 'Soft wearables', 'Somatic research', 'Pneumatic system design', 'Electronics design', 'Stakeholder interviews', 'Illustration', 'Project management'],
+    skills: ['Wearable design', 'Pneumatic systems', 'Electronics design', 'User research', 'Illustration', 'Project management'],
     oneLiner: 'A programmable deep-pressure sweater for children with autism, giving consistent sensory support in the classroom.',
     hero: 'assets/projects/wiredhug/group.jpg',
     gallery: [
@@ -381,7 +386,7 @@ export const projects = [
     duration: '2021 · conceptual design, device and app',
     tags: ['emotional interaction', 'modular design', 'UI/UX'],   // still used on the home list
     hideTags: true,
-    skills: ['Industrial design', 'Emotional interaction', 'Modular design', 'CAD / rendering', 'User research', 'UI/UX', 'Illustration'],
+    skills: ['Industrial design', 'CAD', 'Rendering', 'UI/UX design', 'User research', 'Illustration'],
     oneLiner: 'A modular UV detector and companion app that use form, interaction and a playful illustrated language to make sun care approachable.',
     hero: 'assets/projects/solex/group.jpg',
     gallery: [

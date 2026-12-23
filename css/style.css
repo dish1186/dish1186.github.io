@@ -249,3 +249,10 @@ img { max-width: 100%; display: block; }
 .contact .labels--footer { margin-top: 48px; padding-left: 0; padding-right: 0; }
 @media (max-width: 900px) { .about__grid { grid-template-columns: 1fr; gap: 40px; } }
 .contact { padding-bottom: 12vh; }
+
+/* "Live" fact: a filled button to the finished site */
+.case__facts a.case__live { display: inline-block; margin-top: 2px; font: 700 12px/1 var(--mono); color: var(--paper); background: var(--ink); border: 1px solid var(--ink); padding: 13px 18px; text-decoration: none; white-space: nowrap; }
+.case__facts a.case__live:hover { background: transparent; color: var(--ink); }
+
+/* a chart that continues the one above it: no title, no gap, one panel */
+.case__viz--join { margin-top: -64px; }

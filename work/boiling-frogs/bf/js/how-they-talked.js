@@ -406,7 +406,7 @@ function drawQuotes(ctx){
    const x=X(u)+off+gauss(r)*5*SP*(1-.5*j),y=cy+gauss(r)*24*SP*(1-.6*j);
    /* quotes Dish and Gina flagged as interesting: larger, fuller and stronger, drawn on top */
    const big=st.qflag&&q.f,nw=big?15:4,words=q.t.split(" "),short=words.length>nw?words.slice(0,nw).join(" ")+"…":q.t;
-   const TONE=st.qcol==="tone",fs=(big?10+1.2*r():4.6+4.2*r()**2)*ZS,el_=tx(textG,{class:"q",x:0,y:0,"text-anchor":"middle","font-size":fs.toFixed(1),style:`font-family:${HEL}`,
+   const TONE=st.qcol==="tone",fs=(big?10+1.2*r():4.6+4.2*r()**2)*ZS,el_=tx(textG,{class:"q","data-b":b,x:0,y:0,"text-anchor":"middle","font-size":fs.toFixed(1),style:`font-family:${HEL}`,
     fill:TONE?toneBold(b):INK,"fill-opacity":big?.95:((TONE?.6:.32)+.4*r()).toFixed(2),"font-weight":big||TONE?600:400,transform:`translate(${x.toFixed(1)},${y.toFixed(1)})`},short);
    /* flagged quotes wrap onto short lines (6 words each) so they read as small blocks */
    if(big){el_.textContent="";const ws=short.split(" ");for(let k=0;k<ws.length;k+=6){const ts=document.createElementNS(NS,"tspan");ts.setAttribute("x",0);ts.setAttribute("dy",k?"1.1em":`${-(Math.ceil(ws.length/6)-1)*.55}em`);ts.textContent=ws.slice(k,k+6).join(" ");el_.appendChild(ts)}}
@@ -462,7 +462,7 @@ function drawQuotes(ctx){
  nameG.style.pointerEvents="none";glowG.style.pointerEvents="none";
  nodes.forEach(n=>{const bb=n.el.getBBox();n.bx=bb.x;n.by=bb.y;n.bw=bb.width;n.bh=bb.height;n.px=n.x;n.py=n.y});
  const pick=(e)=>{const m=svg.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());let best=null,bd=1e9;
-  for(const n of nodes){if(n.cat<0&&n.k>.5)continue;const x0=n.px+n.bx-3,y0=n.py+n.by-3;if(p.x>=x0&&p.x<=x0+n.bw+6&&p.y>=y0&&p.y<=y0+n.bh+6){const d=Math.hypot(p.x-(n.px+n.bx+n.bw/2),(p.y-(n.py+n.by+n.bh/2))*2);if(d<bd){bd=d;best=n}}}
+  for(const n of nodes){if(n.cat<0&&n.k>.5)continue;if(svg.dataset.off&&svg.dataset.off.includes(n.el.getAttribute("data-b")))continue;const x0=n.px+n.bx-3,y0=n.py+n.by-3;if(p.x>=x0&&p.x<=x0+n.bw+6&&p.y>=y0&&p.y<=y0+n.bh+6){const d=Math.hypot(p.x-(n.px+n.bx+n.bw/2),(p.y-(n.py+n.by+n.bh/2))*2);if(d<bd){bd=d;best=n}}}
   return best};
  let hotN=null;
  const clear=()=>{if(hotN){hotN.hot=false;hotN.el.classList.remove("hot");hotN=null}card.hidden=true};

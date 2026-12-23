@@ -16,9 +16,28 @@ body{overflow-x:clip}
 .book{padding-block:8px 8px}
 .ht .plate{margin:0;padding-block:8px}
 .ht .plate-head,.ht h2{display:none}
+html.p-dens #how-talked .plate[aria-labelledby="h-dens"]>.lede,
+html.p-dens #how-talked .plate[aria-labelledby="h-dens"]>.fig-cap,
+html.p-dens #d-svg circle[r="5"],
+#how-talked .grp:has(#q-ord),
+#how-talked .grp:has(#c-ord),
+html.p-cloud #how-talked .plate[aria-labelledby="h-c"]>.lede,
+html.p-quotes #how-talked .plate[aria-labelledby="h-q"]>.lede,
+html.p-quotes #how-talked .plate[aria-labelledby="h-q"]>.q-note,
 html.p-dens .ht>.plate:not([aria-labelledby="h-dens"]),
 html.p-quotes .ht>.plate:not([aria-labelledby="h-q"]),
 html.p-cloud .ht>.plate:not([aria-labelledby="h-c"]){display:none}
+
+/* quotes legend: click a tone to hide or show its quotes */
+#q-key>span{cursor:pointer;user-select:none;transition:opacity .2s}
+#q-key>span:hover{text-decoration:underline;text-underline-offset:4px}
+#q-key>span.off{opacity:.3}
+#q-key>span.off i{background:transparent!important;box-shadow:inset 0 0 0 1.5px currentColor}
+#q-svg text.q{transition:opacity .3s}
+#q-svg[data-off*="0"] text.q[data-b="0"]{opacity:0}
+#q-svg[data-off*="1"] text.q[data-b="1"]{opacity:0}
+#q-svg[data-off*="2"] text.q[data-b="2"]{opacity:0}
+#q-svg[data-off*="3"] text.q[data-b="3"]{opacity:0}
 </style>
 <script>document.documentElement.classList.add('p-'+(new URLSearchParams(location.search).get('part')||'dens'))</script>
 </head>
@@ -75,6 +94,14 @@ html.p-cloud .ht>.plate:not([aria-labelledby="h-c"]){display:none}
 <script>
 if(parent!==window){const tell=()=>parent.postMessage({runnerEmbedHeight:Math.ceil(document.querySelector('.book').getBoundingClientRect().height)},"*");
   new ResizeObserver(tell).observe(document.body);addEventListener("load",tell);}
+</script>
+<script>
+(()=>{const key=document.getElementById('q-key'),svg=document.getElementById('q-svg');if(!key||!svg)return;const off=new Set();
+const paint=()=>{[...key.children].forEach((s,i)=>{s.classList.toggle('off',off.has(i));s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('aria-pressed',!off.has(i))});svg.dataset.off=[...off].join('');};
+const flip=el=>{const i=[...key.children].indexOf(el);if(i<0)return;off.has(i)?off.delete(i):off.add(i);if(off.size===4)off.clear();paint();};
+key.addEventListener('click',e=>{const s=e.target.closest('#q-key>span');if(s)flip(s)});
+key.addEventListener('keydown',e=>{const s=e.target.closest('#q-key>span');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(s)}});
+new MutationObserver(paint).observe(key,{childList:true});paint();})();
 </script>
 </body>
 </html>
