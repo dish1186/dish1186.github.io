@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boiling Frog · how people talked</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Reddit+Sans:wght@400;500;600&family=Jost:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/00-host-reset.css">
+<link rel="stylesheet" href="css/01-layout.css">
+<link rel="stylesheet" href="css/02-type-roles.css">
+<link rel="stylesheet" href="css/04-how-they-talked.css">
+<link rel="stylesheet" href="css/05-how-they-talked-brand.css">
+<style>
+html,body{overflow:hidden}
+body{overflow-x:clip}
+.book{padding-block:8px 8px}
+.ht .plate{margin:0;padding-block:8px}
+.ht .plate-head,.ht h2{display:none}
+html.p-dens .ht>.plate:not([aria-labelledby="h-dens"]),
+html.p-quotes .ht>.plate:not([aria-labelledby="h-q"]),
+html.p-cloud .ht>.plate:not([aria-labelledby="h-c"]){display:none}
+</style>
+<script>document.documentElement.classList.add('p-'+(new URLSearchParams(location.search).get('part')||'dens'))</script>
+</head>
+<body>
+<div class="book">
+  <div class="ht" id="how-talked">
+  <section class="plate" aria-labelledby="h-dens">
+    <div class="plate-head"><span class="t">How people talked</span></div>
+    <h2 id="h-dens">Each city's response,<br><span class="nw">from reacting to learning to live with it.</span></h2>
+    <p class="lede">Each hill is one city's air comments in its worst-air week. The higher and deeper the color, the more comments sat there. The dot marks each city's peak.</p>
+    <div class="rows-wrap"><svg id="d-svg" role="img" aria-label="Density of air comments by tone group for nine cities"></svg></div>
+    <p class="fig-cap">Cities are ordered by bad-air days a year. All nine share one scale. The red line splits reacting (Alarm, Adjusting) from living with it (Enduring, Normalizing). <span id="src-note"></span></p>
+  </section>
+
+  <section class="plate" aria-labelledby="h-q">
+    <div class="plate-head"><span class="t">What people said</span></div>
+    <h2 id="h-q">The comments, from alarm to normalizing</h2>
+    <p class="lede">Quotes lean toward their tone; the closer to Alarm, the more they tremble. Hover any quote to read it.</p>
+    <div class="side">
+    <div class="ctl site" role="group" aria-label="Adjust this plate"><div class="grp"><label class="gh" for="q-ord">Order</label><span class="dd"><select id="q-ord"><option value="bad">Most bad-air days</option><option value="rise">Most extra talk</option><option value="pm">Worst PM2.5</option><option value="ratio">Most unusual week</option><option value="alarm">Most alarm</option><option value="react">Most reacting</option><option value="living">Most living with it</option><option value="peak">Peak, left to right</option><option value="n">Most comments</option><option value="az">A–Z</option><option value="pairs">In pairs</option></select></span></div><div class="grp"><label class="gh" for="q-city">City</label><span class="dd"><select id="q-city"><option value="all">All cities</option><option value="bakersfield">Bakersfield</option><option value="fairbanks">Fairbanks</option><option value="fresno">Fresno</option><option value="detroit">Detroit</option><option value="seattle">Seattle</option><option value="indianapolis">Indianapolis</option><option value="sanjose">San Jose</option><option value="eugene">Eugene</option><option value="pittsburgh">Pittsburgh</option></select></span></div><div class="grp"><span class="gh">Layout &amp; motion</span><div class="sl"><label for="q-sp">Spread</label><input type="range" id="q-sp" data-k="sp" min="0.5" max="3" step="0.1" value="2.2"><output id="o-q-sp">2.2</output></div><div class="sl"><label for="q-gap">City gap</label><input type="range" id="q-gap" data-k="gap" min="40" max="220" step="5" value="135"><output id="o-q-gap">135</output></div><div class="sl"><label for="q-dr">Drift</label><input type="range" id="q-dr" data-k="dr" min="0" max="4" step="0.1" value="0.3"><output id="o-q-dr">0.3</output></div><div class="sl"><label for="q-tr">Tremble</label><input type="range" id="q-tr" data-k="tr" min="0" max="4" step="0.1" value="0.5"><output id="o-q-tr">0.5</output></div><div class="sl"><label for="q-spd">Speed</label><input type="range" id="q-spd" data-k="spd" min="0.2" max="3" step="0.1" value="0.5"><output id="o-q-spd">0.5</output></div></div></div>
+    <div class="main"><div class="q-wrap" id="q-wrap"><svg id="q-svg" aria-hidden="true"></svg><div class="q-card" id="q-card" hidden><p class="q-t"></p><span class="q-m"></span></div></div><div class="key2" id="q-key"></div></div>
+    </div>
+    <p class="q-note">Reflects sample of hand-audited and labelled Reddit content from each city</p>
+    <details class="q-list"><summary id="q-sum">Read all the audited quotes</summary><div id="q-list"></div></details>
+  </section>
+
+  <section class="plate" aria-labelledby="h-w">
+    <div class="plate-head"><span class="t">The words people used</span></div>
+    <h2 id="h-w">What each city kept saying</h2>
+    <p class="lede">The same comments, broken into their most-used words. Sort them into topics to see what each tone talks about.</p>
+    <div class="side">
+    <div class="ctl site" role="group" aria-label="Adjust this plate"><div class="grp"><label class="gh" for="w-ord">Order</label><span class="dd"><select id="w-ord"><option value="bad">Most bad-air days</option><option value="rise">Most extra talk</option><option value="pm">Worst PM2.5</option><option value="ratio">Most unusual week</option><option value="alarm">Most alarm</option><option value="react">Most reacting</option><option value="living">Most living with it</option><option value="peak">Peak, left to right</option><option value="n">Most comments</option><option value="az">A–Z</option><option value="pairs">In pairs</option></select></span></div><div class="grp"><label class="gh" for="w-city">City</label><span class="dd"><select id="w-city"><option value="all">All cities</option><option value="bakersfield">Bakersfield</option><option value="fairbanks">Fairbanks</option><option value="fresno">Fresno</option><option value="detroit">Detroit</option><option value="seattle">Seattle</option><option value="indianapolis">Indianapolis</option><option value="sanjose">San Jose</option><option value="eugene">Eugene</option><option value="pittsburgh">Pittsburgh</option></select></span></div><div class="grp"><span class="gh">Words</span><label class="swt"><span>Cloud</span><input type="checkbox" id="w-sw" role="switch" aria-label="Sort words into categories"><i aria-hidden="true"></i><span>Categories</span></label><span class="gh" id="w-th" hidden>Topic</span><div class="segslide" id="w-topic" role="radiogroup" aria-labelledby="w-th"><b class="thumb" aria-hidden="true"></b><button role="radio" aria-checked="true">All words</button><button role="radio" aria-checked="false">Body &amp; health</button><button role="radio" aria-checked="false">Protection</button><button role="radio" aria-checked="false">Visibility</button></div><div class="sl"><label for="w-wn">Per group</label><input type="range" id="w-wn" data-k="wn" min="3" max="30" step="1" value="11"><output id="o-w-wn">11</output></div><div class="sl"><label for="w-wsz">Word size</label><input type="range" id="w-wsz" data-k="wsz" min="0.5" max="2.5" step="0.1" value="1"><output id="o-w-wsz">1</output></div></div><div class="grp"><span class="gh">Layout &amp; motion</span><div class="sl"><label for="w-sp">Spread</label><input type="range" id="w-sp" data-k="sp" min="0.5" max="3" step="0.1" value="1.6"><output id="o-w-sp">1.6</output></div><div class="sl"><label for="w-gap">City gap</label><input type="range" id="w-gap" data-k="gap" min="40" max="220" step="5" value="120"><output id="o-w-gap">120</output></div><div class="sl"><label for="w-dr">Drift</label><input type="range" id="w-dr" data-k="dr" min="0" max="4" step="0.1" value="0.3"><output id="o-w-dr">0.3</output></div><div class="sl"><label for="w-tr">Tremble</label><input type="range" id="w-tr" data-k="tr" min="0" max="4" step="0.1" value="0.5"><output id="o-w-tr">0.5</output></div><div class="sl"><label for="w-spd">Speed</label><input type="range" id="w-spd" data-k="spd" min="0.2" max="3" step="0.1" value="0.5"><output id="o-w-spd">0.5</output></div></div></div>
+    <div class="main"><div class="q-wrap" id="w-wrap"><svg id="w-svg" aria-hidden="true"></svg><div class="q-card" id="w-card" hidden><p class="q-t"></p><span class="q-m"></span></div></div><div class="key2" id="w-key"></div></div>
+    </div>
+  </section>
+
+  <section class="plate" aria-labelledby="h-c">
+    <div class="plate-head"><span class="t">Every word, once</span></div>
+    <h2 id="h-c">The words they chose</h2>
+    <p class="lede">Each word appears once, sized by how often it was used across the comments we coded. Its colour is the tone that used it most.</p>
+    <div class="side">
+    <div class="ctl site" role="group" aria-label="Adjust this plate"><div class="grp"><label class="gh" for="c-ord">Order</label><span class="dd"><select id="c-ord"><option value="bad">Most bad-air days</option><option value="rise">Most extra talk</option><option value="pm">Worst PM2.5</option><option value="ratio">Most unusual week</option><option value="alarm">Most alarm</option><option value="react">Most reacting</option><option value="living">Most living with it</option><option value="peak">Peak, left to right</option><option value="n">Most comments</option><option value="az">A–Z</option><option value="pairs">In pairs</option></select></span></div><div class="grp"><label class="gh" for="c-city">City</label><span class="dd"><select id="c-city"><option value="all">All cities</option><option value="bakersfield">Bakersfield</option><option value="fairbanks">Fairbanks</option><option value="fresno">Fresno</option><option value="detroit">Detroit</option><option value="seattle">Seattle</option><option value="indianapolis">Indianapolis</option><option value="sanjose">San Jose</option><option value="eugene">Eugene</option><option value="pittsburgh">Pittsburgh</option></select></span></div><div class="grp"><span class="gh" id="c-th">Topic</span><div class="segslide" id="c-topic" role="radiogroup" aria-labelledby="c-th"><b class="thumb" aria-hidden="true"></b><button role="radio" aria-checked="true">All words</button><button role="radio" aria-checked="false">Body &amp; health</button><button role="radio" aria-checked="false">Protection</button><button role="radio" aria-checked="false">Visibility</button></div></div><div class="grp"><span class="gh">Word cloud</span><div class="sl"><label for="c-cn">Words</label><input type="range" id="c-cn" data-k="cn" min="30" max="300" step="10" value="150"><output id="o-c-cn">150</output></div><div class="sl"><label for="c-csz">Size</label><input type="range" id="c-csz" data-k="csz" min="0.5" max="1.6" step="0.05" value="1"><output id="o-c-csz">1</output></div></div></div>
+    <div class="main"><div class="q-wrap" id="c-wrap"><svg id="c-svg" aria-hidden="true"></svg><div class="q-card" id="c-card" hidden><p class="q-t"></p><span class="q-m"></span></div></div><div class="key2" id="c-key"></div></div>
+    </div>
+  </section>
+  </div>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="js/lib/d3-7.9.0.min.js"></script>
+<script src="data/pm25.js"></script>
+<script src="data/tone-counts.js"></script>
+<script src="data/hand-coded-comments.js"></script>
+<script src="js/how-they-talked.js"></script>
+<script>
+if(parent!==window){const tell=()=>parent.postMessage({runnerEmbedHeight:Math.ceil(document.querySelector('.book').getBoundingClientRect().height)},"*");
+  new ResizeObserver(tell).observe(document.body);addEventListener("load",tell);}
+</script>
+</body>
+</html>

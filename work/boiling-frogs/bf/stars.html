@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boiling Frog · tone stars</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&family=Reddit+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="card/card.css">
+<style>
+html,body{overflow:hidden}
+body{background:var(--ground);padding:22px clamp(12px,3vw,32px) 26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,40px)}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.col{display:grid;gap:8px;align-content:start}
+.col .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.col h2{margin:0;font-family:var(--fine);font-style:italic;font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1}
+.col select{font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:3px 6px;border-radius:0}
+.col .sub{font-family:var(--fine);font-style:italic;font-size:16px;color:var(--ink-2);margin:0}
+.col svg{width:100%;height:auto;display:block}
+.col svg .grp{cursor:pointer;outline:none}
+.col svg .grp:focus-visible .hit{stroke:var(--event);stroke-width:1.5}
+.quotes{border-left:0;border-top:1px solid var(--hair);padding-left:0;padding-top:12px}
+.hint{margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="pair" id="pair"></div>
+<p class="hint">click a group to read what people said · pick any two of the nine cities</p>
+
+<script src="data/cards.js"></script>
+<script src="data/quotes.js"></script>
+<script>
+/* The talk disk from card/card.js (talkDisk), drawn twice so two cities sit side by side. Same data (window.CARDS tone counts,
+   window.QUOTES), same shape, palette and grain; only the ids are made per panel. */
+const K = window.CARDS, QU = window.QUOTES || {};
+const ORDER = ["bakersfield", "indianapolis", "fresno", "pittsburgh", "eugene", "detroit", "fairbanks", "sanjose", "seattle"];
+const SUB = { bakersfield: "r/bakersfield", indianapolis: "r/indianapolis", fresno: "r/fresno", pittsburgh: "r/pittsburgh", eugene: "r/Eugene",
+  detroit: "r/Detroit", fairbanks: "r/fairbanks", sanjose: "r/SanJose", seattle: "r/Seattle" };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = "http://www.w3.org/2000/svg", E = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; },
+  T = (p, a, s) => { const e = E("text", a, p); e.textContent = s; return e; };
+const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const LAB = "Jost,Futura,sans-serif";
+const px = (svg, vbW) => { const w = svg.getBoundingClientRect().width || vbW; return n => (n * vbW / w).toFixed(1); };
+const GR = [{ k: "A", n: "Alarm" }, { k: "J", n: "Adjusting" }, { k: "E", n: "Enduring" }, { k: "N", n: "Normalizing" }];
+const SPOKES = [-135, 135, 45, -45].map(d => d * Math.PI / 180);
+const RISO = ["#f2643c", "#ec4f9a", "#8a4fe0", "#2a9d9a"];
+function hexMix(a, b, t) { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = h(a), B = h(b); return "#" + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, "0")).join(""); }
+function hueAt(u) { const P = RISO, t = Math.min(1, Math.max(0, u / 4)) * (P.length - 1), k = Math.min(P.length - 2, Math.floor(t)); return hexMix(P[k], P[k + 1], t - k); }
+const GC = GR.map((g, i) => hueAt(i + .5));
+const pt = (c, r, a) => [c + r * Math.cos(a), c + r * Math.sin(a)];
+function blob(c, rs, an, pinch) { const P = [], n = rs.length; for (let i = 0; i < n; i++) { const j = (i + 1) % n, am = an[i] + ((an[j] - an[i] + 4 * Math.PI) % (2 * Math.PI)) / 2; P.push(pt(c, rs[i], an[i])); P.push(pt(c, Math.min(rs[i], rs[j]) * pinch + 5, am)); }
+  const m = P.length; let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`; for (let i = 0; i < m; i++) { const p0 = P[(i - 1 + m) % m], p1 = P[i], p2 = P[(i + 1) % m], p3 = P[(i + 2) % m];
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; } return d + "Z"; }
+function grain(defs, id) {
+  const f = E("filter", { id, filterUnits: "userSpaceOnUse", x: -40, y: -40, width: 380, height: 380, "color-interpolation-filters": "sRGB" }, defs);
+  E("feTurbulence", { type: "fractalNoise", baseFrequency: "0.95", numOctaves: 2, seed: 7, result: "nz" }, f);
+  E("feColorMatrix", { in: "nz", type: "matrix", values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -0.3", result: "na" }, f);
+  E("feColorMatrix", { in: "SourceGraphic", type: "matrix", values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0", result: "sa" }, f);
+  E("feComposite", { in: "sa", in2: "na", operator: "arithmetic", k1: 0, k2: 2.4, k3: -1.4, k4: .15, result: "mask" }, f);
+  E("feComposite", { in: "SourceGraphic", in2: "mask", operator: "in" }, f);
+}
+function talkDisk(svg, c, st, redraw) {
+  const id = svg.id, VB = 400; svg.setAttribute("viewBox", `-50 -50 ${VB} ${VB}`); svg.innerHTML = ""; const P = px(svg, VB);
+  const cx = 150, R = 96, RR = R + 34, tn = c.tone, cnt = GR.map(g => tn[g.k]), tot = cnt.reduce((a, b) => a + b, 0), sh = cnt.map(x => x / tot), mx = Math.max(...sh);
+  const INK = css("--ink"), step = Math.PI / 2, ord = [0, 1, 2, 3].sort((i, j) => SPOKES[i] - SPOKES[j]), pick = a => ord.map(i => a[i]);
+  const defs = E("defs", {}, svg);
+  const pat = E("pattern", { id: id + "ht", width: 9, height: 9, patternUnits: "userSpaceOnUse", x: cx, y: cx }, defs); E("circle", { cx: 4.5, cy: 4.5, r: .75, fill: INK }, pat);
+  const rg = E("radialGradient", { id: id + "rf", cx, cy: cx, r: RR, gradientUnits: "userSpaceOnUse" }, defs); [[0, 1], [.65, .9], [1, 0]].forEach(([o, a]) => E("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, rg));
+  const m = E("mask", { id: id + "hm", maskUnits: "userSpaceOnUse", x: -40, y: -40, width: 380, height: 380 }, defs); E("circle", { cx, cy: cx, r: RR, fill: `url(#${id}rf)` }, m);
+  E("circle", { cx, cy: cx, r: RR, fill: `url(#${id}ht)`, opacity: .34, mask: `url(#${id}hm)` }, svg);
+  E("line", { x1: cx, x2: cx, y1: cx - RR - 8, y2: cx + RR + 8, stroke: css("--split"), "stroke-width": .8, "stroke-opacity": .7 }, svg);
+  const rx = Math.round(100 * (sh[0] + sh[1])), yT = cx - RR - 14, gap = +P(18);
+  [["REACTING", rx, "end", -8], ["LIVING WITH IT", 100 - rx, "start", 8]].forEach(([l, v, anc, dx]) => {
+    T(svg, { x: cx + dx, y: (yT - gap).toFixed(1), "text-anchor": anc, "font-size": P(13), "letter-spacing": ".16em", fill: INK, "font-family": LAB }, l);
+    T(svg, { x: cx + dx, y: yT, "text-anchor": anc, "font-size": P(15), fill: INK, "font-family": LAB }, v + "%"); });
+  SPOKES.forEach(a => { const [xa, ya] = pt(cx, R * .22, a), [x, y] = pt(cx, R + 38, a); E("line", { x1: xa.toFixed(1), y1: ya.toFixed(1), x2: x.toFixed(1), y2: y.toFixed(1), stroke: INK, "stroke-width": .75, "stroke-opacity": .45 }, svg); });
+  const tgt = sh.map(x => R * Math.min(1.08, .18 + 1.9 * x)), cp = E("clipPath", { id: id + "dc" }, defs); E("path", { d: blob(cx, pick(tgt), pick(SPOKES), .42) }, cp);
+  grain(defs, id + "gr"); const fb = E("filter", { id: id + "wb", filterUnits: "userSpaceOnUse", x: -40, y: -40, width: 380, height: 380 }, defs); E("feGaussianBlur", { stdDeviation: 9 }, fb);
+  const gi = E("g", { "clip-path": `url(#${id}dc)` }, E("g", { filter: `url(#${id}gr)` }, svg)), gb = E("g", { filter: `url(#${id}wb)` }, gi);
+  SPOKES.forEach((a, i) => { const r = R + 40, [x0, y0] = pt(cx, r, a - step / 2), [x1, y1] = pt(cx, r, a + step / 2), dim = st.g && st.g !== GR[i].k;
+    E("path", { d: `M${cx},${cx}L${x0.toFixed(1)},${y0.toFixed(1)}A${r},${r} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}Z`, fill: GC[i], "fill-opacity": ((.4 + .6 * sh[i] / mx) * (dim ? .6 : 1)).toFixed(3) }, gb); });
+  E("circle", { cx, cy: cx, r: 2.6, fill: INK }, svg);
+  SPOKES.forEach((a, i) => { const [x, y] = pt(cx, R + 50, a), ca = Math.cos(a), anc = ca > 0 ? "start" : "end", up = Math.sin(a) < 0, g = GR[i], on = st.g === g.k;
+    const gp = +P(17), y1 = up ? y - 2 - gp : y + +P(12), grp = E("g", { class: "grp", tabindex: 0, role: "button", "aria-pressed": String(on), "aria-label": `${g.n} ${Math.round(100 * sh[i])}%: show quotes` }, svg);
+    const box = E("rect", { class: "hit", fill: "transparent", stroke: on ? GC[i] : "none", "stroke-width": 1 }, grp);
+    const t1 = T(grp, { x: x.toFixed(1), y: y1.toFixed(1), "text-anchor": anc, "font-size": P(13), "letter-spacing": ".16em", fill: INK, "font-family": LAB }, g.n.toUpperCase());
+    T(grp, { x: x.toFixed(1), y: (y1 + gp).toFixed(1), "text-anchor": anc, "font-size": P(15), fill: INK, "font-family": LAB }, Math.round(sh[i] * 100) + "%");
+    const fitBox = () => { grp.removeAttribute("transform"); box.setAttribute("width", 0); box.setAttribute("height", 0);
+      const b0 = grp.getBBox(), over = Math.max(0, b0.x + b0.width + 8 - 350) - Math.max(0, -50 + 8 - b0.x);
+      if (over) grp.setAttribute("transform", `translate(${(-over).toFixed(1)},0)`);
+      const b = grp.getBBox(), ls = .26 * parseFloat(t1.getAttribute("font-size")), pad = 6, x0 = anc === "start" ? b.x : b.x + ls, w = b.width - ls;
+      box.setAttribute("x", (x0 - pad).toFixed(1)); box.setAttribute("y", (b.y - pad).toFixed(1)); box.setAttribute("width", (w + 2 * pad).toFixed(1)); box.setAttribute("height", (b.height + 2 * pad).toFixed(1)); };
+    fitBox(); if (document.fonts) document.fonts.ready.then(fitBox);
+    const go = () => { st.g = st.g === g.k ? null : g.k; redraw(); };
+    grp.addEventListener("click", go); grp.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+  return tot;
+}
+
+const q = new URLSearchParams(location.search), START = [q.get("a") || "bakersfield", q.get("b") || "indianapolis"];
+const pair = document.getElementById("pair");
+START.forEach((k0, n) => {
+  const st = { k: k0, g: null }, col = document.createElement("div"); col.className = "col";
+  col.innerHTML = `<div class="top"><h2></h2><select aria-label="City">${ORDER.map(k => `<option value="${k}">${K[k].name}</option>`).join("")}</select></div>
+    <p class="sub"></p><svg id="disk${n}" role="img" aria-label="Tone star"></svg><aside class="quotes" hidden aria-live="polite"></aside>`;
+  pair.appendChild(col);
+  const sel = col.querySelector("select"), svg = col.querySelector("svg"), box = col.querySelector(".quotes");
+  sel.value = st.k; sel.addEventListener("change", () => { st.k = sel.value; st.g = null; draw(); });
+  function draw() {
+    const c = K[st.k];
+    col.querySelector("h2").textContent = c.name;
+    const tot = talkDisk(svg, c, st, draw);
+    col.querySelector(".sub").textContent = `worst week ${c.dates} · ${Math.round(tot)} air posts and comments`;
+    const gi = GR.findIndex(x => x.k === st.g); box.hidden = gi < 0;
+    if (gi >= 0) { const g = GR[gi], qs = (QU[st.k] || {})[g.k] || []; box.style.setProperty("--c", GC[gi]);
+      box.innerHTML = `<header><h3><i></i>${g.n} · ${SUB[st.k]}</h3><button class="x" aria-label="Close quotes">×</button></header>` +
+        (qs.length ? qs.map(x => `<blockquote>${esc(x.t)}</blockquote>`).join("") : `<p class="foot">No short quote in this group for ${c.name}.</p>`);
+      box.querySelector(".x").addEventListener("click", () => { st.g = null; draw(); }); }
+  }
+  draw(); let lw = 0; new ResizeObserver(() => { const w = svg.getBoundingClientRect().width; if (Math.abs(w - lw) > 4) { lw = w; draw(); } }).observe(svg);
+});
+if (parent !== window) { const tell = () => parent.postMessage({ runnerEmbedHeight: Math.ceil(document.body.getBoundingClientRect().height) }, "*");
+  new ResizeObserver(tell).observe(document.body); addEventListener("load", tell); }
+</script>
+</body>
+</html>

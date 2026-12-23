@@ -66,18 +66,11 @@ export const projects = [
     link: 'https://dish1186.github.io/studio-dataviz/',
     // overview screen: the visualizations and interactions, as screen recordings
     gallery: [
-      { title: 'Opening', img: 'assets/projects/moving-normal/gifs/intro.gif', kicker: 'Opening', cap: 'The frog in the pot sets up the metaphor, then the scroll drops you into the threshold doors.' },
-      { title: 'Air talk by city', img: 'assets/projects/moving-normal/gifs/bars.gif', kicker: 'Scroll-driven chart', cap: 'The jump in air talk on local Reddit, city by city, grows in as you read.', half: true },
-      { title: 'Bakersfield vs. Indianapolis', img: 'assets/projects/moving-normal/gifs/two-cities.gif', kicker: 'Comparison', cap: 'Same unhealthy air, about twice the reaction. The difference is what each city counts as normal.', half: true },
-      { title: 'Study pairs', img: 'assets/projects/moving-normal/gifs/city-pairs.gif', kicker: 'Study design', cap: 'Nine cities split into matched and crossed pairs.', half: true },
-      { title: 'Results', img: 'assets/projects/moving-normal/gifs/results.gif', kicker: 'Results', cap: 'In 8 of 9 pairs, the city whose air was more unusual talked more.', half: true },
-      { title: 'City explorer', img: 'assets/projects/moving-normal/gifs/city-explorer.gif', kicker: 'City explorer', cap: 'Hover a city for its numbers, click for its card, then step through air quality, response and sentiment.' },
-      { title: 'Tone spectrum', img: 'assets/projects/moving-normal/gifs/tone-spectrum.gif', kicker: 'Sentiment', cap: 'Four tones of air talk read like a journey, from alarm to normalizing.', half: true },
-      { title: 'How people talked', img: 'assets/projects/moving-normal/gifs/ridgelines.gif', kicker: 'Sortable ridgelines', cap: 'Re-sort the nine cities by any measure and the hills slide into place.', half: true },
-      { title: 'What people said', img: 'assets/projects/moving-normal/gifs/quotes.gif', kicker: 'Trembling quotes', cap: 'Quotes shake harder the closer they sit to alarm. Hover to read one in full.', half: true },
-      { title: 'The words they chose', img: 'assets/projects/moving-normal/gifs/word-cloud.gif', kicker: 'Filterable word cloud', cap: 'Filter by body and health, protection or visibility.', half: true },
-      { title: 'Anchors', img: 'assets/projects/moving-normal/gifs/anchors.gif', kicker: 'Takeaway', cap: 'When our thresholds drift, we need standards that don’t drift with us.', half: true },
-      { title: 'Ending', img: 'assets/projects/moving-normal/gifs/ending.gif', kicker: 'Closing', cap: 'In a world where we are all just boiling frogs, who can we turn to?', half: true },
+      { title: 'San Francisco air fence', label: 'Ten years of San Francisco air, raised into fences', src: 'work/boiling-frogs/fence.html?v=20261223a', kicker: 'Form study · San Francisco, 2016–Sep 2026', cap: 'Before the city study, a form study after the USGS fence diagrams. Each wall stacks four strata: PM2.5 from the sensors, haze you can see, the share of local news about air, and air-purifier searches. Days that were unusual for San Francisco push up through the layers. Switch the grid, drag to rotate, hover for any day.' },
+      { title: 'Tone stars, two cities side by side', label: 'How each city’s air talk leaned', src: 'work/boiling-frogs/bf/stars.html?v=20261223a', kicker: 'Sentiment · tone stars', cap: 'Each star is one city’s air talk in its worst week, split into four tones. Left of the red line is reacting, right is living with it. Bakersfield’s unhealthy air drew mostly enduring; Indianapolis, with rarer bad air, reacted. Pick any two cities, then click a tone to read the comments.' },
+      { title: 'How people talked: ridgelines', label: 'How people talked', src: 'work/boiling-frogs/bf/viz.html?part=dens&v=20261223a', kicker: 'Ridgelines', cap: 'One hill per city, from alarm to normalizing, ordered by bad-air days a year.' },
+      { title: 'What people said: trembling quotes', label: 'What people said', src: 'work/boiling-frogs/bf/viz.html?part=quotes&v=20261223a', kicker: 'Trembling quotes', cap: 'Quotes shake harder the closer they sit to alarm. Re-sort the cities, filter to one, or tune the motion.' },
+      { title: 'The words they chose: word cloud', label: 'The words they chose', src: 'work/boiling-frogs/bf/viz.html?part=cloud&v=20261223a', kicker: 'Filterable word cloud', cap: 'Each word once, sized by use and coloured by the tone that used it most. Filter by body and health, protection or visibility. All three charts use the 337 hand-coded comments.' },
     ],
     ctas: [
       { href: 'https://dish1186.github.io/studio-dataviz/', label: 'Open the live story' },
