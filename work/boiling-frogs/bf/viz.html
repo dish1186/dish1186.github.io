@@ -38,6 +38,10 @@ html.p-cloud .ht>.plate:not([aria-labelledby="h-c"]){display:none}
 #q-svg[data-off*="1"] text.q[data-b="1"]{opacity:0}
 #q-svg[data-off*="2"] text.q[data-b="2"]{opacity:0}
 #q-svg[data-off*="3"] text.q[data-b="3"]{opacity:0}
+
+/* sit on the portfolio page: no cream stock, no paper grain */
+html,body{background:transparent!important}
+body::before,body::after{display:none!important}
 </style>
 <script>document.documentElement.classList.add('p-'+(new URLSearchParams(location.search).get('part')||'dens'))</script>
 </head>
