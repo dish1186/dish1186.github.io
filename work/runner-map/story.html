@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" class="fx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Tech Market Research: deep dive — Bidisha Chowdhury</title>
+<link rel="stylesheet" href="effort.css?v=20261222">
+<style>
+  /* the deep dive: the same visualizations as the overview, told as three questions. Labels in Courier New, text in Helvetica, like the rest of the portfolio. */
+  html, body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+  body { padding: 4vh 4vw 8vh; }
+  .top { display: flex; justify-content: space-between; font: 700 12px/1.3 var(--mono); }
+  .top a { color: var(--ink); text-decoration: none; }
+  .top a:hover { text-decoration: underline; }
+  h1 { margin-top: 8vh; font-size: clamp(40px, 6vw, 96px); letter-spacing: -0.04em; line-height: .94; font-weight: 500; }
+  .lede { margin-top: 22px; max-width: 40ch; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.3; color: var(--muted); }
+  .chap { margin-top: 12vh; }
+  .chap > .n { font: 700 12px/1.3 var(--mono); padding-top: 14px; border-top: 1px solid var(--ink); }
+  .chap > h2 { margin-top: 18px; font-size: clamp(30px, 3.8vw, 58px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; max-width: 20ch; }
+  .find { margin-top: 26px; list-style: none; padding: 0; max-width: 64ch; }
+  .find li { position: relative; padding-left: 22px; font-size: 18px; line-height: 1.45; }
+  .find li + li { margin-top: .5em; }
+  .find li::before { content: ''; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; background: var(--hot); }
+  .find b { font-weight: 600; }
+  .frame { display: block; width: 100%; max-width: 600px; height: 45vw; border: 0; margin: 4vh auto 0; }
+  .row, #shadows, .kinds, .bar { max-width: 960px; margin-left: auto; margin-right: auto; }
+  .vtitle, .vsub { text-align: center; }
+  .more { margin-top: 20px; font: 700 12px/1.3 var(--mono); }
+  .more a { color: var(--ink); }
+  .vtitle { margin-top: 6vh; }
+  .so { margin-top: 12vh; padding: 5vh 0; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  .so h2 { font-size: clamp(26px, 3vw, 44px); font-weight: 500; letter-spacing: -0.02em; }
+  .so .note { margin-top: 18px; font: 700 11px/1.4 var(--mono); color: var(--muted); }
+  .foot { margin-top: 12vh; }
+</style>
+</head>
+<body>
+  <nav class="top"><a href="../../project.html?p=runner-map">← Overview</a><a href="../../index.html#work">Index</a></nav>
+
+  <h1>Running tech<br>market research</h1>
+  <p class="lede">64,107 messages from six running forums, read by machine and checked by hand, to find where running tech should point.</p>
+
+  <!-- 1 · the landscape -->
+  <section class="chap">
+    <p class="n">Question 1</p>
+    <h2>What do serious runners talk about?</h2>
+    <ul class="find">
+      <li><b>Training plans</b> lead, then racing, food and body weight.</li>
+      <li><b>Data, devices and lab tests</b> are the 4th biggest theme on r/AdvancedRunning, about 1 in 8 messages that have a topic.</li>
+      <li>About half of all messages fit no topic. They stay on the map in gray.</li>
+    </ul>
+    <iframe class="frame" id="mapframe" src="embed.html" title="Runner messages as two runners and as a topic map"></iframe>
+    <p class="more"><a href="index.html">Explore the full map with every topic →</a></p>
+  </section>
+
+  <!-- 2 · effort -->
+  <section class="chap">
+    <p class="n">Question 2</p>
+    <h2>How do runners measure effort?</h2>
+    <p class="ask"><span>I asked a D1 distance coach</span>What would you like running tech to enable for you?</p>
+    <blockquote class="quote">I want to measure effort. <mark>A quantitative, objective measure of effort,</mark> so my runners don’t overtrain or undertrain.<cite>Paraphrased from the interview</cite></blockquote>
+    <div class="pair">
+      <div class="src">
+        <h3>Gold standard · invasive</h3>
+        <p class="big">Blood lactate</p>
+        <p>Lactate threshold is <q>the classic gold-standard metric</q> for endurance intensity.</p>
+        <cite>Garcia-Tabar &amp; Gorostiaga, Physiological Reports, 2019</cite>
+      </div>
+      <div class="src">
+        <h3>Closest proxy · no needle</h3>
+        <p class="big">Breathing rate</p>
+        <p>Breathing rate is <q>a strong marker of physical effort</q>.</p>
+        <cite>Nicolò, Massaroni &amp; Passfield, Frontiers in Physiology, 2017</cite>
+      </div>
+    </div>
+    <h3 class="vtitle">Current running tech that measures effort</h3>
+    <p class="vsub">Mentions per 1,000 r/AdvancedRunning messages, Nov 2025–Nov 2026</p>
+    <div class="bar"></div>
+    <div class="row" id="row"></div>
+    <ul class="find">
+      <li>Runners talk about <b>pace and heart rate</b> far more than anything else.</li>
+      <li>Lactate shows up mostly as zone vocabulary (“LT1”, “LT2”), not as people measuring it.</li>
+      <li><b>Breathing</b>, the closest no-needle signal, is one of the least mentioned.</li>
+    </ul>
+  </section>
+
+  <!-- 3 · friction -->
+  <section class="chap">
+    <p class="n">Question 3</p>
+    <h2>What gets in the way of measuring it?</h2>
+    <div class="kinds" id="kinds"></div>
+    <div id="shadows"></div>
+    <p class="sub" id="shhow"></p>
+    <ul class="find">
+      <li>For both tools, the biggest problem is <b>not trusting the numbers</b>.</li>
+      <li>Lactate users also struggle to <b>make sense of the readings</b>, and some want a no-needle stand-in.</li>
+      <li>Tymewear owners add <b>app and pairing</b> problems and strap fit.</li>
+    </ul>
+  </section>
+
+  <section class="so">
+    <h2>Where running tech could point: an effort measure runners can trust without a needle, with readings they can act on.</h2>
+    <p class="note">My reading of the three charts above, not a measured result.</p>
+  </section>
+
+  <section class="foot">
+    <h3>Methods and limitations</h3>
+    <div id="method"></div>
+  </section>
+
+<script src="effort_data.js?v=20261222"></script>
+<script src="shadows_data.js?v=20261222"></script>
+<script src="effort.js?v=20261222"></script>
+<script>
+  // the map frame reports its own height
+  addEventListener("message", e => {
+    const f = document.getElementById("mapframe");
+    if (e.data && e.data.runnerEmbedHeight && e.source === f.contentWindow) f.style.height = e.data.runnerEmbedHeight + "px";
+  });
+  // the topic map's own method notes go first
+  const MAP_METHOD = [
+    ["Topic map", [
+      "64,107 messages from six forums, 2005–2026: r/AdvancedRunning (57,876), TrainerRoad and intervals.icu (3,307), r/Tymewear and forum threads (1,208), LetsRun elite (837), LetsRun (665), Slowtwitch (214).",
+      "Collected from the Arctic Shift Reddit archive, the Discourse JSON API, and saved LetsRun pages.",
+      "Each message is embedded with MiniLM. BERTopic finds 107 topics. A 2D UMAP places each message as one dot.",
+      "Topics were grouped into nine themes by hand. Theme shares above are r/AdvancedRunning only, since the other forums were chosen for device talk.",
+      "Position on the map shows similar wording, not importance.",
+    ]],
+  ];
+  const el = document.getElementById("method");
+  el.insertAdjacentHTML("afterbegin", MAP_METHOD.map(([h, xs]) =>
+    `<div class="mgroup"><h4>${h}</h4><ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join(""));
+</script>
+</body>
+</html>

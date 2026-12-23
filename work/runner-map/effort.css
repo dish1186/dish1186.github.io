@@ -1,0 +1,81 @@
+/* effort + shadows visualizations, shared by story.html and viz.html. Small labels in Courier New to match the portfolio; everything else Helvetica. */
+
+  .fx { --paper: #eeebe5; --ink: #161616; --muted: #6d6a64; --hot: #e2321f;
+          --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "Courier New", Courier, monospace; }
+  * { box-sizing: border-box; margin: 0; }
+  h1 { font-size: clamp(36px, 5.6vw, 92px); letter-spacing: -0.04em; line-height: .94; font-weight: 500; }
+  h1 .soft { color: var(--muted); }
+  .how { max-width: 52ch; margin-top: 22px; font-size: 17px; line-height: 1.45; color: var(--muted); }
+  .how b { color: var(--ink); font-weight: 500; }
+  .part { margin-top: 7vh; }
+  .kick { font: 700 12px/1.3 var(--mono); padding-top: 14px; border-top: 1px solid var(--ink); }
+  .quote { margin: 26px 0 0; max-width: 40ch; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.01em; }
+  .ask { margin-top: 26px; max-width: 46ch; font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+  .ask span { display: block; font: 700 12px/1.3 var(--mono); color: var(--muted); margin-bottom: 6px; }
+  .ask + .quote { margin-top: 18px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; margin-top: 26px; max-width: 1100px; }
+  .src { border-top: 3px solid var(--ink); padding-top: 10px; }
+  .src h3 { display: inline-block; font: 700 14px/1 var(--mono); letter-spacing: .02em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 7px 10px; margin-top: 4px; }
+  .src .big { font-size: clamp(30px, 3.4vw, 52px); letter-spacing: -0.03em; line-height: 1; margin: 8px 0 14px; color: var(--ink); }
+  .src p { font-size: 17px; line-height: 1.45; color: var(--muted); max-width: 44ch; }
+  .src p + cite + p { margin-top: 16px; }
+  .src q { color: var(--ink); }
+  .src cite { display: block; margin-top: 6px; font: 700 11px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+  @media (max-width: 700px) { .pair { grid-template-columns: 1fr; gap: 4vh; } }
+  .stat { margin-top: 26px; max-width: 46ch; font-size: 17px; line-height: 1.45; color: var(--muted); }
+  .stat b { display: block; font-size: clamp(40px, 4.4vw, 68px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+  .stat cite { display: block; margin-top: 8px; font: 700 11px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+  .sub b { color: var(--ink); }
+  .quote { border-left: 4px solid var(--hot); padding-left: 20px; }
+  .quote mark { background: none; color: var(--hot); }
+  .quote cite { display: block; margin-top: 12px; font: 700 11px/1.3 var(--mono); font-style: normal; color: var(--muted); }
+  .todo { background: #f3e36b; font-family: var(--mono); font-size: .7em; padding: 0 .2em; }
+  .sub { font: 700 11px/1.4 var(--mono); color: var(--muted); margin-top: 12px; max-width: 70ch; }
+  .how i { display: inline-block; width: 10px; height: 10px; background: var(--hot); margin: 0 2px; vertical-align: -1px; }
+  .bar { margin: 3vh 0 18px; border-top: 1px solid var(--ink); }
+  .bar button { font: 700 11px/1 var(--mono); background: none; color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; cursor: pointer; }
+  .bar button:hover { background: var(--ink); color: var(--paper); }
+  .bar span { font: 700 11px/1.3 var(--mono); color: var(--muted); }
+  .row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0 1vw; align-items: start; }
+  .cell { position: relative; }
+  .cell canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .lab { border-top: 1px solid var(--ink); margin-top: 10px; padding-top: 10px; }
+  .lab h2 { font: 700 12px/1.3 var(--mono); }
+  .lab .v { font-size: clamp(22px, 2.4vw, 38px); letter-spacing: -0.02em; line-height: 1; margin-top: 8px; }
+  .vtitle { margin-top: 5vh; font-size: clamp(24px, 2.6vw, 38px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  .vsub { margin-top: 8px; max-width: 70ch; font: 700 11px/1.4 var(--mono); color: var(--muted); }
+  .lab .m { font: 700 10px/1.3 var(--mono); color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px dotted var(--muted); }
+  .lab .u { font: 700 10px/1.3 var(--mono); color: var(--muted); margin-top: 4px; }
+  .foot { display: grid; grid-template-columns: 1fr 4fr; gap: 24px; margin-top: 8vh; padding-top: 28px; border-top: 1px solid rgba(0,0,0,.15); }
+  .foot h3 { font: 700 12px/1.3 var(--mono); }
+  .foot ul { list-style: none; padding: 0; max-width: 70ch; }
+  #method { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 4vw; }
+  .mgroup h4 { font: 700 12px/1.3 var(--mono); padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--ink); }
+  @media (max-width: 900px) { #method { grid-template-columns: 1fr; } }
+  .foot li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .foot li + li { margin-top: .4em; }
+  .foot li::before { content: ''; position: absolute; left: 2px; top: .6em; width: 7px; height: 7px; background: var(--ink); }
+  .sh { margin-top: 5vh; }
+  .sh header { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 10px; }
+  .sh header h3 { font: 700 12px/1.3 var(--mono); }
+  .sh header .v { font-size: clamp(26px, 3vw, 46px); letter-spacing: -0.02em; line-height: 1; }
+  .sh header span { font: 700 10px/1.3 var(--mono); color: var(--muted); }
+  .sh canvas { display: block; width: 100%; height: auto; margin-top: 8px; }
+  .kinds { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 1.4vw; margin-top: 3vh; }
+  .kinds div { border-top: 1px solid var(--ink); padding-top: 8px; }
+  .kinds i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+  .kinds b { font: 700 11px/1.3 var(--mono); }
+  .kinds span { display: block; font: 700 10px/1.3 var(--mono); color: var(--muted); margin-top: 3px; }
+  .kinds span + span { margin-top: 0; }
+  @media (max-width: 900px) { .kinds { grid-template-columns: repeat(3, 1fr); } }
+  .credit { font: 700 10px/1.3 var(--mono); color: var(--muted); margin-top: 18px; }
+  @media (max-width: 600px) { .row { grid-template-columns: repeat(4, 1fr); gap: 4vh 3vw; } .foot { grid-template-columns: 1fr; } }
+
+/* shadows side by side, each with its band list underneath */
+#shadows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; }
+.sh header { flex-direction: column; align-items: flex-start; gap: 6px; }
+.shl { list-style: none; padding: 0; margin: 6px 0 0; columns: 2; column-gap: 18px; }
+.shl li { font: 700 10px/1.3 var(--mono); color: var(--ink); margin-bottom: 4px; break-inside: avoid; }
+.shl li b { color: var(--muted); white-space: nowrap; }
+.shl i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: 0; }
+@media (max-width: 760px) { #shadows { grid-template-columns: 1fr; } }

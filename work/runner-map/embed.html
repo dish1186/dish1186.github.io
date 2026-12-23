@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runner messages: runners and map</title>
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  html, body { background: var(--paper); }
+  body { padding: 0; overflow: hidden; }
+  .run-ctrl { display: flex; align-items: center; gap: 0; }
+  .run-ctrl button { font: 700 11px/1 var(--mono); background: none; color: var(--ink); border: 1px solid var(--ink); padding: 9px 14px; cursor: pointer; }
+  .run-ctrl button + button { border-left: 0; }
+  .run-ctrl button.on { background: var(--ink); color: var(--paper); }
+  .run-ctrl span { font: 700 11px/1.3 var(--mono); color: var(--muted); margin-left: 16px; }
+  .map-wrap { position: relative; margin-top: 14px; }
+  .map-wrap canvas { display: block; width: 100%; }
+  .map-tip { position: absolute; pointer-events: none; background: var(--paper); border: 1px solid var(--ink); padding: 6px 8px; font-size: 12px; line-height: 1.35; max-width: 260px; display: none; z-index: 5; }
+  .map-tip .m { font: 700 11px/1.3 var(--mono); color: var(--muted); }
+  .run-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 14px; margin-top: 10px; border-top: 1px solid var(--ink); font-size: 13px; color: var(--muted); }
+  .run-legend span { display: inline-flex; align-items: center; gap: 7px; cursor: default; }
+  .run-legend span:hover { color: var(--ink); }
+  .run-legend i { width: 10px; height: 10px; display: block; }
+</style>
+</head>
+<body>
+  <div class="run-ctrl"><button id="bRun" class="on">Runners</button><button id="bMap">Map</button><span id="hint">Each square ≈ 10 messages · hover the legend to find a theme</span></div>
+  <div class="map-wrap"><canvas id="rcv" role="img" aria-label="64,107 runner messages drawn as two runners, colored by theme; switch to see them as a map of meaning"></canvas><div class="map-tip" id="rtip"></div></div>
+  <div class="run-legend" id="rlegend"></div>
+<script src="data.js"></script>
+<script src="map_meta.js"></script>
+<script src="runner_data.js"></script>
+<script>
+const M = window.MAP, META = window.META, N = M.n;
+const FAM = {
+  "Training plans & workouts":       ["#2b3fd6","#1d2c9e","#5a6ce6","#8f9cf0"],
+  "Racing & race events":            ["#e2321f","#a8220f","#ee6a56","#f29a8c"],
+  "Food, weight & body chemistry":   ["#1f8a4c","#16693a","#3fae6a","#76c995"],
+  "Data, devices & lab tests":       ["#7a3fc4","#56288f","#9d6ee0","#bd9cec"],
+  "Pros, science & running culture": ["#0f8a8a","#0b6a6a","#35b0b0","#74cccc"],
+  "Shoes & gear":                    ["#8a6a3b","#6a4f2a","#b08b55","#c9a878"],
+  "Life, sleep & motivation":        ["#d14f8c","#a83a6d","#e57fb0","#eca2c4"],
+  "Injury, pain & illness":          ["#b3261e","#7d1a14","#d4574f","#e3908b"],
+  "Weather & heat":                  ["#c99a06","#a37c00","#e0b32a","#e8c45c"],
+};
+const raw = Uint8Array.from(atob(M.pts), c => c.charCodeAt(0));
+const X = new Float32Array(N), Y = new Float32Array(N), T = new Int16Array(N);
+for (let i = 0, o = 0; i < N; i++, o += 7) {
+  X[i] = (raw[o] | raw[o+1] << 8) / 65535; Y[i] = 1 - (raw[o+2] | raw[o+3] << 8) / 65535; T[i] = raw[o+4] - 1;
+}
+const OUT = new Uint8Array(N); for (let i = 0; i < N; i++) OUT[i] = X[i] <= 0 || X[i] >= 1 || Y[i] <= 0 || Y[i] >= 1;
+// ---- two runners: the same messages poured into a dithered drawing ----
+const R = window.RUN, D = R.n_dots, GRAY = "#b9b5ad";
+const RC = R.themes.map(th => FAM[th][0]);
+const tIdx = Object.fromEntries(R.themes.map((t, i) => [t, i]));
+const MT = new Int8Array(N); for (let i = 0; i < N; i++) { const th = T[i] >= 0 ? META.topic_theme[T[i]] : null; MT[i] = th ? tIdx[th] : -1; }
+const dRaw = new Uint16Array(Uint8Array.from(atob(R.dots), c => c.charCodeAt(0)).buffer);
+const DX = new Float32Array(D), DY = new Float32Array(D);
+for (let k = 0; k < D; k++) { DX[k] = dRaw[2*k]; DY[k] = dRaw[2*k+1]; }
+const m2d = new Uint16Array(Uint8Array.from(atob(R.msg2dot), c => c.charCodeAt(0)).buffer), DT = R.dot_theme;
+const JX = new Float32Array(N), JY = new Float32Array(N);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < N; i++) { JX[i] = rnd() * .8 + .1; JY[i] = rnd() * .8 + .1; }
+const rlg = document.getElementById("rlegend"); let rHi = null;
+rlg.innerHTML = META.themes.map(t => { const i = tIdx[t]; return `<span data-t="${i}"><i style="background:${RC[i]}"></i>${t} · ${(100 * R.dot_totals[i] / D).toFixed(1)}%</span>`; }).join("") +
+  `<span data-t="-1"><i style="background:${GRAY}"></i>no topic · ${(100 * R.dot_totals[R.themes.length] / D).toFixed(1)}%</span>`;
+rlg.addEventListener("mouseover", e => { const s = e.target.closest("[data-t]"); rHi = s ? +s.dataset.t : null; rStatic(); });
+rlg.addEventListener("mouseleave", () => { rHi = null; rStatic(); });
+let X0 = 1e9, Y0 = 1e9, X1 = 0, Y1 = 0;
+for (let k = 0; k < D; k++) { X0 = Math.min(X0, DX[k]); Y0 = Math.min(Y0, DY[k]); X1 = Math.max(X1, DX[k]); Y1 = Math.max(Y1, DY[k]); }
+X0 -= 2; Y0 -= 2; const GW = X1 - X0 + 3, GH = Y1 - Y0 + 3;
+const rcv = document.getElementById("rcv"), rctx = rcv.getContext("2d"), rtip = document.getElementById("rtip");
+let RW, RH, cell, rState = 0, rt = 0, ranim = null, poured = false;
+function rLayout() {
+  // crop to the drawing itself (plus a 2-square margin) so each square gets as big as the width allows
+  RW = rcv.clientWidth; cell = RW / GW; RH = Math.round(cell * GH);
+  const d = devicePixelRatio || 1; rcv.style.height = RH + "px"; rcv.width = RW * d; rcv.height = RH * d; rctx.setTransform(d, 0, 0, d, 0, 0);
+}
+// zoom the map to the bulk of the cloud (0.5th-99.5th percentile) so it fills the frame
+const qb = A => { const v = []; for (let i = 0; i < N; i++) if (!OUT[i]) v.push(A[i]); v.sort((a, b) => a - b); return [v[Math.floor(v.length * .005)], v[Math.floor(v.length * .995)]]; };
+const [MX0, MX1] = qb(X), [MY0, MY1] = qb(Y);
+const mapP = i => [RW * .03 + (X[i] - MX0) / (MX1 - MX0) * RW * .94, RH * .03 + (Y[i] - MY0) / (MY1 - MY0) * RH * .94];
+const runP = i => { const k = m2d[i]; return [(DX[k] - X0 + JX[i]) * cell, (DY[k] - Y0 + JY[i]) * cell]; };
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const rCol = ti => ti < 0 ? GRAY : RC[ti];
+function rParticles(p) {
+  rctx.clearRect(0, 0, RW, RH); const e = ease(p), s = Math.max(1.2, cell * .45);
+  for (const pass of [0, 1]) for (let i = 0; i < N; i++) {
+    const ti = MT[i]; if (OUT[i] || (ti >= 0) !== (pass === 1)) continue;
+    const [ax, ay] = mapP(i), [bx, by] = runP(i);
+    rctx.fillStyle = rCol(ti); rctx.globalAlpha = ti < 0 ? .45 : .7;
+    rctx.fillRect(ax + (bx - ax) * e, ay + (by - ay) * e, s, s);
+  }
+  rctx.globalAlpha = 1;
+}
+function rRunners() {
+  rctx.clearRect(0, 0, RW, RH); const sq = Math.max(1, cell * .9);
+  for (let k = 0; k < D; k++) { const ti = DT[k]; rctx.globalAlpha = rHi === null || ti === rHi ? 1 : .12; rctx.fillStyle = rCol(ti); rctx.fillRect((DX[k] - X0) * cell, (DY[k] - Y0) * cell, sq, sq); }
+  rctx.globalAlpha = 1;
+}
+function rMap() {
+  rctx.clearRect(0, 0, RW, RH); const s = Math.max(1.2, cell * .45);
+  for (const pass of [0, 1]) for (let i = 0; i < N; i++) {
+    const ti = MT[i]; if (OUT[i] || (ti >= 0) !== (pass === 1)) continue;
+    rctx.globalAlpha = (ti < 0 ? .45 : .7) * (rHi === null || ti === rHi ? 1 : .1); rctx.fillStyle = rCol(ti);
+    const [x, y] = mapP(i); rctx.fillRect(x, y, s, s);
+  }
+  rctx.globalAlpha = 1;
+}
+function rStatic() { if (!ranim) rState ? rRunners() : rMap(); }
+function rGo(to) {
+  document.getElementById("hint").textContent = to ? "Each square ≈ 10 messages · hover the legend to find a theme" : "Each dot is one message, placed by meaning · hover the legend to find a theme";
+  document.getElementById("bRun").classList.toggle("on", to === 1); document.getElementById("bMap").classList.toggle("on", to === 0);
+  cancelAnimationFrame(ranim); const from = rt, start = performance.now();
+  const step = now => { const k = Math.min(1, (now - start) / 1800); rt = from + (to - from) * k; rParticles(rt);
+    if (k < 1) ranim = requestAnimationFrame(step); else { ranim = null; rState = to; rStatic(); } };
+  ranim = requestAnimationFrame(step);
+}
+document.getElementById("bMap").onclick = () => { poured = true; rGo(0); };
+document.getElementById("bRun").onclick = () => { poured = true; rGo(1); };
+rcv.addEventListener("mousemove", e => {
+  if (ranim || !rState) { rtip.style.display = "none"; return; }
+  const r = rcv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, gx = Math.floor(mx / cell) + X0, gy = Math.floor(my / cell) + Y0;
+  let k = -1; for (let j = 0; j < D; j++) if (DX[j] === gx && DY[j] === gy) { k = j; break; }
+  if (k < 0) { rtip.style.display = "none"; return; }
+  const ti = DT[k];
+  rtip.innerHTML = `<b>${ti < 0 ? "Mostly no topic" : R.themes[ti]}</b><br><span class="m">one square ≈ ${Math.round(N / D)} messages</span>`;
+  rtip.style.display = "block"; rtip.style.left = Math.min(mx + 14, r.width - 270) + "px"; rtip.style.top = (my + 14) + "px";
+});
+rcv.addEventListener("mouseleave", () => rtip.style.display = "none");
+new ResizeObserver(() => { rLayout(); rStatic(); }).observe(rcv);
+// open on the runners; the buttons pour between the two views
+rState = 1; rt = 1; poured = true;
+// embed.html?view=map opens on the map instead
+if (new URLSearchParams(location.search).get("view") === "map") {
+  rState = 0; rt = 0;
+  document.getElementById("hint").textContent = "Each dot is one message, placed by meaning · hover the legend to find a theme";
+  document.getElementById("bRun").classList.remove("on"); document.getElementById("bMap").classList.add("on");
+}
+const tell = () => parent.postMessage({ runnerEmbedHeight: document.documentElement.scrollHeight }, "*");
+new ResizeObserver(tell).observe(document.body);
+</script>
+</body>
+</html>

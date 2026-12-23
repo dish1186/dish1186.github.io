@@ -1,0 +1,114 @@
+/* Hero: body outline + floating emotion orbs (ported from bidisha-chowdhury.github.io) */
+  .borb {
+    position: absolute;
+    left: var(--x); top: var(--y);
+    width: var(--size); height: var(--size);
+    filter: blur(15px) saturate(1.4);
+    transform: translate(-50%, -50%);
+    cursor: pointer; z-index: 3;
+    opacity: 0.88;
+    animation: borbFloat var(--float-dur, 7s) ease-in-out infinite alternate var(--delay, 0s);
+    will-change: transform;
+  }
+  /* Per-orb backgrounds — dark saturated cores, warm mid-tones, soft halos
+     JS drives --gx/--gy focal point for specular shift */
+  #orb-vulnerability {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(218,100,144,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #28123C 0%, #562267 12%, #9A2A77 25%, #CB3C54 40%, #DA6490 55%, #E1A09B 72%, rgba(225,160,155,0.06) 100%);
+  }
+  #orb-innerblue {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(79,164,215,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #2B173C 0%, #361E4B 12%, #555BA0 30%, #4FA4D7 50%, #A3D6EB 72%, rgba(163,214,235,0.06) 100%);
+  }
+  #orb-connection-red {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(233,116,138,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #750419 0%, #890933 15%, #B5385A 30%, #E9748A 50%, #F8A1AE 70%, rgba(248,161,174,0.06) 100%);
+  }
+  #orb-connection-blue {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(119,197,245,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #2D7FB1 0%, #3687B8 12%, #58A5D4 28%, #77C5F5 45%, #A0D7FB 65%, rgba(160,215,251,0.06) 100%);
+  }
+  #orb-redtop {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(165,205,166,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #CBD252 0%, #A1C776 15%, #71AC74 35%, #A5CDA6 55%, #D0E0F2 75%, rgba(208,224,242,0.06) 100%);
+  }
+  #orb-redbottom {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(225,50,136,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #A84FBA 0%, #AD3489 18%, #D33187 35%, #E13288 50%, #EEACEA 68%, #F8CCF0 82%, rgba(248,204,240,0.06) 100%);
+  }
+  #orb-tension {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(174,88,92,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #710617 0%, #880732 12%, #91162D 25%, #A3224E 40%, #AE585C 55%, #DA606C 70%, rgba(218,96,108,0.06) 100%);
+  }
+  #orb-dysregulation {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(235,163,151,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #6B2875 0%, #A23D78 18%, #CD5D88 32%, #EBA397 50%, #F5CB6C 68%, #ECD9A1 82%, rgba(236,217,161,0.06) 100%);
+  }
+  #orb-green {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(163,218,238,0.45) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #3B5DA7 0%, #5DA1DA 15%, #58ACC2 32%, #A3DAEE 50%, #D0E0F2 70%, rgba(208,224,242,0.06) 100%);
+  }
+  #orb-ease {
+    background:
+    radial-gradient(ellipse at var(--gx,40%) var(--gy,38%), rgba(245,203,108,0.5) 0%, transparent 30%),
+    radial-gradient(circle at var(--gx,40%) var(--gy,38%), #C69D61 0%, #E9D26B 15%, #F5CB6C 30%, #EDA36A 48%, #F7DC9F 65%, #FCD5AE 80%, rgba(252,213,174,0.06) 100%);
+  }
+  .borb--blob-a { border-radius: 52% 48% 50% 50% / 50% 52% 48% 50%; }
+  .borb--blob-b { border-radius: 48% 52% 50% 50% / 52% 48% 50% 50%; }
+  .borb--blob-c { border-radius: 50% 50% 52% 48% / 48% 50% 52% 50%; }
+  .borb--blob-d { border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%; }
+  .borb--blob-e { border-radius: 45% 55% 50% 50% / 50% 45% 55% 50%; }
+  .borb--blob-f { border-radius: 50% 50% 48% 52% / 52% 50% 48% 50%; }
+  .borb--blob-g { border-radius: 50% 52% 48% 50% / 48% 50% 52% 50%; }
+  .borb--blob-h { border-radius: 48% 50% 52% 50% / 50% 48% 50% 52%; }
+  .borb--blob-i { border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%; }
+  .borb--blob-j { border-radius: 50% 50% 55% 45% / 45% 50% 50% 55%; }
+  @keyframes borbFloat {
+    0%   { transform: translate(-50%,-50%) translate(0px,0px); }
+    25%  { transform: translate(-50%,-50%) translate(7px,-9px); }
+    50%  { transform: translate(-50%,-50%) translate(-5px,7px); }
+    75%  { transform: translate(-50%,-50%) translate(9px,5px); }
+    100% { transform: translate(-50%,-50%) translate(-7px,-5px); }
+  }
+  #orb-vulnerability  { --float-dur: 7s; }
+  #orb-innerblue    { --float-dur: 7.2s; }
+  #orb-connection-red { --float-dur: 9s; }
+  #orb-connection-blue{ --float-dur: 8.5s; }
+  #orb-redtop     { --float-dur: 8s; }
+  #orb-redbottom    { --float-dur: 10s; }
+  #orb-tension    { --float-dur: 8.5s; }
+  #orb-dysregulation  { --float-dur: 7.5s; }
+  #orb-green      { --float-dur: 6.5s; }
+  #orb-ease       { --float-dur: 9.5s; }
+
+/* layout inside the portfolio cover */
+.cover__stage--orbs { overflow: hidden; margin-top: var(--pad); }
+.cover__stage--orbs .orb-stage { position: absolute; inset: 0; }
+.cover__body {
+  position: absolute; left: 50%; top: 54%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  height: 88vw; width: auto;
+  opacity: .18; pointer-events: none; z-index: 1;
+}
+@media (max-width: 720px) {
+  }
+
+/* top-left greeting (from bidisha-chowdhury.github.io) */
+.cover__hello { position: absolute; left: 0; top: 16px; z-index: 10; pointer-events: none; }
+.cover__eyebrow { display: block; font: 700 12px/1.2 var(--mono); letter-spacing: .02em; margin-bottom: 16px; }
+.cover__hello h1 { font: 600 clamp(2.4rem, 5vw, 4.2rem)/1 var(--sans); letter-spacing: -0.03em; margin: 0; }
+.cover__hello p { font: 300 13px/1 var(--sans); letter-spacing: .08em; color: #6b6760; margin: 12px 0 0; }
+.hand-underline {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='6' viewBox='0 0 300 6' preserveAspectRatio='none'%3E%3Cpath d='M0,4 C20,1 40,5 70,3 C100,1 130,5 160,3 C190,1 220,5 260,3 C280,2 290,4 300,3' stroke='%231D4ED8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: bottom; background-size: 100% 6px;
+  padding-bottom: 4px;
+}

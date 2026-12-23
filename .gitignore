@@ -1,0 +1,8 @@
+.DS_Store
+*.psd
+*.ai
+*.fig
+*.mov
+node_modules/
+notes/
+archive/

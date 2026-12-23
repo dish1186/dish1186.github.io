@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" class="fx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running tech: one visualization</title>
+<link rel="stylesheet" href="effort.css?v=20261222">
+<style>
+  html, body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+  body { padding: 0; overflow: hidden; }
+  .vtitle { margin-top: 0; }
+  .kinds { margin-top: 14px; }
+  .sh { margin-top: 22px; }
+  .sh canvas { margin-top: 2px; }
+  /* overview: numbers and notes live in the deep dive */
+  #block .vsub, #block .credit, #kinds span, .sh header span { display: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <!-- one visualization per frame: viz.html?part=measure or viz.html?part=shadows -->
+  <section id="measure" hidden>
+    <h3 class="vtitle">Current running tech that measures effort</h3>
+    <p class="vsub">Mentions per 1,000 r/AdvancedRunning messages, Nov 2025–Nov 2026</p>
+    <div class="bar"></div>
+    <div class="row" id="row"></div>
+  </section>
+  <section id="block" hidden>
+    <h3 class="vtitle">Top complaints about the two best effort proxies</h3>
+    <p class="vsub">Share of messages about each tool that raise a problem</p>
+    <div class="kinds" id="kinds"></div>
+    <div id="shadows"></div>
+  </section>
+<script>
+  // show only the requested part, and remove the other so effort.js skips it
+  const part = new URLSearchParams(location.search).get("part") === "shadows" ? "block" : "measure";
+  document.getElementById(part).hidden = false;
+  document.getElementById(part === "block" ? "measure" : "block").remove();
+</script>
+<script src="effort_data.js?v=20261222"></script>
+<script src="shadows_data.js?v=20261222"></script>
+<script src="effort.js?v=20261222"></script>
+</body>
+</html>

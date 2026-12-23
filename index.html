@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bidisha Chowdhury — Design Engineering</title>
+  <meta name="claude:search" content="A design engineering portfolio site with a kinetic typographic cover. A faint body outline with ten soft, blurred emotion orbs that drift and react to the cursor, on grainy paper. Below is a numbered work index linking to case study pages. Similar to editorial or Swiss-style designer portfolios.">
+  <meta name="description" content="Portfolio of Bidisha (Dish) Chowdhury, design engineer. Harvard MDE.">
+  <link rel="stylesheet" href="css/style.css?v=20261223o">
+  <link rel="stylesheet" href="css/hero-orbs.css?v=20261223j">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- COVER: body outline with floating emotion orbs (js/hero-orbs.js) -->
+  <header class="cover">
+    <div class="cover__stage cover__stage--orbs">
+      <div class="cover__hello">
+        <h1>Hi, I’m Bidisha.</h1>
+      </div>
+      <div class="orb-stage" id="orbStage" aria-hidden="true">
+        <img class="cover__body" src="assets/hero/bodyoutline.png" alt="">
+        <div class="borb borb--blob-a" id="orb-vulnerability"   data-word="Vulnerability" data-where="chest" style="--c1:#E8175D;--c2:#CC1455;--c3:#7B2D8E;--c4:rgba(123,45,142,0.08);--c-hi:rgba(255,180,200,0.75);--x:35%;--y:48%;--size:220px;--delay:0s;"></div>
+        <div class="borb borb--blob-b" id="orb-innerblue"        data-word="Sadness" data-where="throat" style="--c1:#0EA5E9;--c2:#2563EB;--c3:#4338CA;--c4:rgba(67,56,202,0.08);--c-hi:rgba(180,225,255,0.75);--x:40%;--y:52%;--size:140px;--delay:0.3s;"></div>
+        <div class="borb borb--blob-c" id="orb-connection-red"   data-word="Connection" data-where="hands" style="--c1:#E8175D;--c2:#BE123C;--c3:#881337;--c4:rgba(136,19,55,0.08);--c-hi:rgba(255,170,195,0.7);--x:18%;--y:50%;--size:130px;--delay:0.4s;"></div>
+        <div class="borb borb--blob-d" id="orb-connection-blue"  data-word="Calm" data-where="hands" style="--c1:#0EA5E9;--c2:#0284C7;--c3:#1E3A5F;--c4:rgba(30,58,95,0.08);--c-hi:rgba(180,230,255,0.75);--x:14%;--y:44%;--size:100px;--delay:0.6s;"></div>
+        <div class="borb borb--blob-e" id="orb-redtop"           data-word="Intuition" data-where="gut" style="--c1:#A3E635;--c2:#84CC16;--c3:#65A30D;--c4:rgba(101,163,13,0.08);--c-hi:rgba(220,255,160,0.72);--x:32%;--y:20%;--size:85px;--delay:1.2s;"></div>
+        <div class="borb borb--blob-f" id="orb-redbottom"        data-word="Joy" data-where="stomach" style="--c1:#A3E635;--c2:#7C3AED;--c3:#5B21B6;--c4:rgba(91,33,182,0.08);--c-hi:rgba(215,255,150,0.68);--x:28%;--y:72%;--size:80px;--delay:0.7s;"></div>
+        <div class="borb borb--blob-g" id="orb-tension"          data-word="Tension" data-where="stomach" style="--c1:#BE123C;--c2:#881337;--c3:#4C0519;--c4:rgba(76,5,25,0.05);--c-hi:rgba(255,160,180,0.6);--x:52%;--y:50%;--size:150px;--delay:0.9s;"></div>
+        <div class="borb borb--blob-h" id="orb-dysregulation"    data-word="Dysregulation" data-where="arms" style="--c1:#E8175D;--c2:#DC2626;--c3:#F97316;--c4:rgba(249,115,22,0.08);--c-hi:rgba(255,160,160,0.65);--x:65%;--y:46%;--size:180px;--delay:0.3s;"></div>
+        <div class="borb borb--blob-i" id="orb-green"            data-word="Safety" data-where="chest" style="--c1:#0D9488;--c2:#0EA5E9;--c3:#7DD3FC;--c4:rgba(125,211,252,0.08);--c-hi:rgba(160,245,240,0.7);--x:76%;--y:44%;--size:115px;--delay:0.5s;"></div>
+        <div class="borb borb--blob-j borb--ease" id="orb-ease"   data-word="Ease" data-where="feet" style="--c1:#F97316;--c2:#FB923C;--c3:#FCD34D;--c4:rgba(252,211,77,0.08);--c-hi:rgba(255,230,160,0.75);--x:62%;--y:70%;--size:90px;--delay:1.1s;"></div>
+      </div>
+    </div>
+
+    <nav class="labels labels--bottom">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="assets/cv/cv.pdf">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- WORK INDEX: rows are rendered from js/projects.js -->
+  <main>
+    <section id="work" class="index">
+      <h2 class="label">Selected work</h2>
+      <div id="work-list"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h2 class="label">About</h2>
+      <div class="about__grid">
+        <div class="about__text">
+          <p>
+            I am an <span class="hand-underline">interdisciplinary designer</span> interested in how
+            objects can support the body during moments of emotional and physical
+            vulnerability. Emotional states often manifest physically, and targeted
+            sensations such as pressure, texture, and form can meaningfully shift how
+            the body responds.
+          </p>
+          <p>
+            My process begins by mapping emotional states to specific regions of the
+            body, then presenting design projects that intervene at each site. This
+            portfolio documents an approach to <span class="hand-underline">designing through the lens of somatic awareness</span>.
+          </p>
+        </div>
+        <div class="about__facts">
+          <div>
+            <h3 class="label">Education</h3>
+            <ul>
+              <li><strong>M. Design Engineering</strong> — Harvard GSD + SEAS, 2026–2028</li>
+              <li><strong>B.S. Biomedical Engineering</strong> — University of Texas at Austin, 2018–2022</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="label">Experience</h3>
+            <ul>
+              <li><strong>Biomedical Engineer</strong> — GE Healthcare, 2022–2026</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h3 class="label">Contact</h3>
+    <div class="contact__links">
+      <a href="mailto:bidisha_chowdhury@mde.harvard.edu">bidisha_chowdhury@mde.harvard.edu</a>
+      <a href="https://www.linkedin.com/in/bidisha-c-1a8219220/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <script src="js/hero-orbs.js?v=20261223f"></script>
+  <script type="module" src="js/index.js?v=20261224d"></script>
+</body>
+</html>

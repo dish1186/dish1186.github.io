@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>64,107 runner messages, mapped — Bidisha Chowdhury</title>
+  <meta name="description" content="An interactive map of 64,107 runner forum messages, placed by meaning and grouped into nine themes.">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .map-page { padding: 0 var(--pad) 10vh; }
+    .map-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: end; padding: 6vh 0 3vh; border-bottom: 1px solid var(--ink); }
+    .map-title { font-size: clamp(40px, 6.4vw, 104px); letter-spacing: -0.04em; line-height: .92; font-weight: 500; }
+    .map-title .soft { color: var(--muted); }
+    .map-years { font: 700 12px/1.3 var(--mono); margin-top: 18px; }
+    .map-how { font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 46ch; }
+    .map-how b { color: var(--ink); font-weight: 500; }
+    .map-wrap { position: relative; margin-top: 18px; }
+    .map-wrap canvas { display: block; width: 100%; }
+    .map-tip { position: absolute; pointer-events: none; background: var(--paper); border: 1px solid var(--ink); padding: 6px 8px; font-size: 12px; line-height: 1.35; max-width: 260px; display: none; z-index: 5; }
+    .map-tip .m { font: 700 11px/1.3 var(--mono); color: var(--muted); }
+    .map-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px 32px; padding-top: 22px; }
+    .lg h3 { font: 700 12px/1.3 var(--mono); display: flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: default; }
+    .lg h3 .fam { display: inline-flex; gap: 1px; }
+    .lg h3 .fam i { display: block; width: 6px; height: 11px; }
+    .lg .row { display: flex; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.6; color: var(--muted); cursor: default; }
+    .lg .row:hover, .lg h3:hover { color: var(--ink); }
+    .lg h3, .lg .row { cursor: pointer; user-select: none; }
+    .lg .row.off, .lg h3.off { opacity: .35; }
+    .lg .row.off .num { background: none !important; color: var(--muted); box-shadow: inset 0 0 0 1px var(--muted); }
+    .lg h3.part .fam { opacity: .5; }
+    .map-tools { display: flex; gap: 0; align-items: center; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--ink); }
+    .map-tools button { font: 700 11px/1 var(--mono); background: none; color: var(--ink); border: 1px solid var(--ink); padding: 8px 12px; cursor: pointer; }
+    .map-tools button + button { border-left: 0; }
+    .map-tools button:hover { background: var(--ink); color: var(--paper); }
+    .map-tools span { font: 700 11px/1.3 var(--mono); color: var(--muted); margin-left: 16px; }
+    .lg .more { font: 700 11px/1 var(--mono); color: var(--muted); background: none; border: 0; padding: 0 0 0 33px; cursor: pointer; }
+    /* the open-topics arrow sits right after the theme name */
+    .lg { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; }
+    .lg h3 { margin-bottom: 0; }
+    .lg .more { padding: 2px 6px; font-size: 12px; }
+    .lg .rows { flex-basis: 100%; }
+    .lg .more:hover { color: var(--ink); }
+    .lg .more span { display: inline-block; transition: transform .15s; }
+    .lg .more[aria-expanded="true"] span { transform: rotate(180deg); }
+    .lg .rows { margin-top: 8px; }
+    .lg .num { flex: none; min-width: 22px; text-align: center; font: 700 10px/1.5 var(--mono); color: #fff; padding: 0 3px; }
+    .map-foot { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; padding: 36px 0 0; margin-top: 36px; border-top: 1px solid rgba(0,0,0,.15); }
+    .map-foot h2 { font: 700 12px/1.3 var(--mono); }
+    .map-foot p { font-size: 15px; line-height: 1.5; max-width: 66ch; color: var(--muted); }
+    .map-foot p + p { margin-top: .8em; }
+    .run-sec { margin-top: 12vh; border-top: 1px solid var(--ink); }
+    .run-title { font-size: clamp(34px, 4.8vw, 80px); }
+    .run-ctrl { display: flex; gap: 0; margin-top: 18px; }
+    .run-ctrl button { font: 700 11px/1 var(--mono); background: none; color: var(--ink); border: 1px solid var(--ink); padding: 9px 14px; cursor: pointer; }
+    .run-ctrl button + button { border-left: 0; }
+    .run-ctrl button.on { background: var(--ink); color: var(--paper); }
+    .run-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 18px; margin-top: 12px; border-top: 1px solid var(--ink); font-size: 13px; color: var(--muted); }
+    .run-legend span { display: inline-flex; align-items: center; gap: 7px; cursor: default; }
+    .run-legend span:hover { color: var(--ink); }
+    .run-legend i { width: 10px; height: 10px; display: block; }
+    @media (max-width: 720px) { .map-head, .map-foot { grid-template-columns: 1fr; } }
+    /* ?embed=1: just the map, its labels and legend, for the project overview */
+    html.embed body { padding: 0; overflow: hidden; }
+    html.embed .grain, html.embed nav.labels, html.embed footer.labels, html.embed .map-head,
+    html.embed .map-foot, html.embed .run-sec .map-head, html.embed .run-sec .run-ctrl { display: none; }
+    html.embed .run-sec { margin-top: 0; border-top: 0; }
+    html.embed .map-tools span { display: none; }
+    html.embed.v-run .map-page > .map-wrap, html.embed.v-map .run-sec, html.embed .run-legend { display: none; }
+    .view-ctrl { display: none; margin-bottom: 14px; }
+    /* share strip: each theme's share of the messages that fit a topic, largest first */
+    .share { margin-top: 18px; }
+    .share .cap { font: 700 11px/1.3 var(--mono); color: var(--muted); margin-bottom: 8px; }
+    .share .bar { display: flex; gap: 2px; height: 18px; }
+    .share .bar i { display: block; height: 100%; cursor: default; }
+    .share .bar i:first-child { border-radius: 4px 0 0 4px; } .share .bar i:last-child { border-radius: 0 4px 4px 0; }
+    .share .lab { position: relative; height: 34px; margin-top: 6px; }
+    .share .lab span { position: absolute; top: 0; font-size: 12px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+    .share .lab b { display: block; font-weight: 500; color: var(--ink); }
+    html.embed .view-ctrl { display: flex; }
+    .view-ctrl button { font: 700 11px/1 var(--mono); background: none; color: var(--ink); border: 1px solid var(--ink); padding: 9px 14px; cursor: pointer; }
+    .view-ctrl button + button { border-left: 0; }
+    .view-ctrl button.on { background: var(--ink); color: var(--paper); }
+    html.embed .map-page { padding: 0; }
+    html.embed .map-wrap { margin-top: 0; }
+  </style>
+  <script>if (new URLSearchParams(location.search).get("embed")) document.documentElement.classList.add("embed", "v-run");</script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <nav class="labels">
+    <a href="../../index.html">← Bidisha Chowdhury</a>
+    <a href="../../project.html?p=runner-map">About this project</a>
+  </nav>
+
+  <main class="map-page">
+    <div class="view-ctrl"><button id="vRun" class="on">Runners</button><button id="vMap">Map</button></div>
+    <header class="map-head">
+      <div>
+        <h1 class="map-title" id="title"></h1>
+        <p class="map-years">2005–2026 · six running and endurance forums</p>
+      </div>
+      <p class="map-how">Each dot is one forum message, placed by meaning: <b>nearby dots use similar language</b>.
+        Colors are nine themes; numbers are the topics inside them. Hover a number or a legend row to light up that topic,
+        or a theme name to light up its whole color family. Click any of them to switch it off.</p>
+    </header>
+
+    <div class="map-wrap"><canvas id="cv" role="img" aria-label="Map of runner forum messages colored by theme"></canvas><div class="map-tip" id="tip"></div></div>
+    <div class="map-tools"><button id="allOn">Show all</button><button id="allOff">Hide all</button><span>Click a theme to turn it on or off · open its topics for more detail</span></div>
+    <div class="map-legend" id="legend"></div>
+
+    <section class="run-sec">
+      <header class="map-head">
+        <div>
+          <h2 class="map-title run-title">The same messages.<br><span class="soft">In two runners.</span></h2>
+        </div>
+        <p class="map-how" id="runHow"></p>
+      </header>
+      <div class="run-ctrl"><button id="bMap">Map</button><button id="bRun" class="on">Runners</button></div>
+      <div class="map-wrap"><canvas id="rcv" role="img" aria-label="The messages redrawn as a dithered drawing of two runners, colored by theme"></canvas><div class="map-tip" id="rtip"></div></div>
+      <div class="run-legend" id="rlegend"></div>
+    </section>
+
+    <section class="map-foot">
+      <h2>Method</h2>
+      <div id="method"></div>
+    </section>
+  </main>
+
+  <footer class="labels labels--footer">
+    <span>© 2026 Bidisha Chowdhury</span>
+    <a href="../../project.html?p=runner-map">About this project →</a>
+  </footer>
+
+<script src="data.js"></script>
+<script src="map_meta.js"></script>
+<script src="runner_data.js"></script>
+<script>
+const M = window.MAP, META = window.META, N = M.n;
+// one hue family per theme; numbers carry topic identity, color carries the theme
+const FAM = {
+  "Training plans & workouts":       ["#2b3fd6","#1d2c9e","#5a6ce6","#8f9cf0"],
+  "Racing & race events":            ["#e2321f","#a8220f","#ee6a56","#f29a8c"],
+  "Food, weight & body chemistry":   ["#1f8a4c","#16693a","#3fae6a","#76c995"],
+  "Data, devices & lab tests":       ["#7a3fc4","#56288f","#9d6ee0","#bd9cec"],
+  "Pros, science & running culture": ["#0f8a8a","#0b6a6a","#35b0b0","#74cccc"],
+  "Shoes & gear":                    ["#8a6a3b","#6a4f2a","#b08b55","#c9a878"],
+  "Life, sleep & motivation":        ["#d14f8c","#a83a6d","#e57fb0","#eca2c4"],
+  "Injury, pain & illness":          ["#b3261e","#7d1a14","#d4574f","#e3908b"],
+  "Weather & heat":                  ["#c99a06","#a37c00","#e0b32a","#e8c45c"],
+};
+const topicColor = {}, seen = {};
+META.numbered.forEach(t => { const f = FAM[t.theme]; seen[t.theme] = seen[t.theme] || 0; topicColor[t.topic] = f[seen[t.theme]++ % f.length]; });
+for (const [tid, th] of Object.entries(META.topic_theme)) if (th && !(tid in topicColor)) topicColor[tid] = FAM[th][0];
+
+const raw = Uint8Array.from(atob(M.pts), c => c.charCodeAt(0));
+const X = new Float32Array(N), Y = new Float32Array(N), T = new Int16Array(N);
+for (let i = 0, o = 0; i < N; i++, o += 7) {
+  X[i] = (raw[o] | raw[o+1] << 8) / 65535; Y[i] = 1 - (raw[o+2] | raw[o+3] << 8) / 65535; T[i] = raw[o+4] - 1;
+}
+// ~110 far stragglers sit outside the frame (clipped to 0/1 at build time); they are not drawn on the map
+const OUT = new Uint8Array(N); for (let i = 0; i < N; i++) OUT[i] = X[i] <= 0 || X[i] >= 1 || Y[i] <= 0 || Y[i] >= 1;
+const nOut = OUT.reduce((a, b) => a + b, 0);
+const themedN = Array.from(T).filter(t => t >= 0 && META.topic_theme[t]).length;
+document.getElementById("title").innerHTML = `${N.toLocaleString()} runner messages.<br><span class="soft">Mapped.</span>`;
+document.getElementById("method").innerHTML = [
+  `Posts and comments from r/AdvancedRunning, LetsRun, Slowtwitch, TrainerRoad, intervals.icu and the Tymewear forums, keeping messages of 40+ characters. Most are from r/AdvancedRunning, 2025–26.`,
+  `Each message was turned into a sentence embedding (MiniLM), laid out in 2D with UMAP and clustered into topics with BERTopic (HDBSCAN). Topics are named by their most distinctive keywords; the nine color families are my hand grouping of those topics.`,
+  `Two runners: my own dithered drawing, sampled back to a ${window.RUN.cols}×${window.RUN.rows} pixel grid. Messages and drawing dots are both ordered along a Hilbert curve and matched by rank, so neighbours on the map stay neighbours on the runners. Each dot takes the theme most of its messages share, and each theme's share of dots stays within about a point of its share of messages. Where a theme lands on the body is an artifact of that matching, not a claim about the body.`,
+  `${Math.round(100 * (1 - themedN / N))}% of messages fit no topic and are shown as faint gray texture. ${nOut} messages sit in two tiny islands far from everything else and are left off the map so the rest can be drawn at a readable scale; they still count in the runners. The six callouts name the largest topic in six of the themes; their titles are mine, written from each topic's keywords. No usernames or message text are stored in this page.`
+].map(p => `<p>${p}</p>`).join("");
+
+// legend
+let hiTopic = null, hiTheme = null;
+const lg = document.getElementById("legend");
+META.themes.forEach(th => {
+  const box = document.createElement("div"); box.className = "lg";
+  const subs = META.numbered.filter(t => t.theme === th);
+  box.innerHTML = `<h3 data-theme="${th}"><span class="fam">${FAM[th].map(c => `<i style="background:${c}"></i>`).join("")}</span>${th}</h3>` +
+    `<button class="more" aria-expanded="false" aria-label="${subs.length} topics"><span>▾</span></button>` +
+    `<div class="rows" hidden>` + subs.map(t =>
+      `<div class="row" data-topic="${t.topic}"><span class="num" style="background:${topicColor[t.topic]}">${String(t.num).padStart(2, "0")}</span>${t.label}</div>`).join("") + `</div>`;
+  lg.appendChild(box);
+});
+// toggles: OFF holds hidden topic ids; a theme header switches every topic in that theme
+const OFF = new Set(), themeTopics = {};
+for (const [tid, th] of Object.entries(META.topic_theme)) if (th) (themeTopics[th] = themeTopics[th] || []).push(+tid);
+const isOn = t => !OFF.has(t);
+function syncLegend() {
+  lg.querySelectorAll("[data-topic]").forEach(r => r.classList.toggle("off", OFF.has(+r.dataset.topic)));
+  lg.querySelectorAll("[data-theme]").forEach(h => {
+    const ids = themeTopics[h.dataset.theme] || [], n = ids.filter(t => OFF.has(t)).length;
+    h.classList.toggle("off", n === ids.length); h.classList.toggle("part", n > 0 && n < ids.length);
+  });
+}
+lg.addEventListener("click", e => {
+  const more = e.target.closest(".more");
+  if (more) { const rows = more.nextElementSibling, open = rows.hidden; rows.hidden = !open; more.setAttribute("aria-expanded", open); return; }
+  const r = e.target.closest("[data-topic]"), h = e.target.closest("[data-theme]");
+  if (r) { const t = +r.dataset.topic; OFF.has(t) ? OFF.delete(t) : OFF.add(t); }
+  else if (h) { const ids = themeTopics[h.dataset.theme] || [], anyOn = ids.some(isOn); ids.forEach(t => anyOn ? OFF.add(t) : OFF.delete(t)); }
+  else return;
+  hiTopic = hiTheme = null; syncLegend(); draw();
+});
+document.getElementById("allOn").onclick = () => { OFF.clear(); syncLegend(); draw(); };
+document.getElementById("allOff").onclick = () => { Object.values(themeTopics).flat().forEach(t => OFF.add(t)); syncLegend(); draw(); };
+lg.addEventListener("mouseover", e => {
+  const r = e.target.closest("[data-topic]"), h = e.target.closest("[data-theme]");
+  hiTopic = r && isOn(+r.dataset.topic) ? +r.dataset.topic : null;
+  hiTheme = h && (themeTopics[h.dataset.theme] || []).some(isOn) ? h.dataset.theme : null; draw();
+});
+lg.addEventListener("mouseleave", () => { hiTopic = hiTheme = null; draw(); });
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
+const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+let W, H, PAD, tags = [];
+const P = (x, y) => [PAD + x * (W - 2 * PAD), PAD + y * (H - 2 * PAD)];
+function draw() {
+  W = cv.clientWidth; H = Math.round(Math.min(W * 0.72, 1000)); PAD = Math.max(14, W * 0.02);
+  const d = devicePixelRatio || 1; cv.style.height = H + "px"; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const s = W > 1000 ? 1.7 : 1.3, focus = hiTopic !== null || hiTheme !== null;
+  ctx.fillStyle = "#b9b5ad"; ctx.globalAlpha = .45;
+  for (let i = 0; i < N; i++) if (!OUT[i] && !(T[i] >= 0 && META.topic_theme[T[i]] && isOn(T[i]))) { const [x, y] = P(X[i], Y[i]); ctx.fillRect(x, y, s, s); }
+  for (const pass of [0, 1]) for (let i = 0; i < N; i++) {
+    const t = T[i]; if (OUT[i] || t < 0 || !META.topic_theme[t] || OFF.has(t)) continue;
+    const on = !focus || t === hiTopic || META.topic_theme[t] === hiTheme;
+    if ((pass === 1) !== (on && focus)) continue;
+    ctx.globalAlpha = on ? (focus ? .9 : .6) : .07;
+    ctx.fillStyle = topicColor[t]; const [x, y] = P(X[i], Y[i]); ctx.fillRect(x, y, s, s);
+  }
+  ctx.globalAlpha = 1;
+  tags = []; ctx.font = `700 10px ${css("--mono")}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const placed = [];
+  META.numbered.forEach(t => {
+    if (OFF.has(t.topic)) return;
+    let [x, y] = P(t.cx, t.cy); const w = 20, h = 13;
+    for (let k = 0; k < 8 && placed.some(b => Math.abs(b[0] - x) < w && Math.abs(b[1] - y) < h); k++) y += (k % 2 ? -1 : 1) * (k + 1) * 7;
+    placed.push([x, y]);
+    ctx.globalAlpha = focus && !(t.topic === hiTopic || t.theme === hiTheme) ? .25 : 1;
+    ctx.fillStyle = topicColor[t.topic]; ctx.fillRect(x - w / 2, y - h / 2, w, h);
+    ctx.fillStyle = "#fff"; ctx.fillText(String(t.num).padStart(2, "0"), x, y + .5);
+    tags.push({ x, y, w, h, t });
+  });
+  ctx.globalAlpha = 1;
+  callouts(ctx, W, H, tags);
+  if (typeof rStatic === "function" && RW) rStatic();
+}
+function wrap(text, maxW, c = ctx) {
+  const words = text.split(" "), lines = []; let line = "";
+  for (const w of words) { const t = line ? line + " " + w : w; if (c.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  lines.push(line); return lines;
+}
+// nine callouts, one per theme, name a topic, not a person: the biggest topic in six themes spread around the map
+const CALLOUTS = [[45, "Carbs, eating and body weight"], [49, "Shoes"], [60, "Heat, cold and weather"],
+  [20, "Power, breathing and wearable data"], [31, "5k and 10k race times"], [58, "Calf and Achilles pain"], [0, "Coaches and coaching"],
+  [54, "Pro runners and championships"], [51, "Sleep, kids and fitting runs in"]];   // one per theme
+function callouts(ctx, W, H, tags) {
+  if (W < 560) return;
+  const ink = css("--ink"), paper = css("--paper"), muted = css("--muted");
+  const boxes = [], bw = Math.min(190, W * 0.16), dist = Math.min(150, W * 0.12), cxm = W / 2, cym = H / 2;
+  CALLOUTS.forEach(([num, title]) => {
+    const tg = tags.find(b => b.t.num === num); if (!tg) return;
+    const { x: px, y: py, t } = tg;
+    // while a theme or topic is hovered, callouts for anything else fade back
+    const focus = hiTopic !== null || hiTheme !== null;
+    ctx.globalAlpha = focus && !(t.topic === hiTopic || t.theme === hiTheme) ? .2 : 1;
+    let dx = px - cxm, dy = py - cym; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+    ctx.font = `500 14px ${css("--sans")}`;
+    const lines = wrap(title, bw - 16, ctx), bh = lines.length * 17 + 12;   // the topic name only
+    let bx = px + dx * dist - (dx < 0 ? bw : 0), by = py + dy * dist - bh / 2;
+    bx = Math.max(4, Math.min(W - bw - 4, bx)); by = Math.max(4, Math.min(H - bh - 4, by));
+    // never sit on top of its own tag: drop the box below it
+    if (px > bx - 14 && px < bx + bw + 14 && py > by - 14 && py < by + bh + 14) by = py + 40;
+    // step past boxes already placed
+    for (let k = 0; k < 6; k++) { const hit = boxes.find(b => bx < b[0] + b[2] + 6 && bx + bw + 6 > b[0] && by < b[1] + b[3] + 6 && by + bh + 6 > b[1]); if (!hit) break; by = hit[1] + hit[3] + 10; }
+    by = Math.min(H - bh - 4, by); boxes.push([bx, by, bw, bh]);
+    const ax = Math.max(bx, Math.min(bx + bw, px)), ay = Math.max(by, Math.min(by + bh, py));
+    ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ax, ay); ctx.stroke();
+    ctx.strokeRect(px - tg.w / 2 - 2.5, py - tg.h / 2 - 2.5, tg.w + 5, tg.h + 5);
+    ctx.fillStyle = topicColor[t.topic]; ctx.fillRect(px - 10, py - 6.5, 20, 13);
+    ctx.fillStyle = "#fff"; ctx.font = `700 10px ${css("--mono")}`; ctx.textAlign = "center"; ctx.fillText(String(num).padStart(2, "0"), px, py + .5);
+    ctx.fillStyle = paper; ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
+    ctx.fillStyle = topicColor[t.topic]; ctx.fillRect(bx, by, 4, bh);
+    ctx.fillStyle = ink; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.font = `500 14px ${css("--sans")}`;
+    lines.forEach((l, i) => ctx.fillText(l, bx + 10, by + 7 + i * 17));
+    ctx.globalAlpha = 1;
+    ctx.textBaseline = "middle";
+  });
+}
+cv.addEventListener("mousemove", e => {
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const t = tags.find(b => Math.abs(b.x - mx) <= b.w / 2 + 2 && Math.abs(b.y - my) <= b.h / 2 + 2);
+  if (!t) { tip.style.display = "none"; if (hiTopic !== null && !hiTheme) { hiTopic = null; draw(); } return; }
+  tip.innerHTML = `<b>${String(t.t.num).padStart(2, "0")} · ${t.t.label}</b><br><span class="m">${t.t.theme} · ${t.t.n.toLocaleString()} messages</span>`;
+  tip.style.display = "block"; tip.style.left = Math.min(mx + 14, r.width - 270) + "px"; tip.style.top = (my + 14) + "px";
+  if (hiTopic !== t.t.topic) { hiTopic = t.t.topic; hiTheme = null; draw(); }
+});
+cv.addEventListener("mouseleave", () => { tip.style.display = "none"; if (hiTopic !== null) { hiTopic = null; draw(); } });
+new ResizeObserver(draw).observe(cv);
+
+// ---- two runners: the same messages poured into a dithered drawing ----
+const R = window.RUN, D0 = R.n_dots, GRAY = "#b9b5ad";
+const RC = R.themes.map(th => FAM[th][0]);
+const tIdx = Object.fromEntries(R.themes.map((t, i) => [t, i]));
+const MT = new Int8Array(N); for (let i = 0; i < N; i++) { const th = T[i] >= 0 ? META.topic_theme[T[i]] : null; MT[i] = th ? tIdx[th] : -1; }
+const dRaw = new Uint16Array(Uint8Array.from(atob(R.dots), c => c.charCodeAt(0)).buffer);
+const DX0 = new Float32Array(D0), DY0 = new Float32Array(D0);
+for (let k = 0; k < D0; k++) { DX0[k] = dRaw[2*k]; DY0[k] = dRaw[2*k+1]; }
+const m2d0 = new Uint16Array(Uint8Array.from(atob(R.msg2dot), c => c.charCodeAt(0)).buffer), DT0 = R.dot_theme;
+// bigger pixels: merge the drawing's squares into 2x2 blocks; each block takes the theme most of its squares have
+const BLK = 2, blkOf = new Map(), dot2blk = new Int32Array(D0), bx = [], by = [], bCounts = [];
+for (let k = 0; k < D0; k++) {
+  const key = Math.floor(DX0[k] / BLK) * 4096 + Math.floor(DY0[k] / BLK);
+  let b = blkOf.get(key); if (b === undefined) { b = bx.length; blkOf.set(key, b); bx.push(Math.floor(DX0[k] / BLK)); by.push(Math.floor(DY0[k] / BLK)); bCounts.push({}); }
+  dot2blk[k] = b; bCounts[b][DT0[k]] = (bCounts[b][DT0[k]] || 0) + 1;
+}
+const D = bx.length, DX = Float32Array.from(bx), DY = Float32Array.from(by);
+const DT = bCounts.map(c => +Object.entries(c).sort((a, b) => b[1] - a[1] || (+b[0] >= 0) - (+a[0] >= 0))[0][0]);
+const m2d = Uint32Array.from(m2d0, k => dot2blk[k]);
+const JX = new Float32Array(N), JY = new Float32Array(N);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < N; i++) { JX[i] = rnd() * .8 + .1; JY[i] = rnd() * .8 + .1; }
+document.getElementById("runHow").innerHTML = `Every message from the map, poured into a dithered drawing of two runners. Each of the ${D.toLocaleString()} squares holds about ${Math.round(N / D)} messages and <b>takes the color of the theme most of them are about</b>; gray squares are mostly messages that fit no topic. Hover a theme to find it on the body.`;
+const rlg = document.getElementById("rlegend"); let rHi = null;
+rlg.innerHTML = META.themes.map(t => { const i = tIdx[t]; return `<span data-t="${i}"><i style="background:${RC[i]}"></i>${t} · ${(100 * R.dot_totals[i] / D).toFixed(1)}%</span>`; }).join("") +
+  `<span data-t="-1"><i style="background:${GRAY}"></i>no topic · ${(100 * R.dot_totals[R.themes.length] / D).toFixed(1)}%</span>`;
+rlg.addEventListener("mouseover", e => { const s = e.target.closest("[data-t]"); rHi = s ? +s.dataset.t : null; rStatic(); });
+rlg.addEventListener("mouseleave", () => { rHi = null; rStatic(); });
+let X0 = 1e9, Y0 = 1e9, X1 = 0, Y1 = 0;
+for (let k = 0; k < D; k++) { X0 = Math.min(X0, DX[k]); Y0 = Math.min(Y0, DY[k]); X1 = Math.max(X1, DX[k]); Y1 = Math.max(Y1, DY[k]); }
+X0 -= 2; Y0 -= 2; const GW = X1 - X0 + 3, GH = Y1 - Y0 + 3;
+const rcv = document.getElementById("rcv"), rctx = rcv.getContext("2d"), rtip = document.getElementById("rtip");
+let RW, RH, cell, rState = 0, rt = 0, ranim = null, poured = false;
+// on the overview the runner canvas pours into the labelled map's exact layout, so the two views hand over seamlessly
+const EMBED = document.documentElement.classList.contains("embed");
+let MH = 0, MPAD = 0, CHt = 0;
+function rSize(h) {
+  CHt = Math.round(h); const d = devicePixelRatio || 1;
+  rcv.style.height = CHt + "px"; rcv.width = RW * d; rcv.height = CHt * d; rctx.setTransform(d, 0, 0, d, 0, 0);
+}
+function rLayout() {
+  // crop to the drawing itself (plus a 2-square margin) so each square gets as big as the width allows
+  RW = rcv.clientWidth; cell = RW / GW; RH = Math.round(cell * GH);
+  MH = EMBED ? Math.round(Math.min(RW * 0.72, 1000)) : RH; MPAD = Math.max(14, RW * 0.02);
+  rSize(MH + (RH - MH) * ease(rt));
+}
+const mapP = i => EMBED ? [MPAD + X[i] * (RW - 2 * MPAD), MPAD + Y[i] * (MH - 2 * MPAD)] : [RW * .04 + X[i] * RW * .92, RH * .05 + Y[i] * RH * .9];
+const runP = i => { const k = m2d[i]; return [(DX[k] - X0 + JX[i]) * cell, (DY[k] - Y0 + JY[i]) * cell]; };
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const rCol = ti => ti < 0 ? GRAY : RC[ti];
+function rParticles(p) {
+  const e = ease(p); if (EMBED) rSize(MH + (RH - MH) * e);
+  rctx.clearRect(0, 0, RW, CHt); const s = Math.max(1.2, cell * .45);
+  for (const pass of [0, 1]) for (let i = 0; i < N; i++) {
+    const ti = MT[i]; if (OUT[i] || (ti >= 0) !== (pass === 1)) continue;
+    const [ax, ay] = mapP(i), [bx, by] = runP(i);
+    rctx.fillStyle = rCol(ti); rctx.globalAlpha = ti < 0 ? .45 : .7;
+    rctx.fillRect(ax + (bx - ax) * e, ay + (by - ay) * e, s, s);
+  }
+  rctx.globalAlpha = 1;
+}
+// the theme legend drives the runners as well: a theme switched off goes gray, hovering one dims the rest
+const thOff = th => (themeTopics[th] || []).every(t => OFF.has(t));
+const thLit = th => hiTheme !== null ? th === hiTheme : hiTopic !== null ? META.topic_theme[hiTopic] === th : rHi === null || R.themes[rHi] === th;
+function rRunners() {
+  if (EMBED && CHt !== RH) rSize(RH);
+  rctx.clearRect(0, 0, RW, RH); const sq = Math.max(1, cell * .9), focus = hiTheme !== null || hiTopic !== null || rHi !== null;
+  for (let k = 0; k < D; k++) {
+    const ti = DT[k], th = ti < 0 ? null : R.themes[ti], gray = ti < 0 || thOff(th);
+    rctx.globalAlpha = !focus ? 1 : (!gray && thLit(th)) ? 1 : .12;
+    rctx.fillStyle = gray ? GRAY : RC[ti]; rctx.fillRect((DX[k] - X0) * cell, (DY[k] - Y0) * cell, sq, sq);
+  }
+  rctx.globalAlpha = 1;
+  if (document.documentElement.classList.contains("embed")) callouts(rctx, RW, RH, rTags());
+}
+// a topic sits on the runners where most of its messages landed: the block holding the most of them
+const topicBlk = {};
+function rTags() {
+  return CALLOUTS.map(([num]) => {
+    const t = META.numbered.find(x => x.num === num); if (!t || OFF.has(t.topic)) return null;
+    let best = topicBlk[t.topic];
+    if (best === undefined) { const cnt = new Map(); for (let i = 0; i < N; i++) if (T[i] === t.topic) cnt.set(m2d[i], (cnt.get(m2d[i]) || 0) + 1);
+      let bn = 0; best = -1; for (const [k, n] of cnt) if (n > bn) { bn = n; best = k; } topicBlk[t.topic] = best; }
+    if (best < 0) return null;
+    return { x: (DX[best] - X0 + .5) * cell, y: (DY[best] - Y0 + .5) * cell, w: 20, h: 13, t };
+  }).filter(Boolean);
+}
+function rMap() {
+  if (EMBED && CHt !== MH) rSize(MH);
+  rctx.clearRect(0, 0, RW, CHt); const s = Math.max(1.2, cell * .45);
+  for (const pass of [0, 1]) for (let i = 0; i < N; i++) {
+    const ti = MT[i]; if (OUT[i] || (ti >= 0) !== (pass === 1)) continue;
+    rctx.globalAlpha = (ti < 0 ? .45 : .7) * (rHi === null || ti === rHi ? 1 : .1); rctx.fillStyle = rCol(ti);
+    const [x, y] = mapP(i); rctx.fillRect(x, y, s, s);
+  }
+  rctx.globalAlpha = 1;
+}
+function rStatic() { if (!ranim) rState ? rRunners() : rMap(); }
+function rGo(to, done) {
+  document.getElementById("bRun").classList.toggle("on", to === 1); document.getElementById("bMap").classList.toggle("on", to === 0);
+  cancelAnimationFrame(ranim); const from = rt, start = performance.now();
+  const step = now => { const k = Math.min(1, (now - start) / 1800); rt = from + (to - from) * k; rParticles(rt);
+    if (k < 1) ranim = requestAnimationFrame(step); else { ranim = null; rState = to; rStatic(); if (done) done(); } };
+  ranim = requestAnimationFrame(step);
+}
+document.getElementById("bMap").onclick = () => { poured = true; rGo(0); };
+document.getElementById("bRun").onclick = () => { poured = true; rGo(1); };
+rcv.addEventListener("mousemove", e => {
+  if (ranim || !rState) { rtip.style.display = "none"; return; }
+  const r = rcv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, gx = Math.floor(mx / cell) + X0, gy = Math.floor(my / cell) + Y0;
+  let k = -1; for (let j = 0; j < D; j++) if (DX[j] === gx && DY[j] === gy) { k = j; break; }
+  if (k < 0) { rtip.style.display = "none"; return; }
+  const ti = DT[k];
+  rtip.innerHTML = `<b>${ti < 0 ? "Mostly no topic" : R.themes[ti]}</b><br><span class="m">one square ≈ ${Math.round(N / D)} messages</span>`;
+  rtip.style.display = "block"; rtip.style.left = Math.min(mx + 14, r.width - 270) + "px"; rtip.style.top = (my + 14) + "px";
+});
+rcv.addEventListener("mouseleave", () => rtip.style.display = "none");
+new ResizeObserver(() => { if (rcv.clientWidth === RW) return; rLayout(); rStatic(); }).observe(rcv);   // width only: the pour changes the height itself
+// start as the map; pour into the runners the first time the section scrolls into view
+document.getElementById("bRun").classList.remove("on"); document.getElementById("bMap").classList.add("on");
+new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !poured) { poured = true; ob.disconnect(); setTimeout(() => rGo(1), 400); } }, { threshold: .45 }).observe(rcv);
+</script>
+<script>
+// overview: a share strip, then one theme legend, under whichever view is showing
+if (document.documentElement.classList.contains("embed")) {
+  const cnt = {}; let tot = 0;
+  for (let i = 0; i < N; i++) { const th = T[i] >= 0 ? META.topic_theme[T[i]] : null; if (th) { cnt[th] = (cnt[th] || 0) + 1; tot++; } }
+  const rows = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  const short = { "Training plans & workouts": "Training", "Racing & race events": "Racing", "Food, weight & body chemistry": "Food & body",
+    "Data, devices & lab tests": "Data & devices", "Pros, science & running culture": "Pros & culture", "Shoes & gear": "Shoes",
+    "Life, sleep & motivation": "Life & sleep", "Injury, pain & illness": "Injury", "Weather & heat": "Weather" };
+  const sh = document.createElement("div"); sh.className = "share";
+  let x = 0;
+  sh.innerHTML = `<div class="cap">Share of the ${tot.toLocaleString()} messages that fit a topic (${Math.round(100 * tot / N)}% of all)</div>
+    <div class="bar">${rows.map(([th, n]) => `<i data-theme="${th}" title="${th} · ${(100 * n / tot).toFixed(1)}%" style="flex:${n};background:${FAM[th][0]}"></i>`).join("")}</div>
+    <div class="lab">${rows.map(([th, n]) => { const l = x; x += n / tot; return n / tot >= .07 ? `<span style="left:${(100 * l).toFixed(2)}%"><b>${short[th]}</b>${Math.round(100 * n / tot)}%</span>` : ""; }).join("")}</div>`;
+  sh.addEventListener("mouseover", e => { const b = e.target.closest("[data-theme]"); hiTheme = b ? b.dataset.theme : null; hiTopic = null; draw(); });
+  sh.addEventListener("mouseleave", () => { hiTheme = null; draw(); });
+  document.querySelector(".map-page").append(sh, document.querySelector(".map-tools"), document.getElementById("legend"));
+}
+// overview toggle: Runners (default) or the labelled map
+const vSet = v => { const c = document.documentElement.classList; c.toggle("v-run", v === "run"); c.toggle("v-map", v === "map");
+  document.getElementById("vRun").classList.toggle("on", v === "run"); document.getElementById("vMap").classList.toggle("on", v === "map"); };
+// toggling pours the dots: runners -> map, then the labelled map takes over; map -> runners the other way round
+let vNow = "run";
+document.getElementById("vMap").onclick = () => { if (vNow === "map") return; vNow = "map";
+  document.getElementById("vRun").classList.remove("on"); document.getElementById("vMap").classList.add("on");
+  poured = true; rGo(0, () => { if (vNow === "map") vSet("map"); }); };
+document.getElementById("vRun").onclick = () => { if (vNow === "run") return; vNow = "run";
+  rt = 0; rState = 0; vSet("run"); poured = true; requestAnimationFrame(() => { rLayout(); rMap(); rGo(1); }); };
+// report height to the overview page that embeds this map
+if (parent !== window) { const tell = () => parent.postMessage({ runnerEmbedHeight: Math.ceil(document.querySelector("main").getBoundingClientRect().height) }, "*");
+  new ResizeObserver(tell).observe(document.body); addEventListener("load", tell); }
+</script>
+</body>
+</html>
