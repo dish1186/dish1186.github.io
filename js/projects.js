@@ -219,13 +219,13 @@ export const projects = [
         head: 'Too much paperwork to make sense of.',
         body: 'A child’s records are scattered across doctors, therapists, the school, and insurance, and they rarely share with each other. So the parent ends up chasing down every piece and making sense of it alone.',
       } },
-      { title: 'Who holds a piece of the record, and what each one hands the parent', img: 'assets/projects/mara/deck/paper-stacks.png?v=4', bare: true },
+      { title: 'Who holds a piece of the record, and what each one hands the parent', img: 'assets/projects/mara/deck/paper-stacks.png?v=4', bare: true, wide: true },
       { beat: {
         num: 2,
         head: 'Too many steps, repeated every year.',
         body: 'Before a child gets support, the school has to evaluate them, agree they qualify, and write a plan. Then the plan has to be reviewed again every year.',
       } },
-      { title: 'The process, step by step', img: 'assets/projects/mara/deck/iep-our-experience.gif?v=4', bare: true },
+      { title: 'The process, step by step', img: 'assets/projects/mara/deck/iep-our-experience.gif?v=4', bare: true, wide: true },
       { beat: {
         num: 3,
         head: 'The meeting is hard to keep up with.',
@@ -248,7 +248,7 @@ export const projects = [
           'When it’s time for the meeting, the device comes into the room with you. My teammates built a working version and did the legal research behind MARA.',
         ],
       } },
-      { title: 'MARA demo at the meeting table, start to finish', video: 'assets/projects/mara/clips/full-table.mp4?v=3', poster: 'assets/projects/mara/clips/full-table.jpg?v=3', cap: 'The whole meeting in one run: the device on the table and the parent’s phone, from teaching MARA the parent’s voice to the summary. The clips below break it down.' },
+      { title: 'MARA demo at the meeting table, start to finish', video: 'assets/projects/mara/clips/full-table.mp4?v=3', poster: 'assets/projects/mara/clips/full-table.jpg?v=3', loop: true, blend: true, cap: 'The whole meeting in one run: the device on the table and the parent’s phone, from teaching MARA the parent’s voice to the summary. The clips below break it down.' },
       { title: 'Working prototype on a desk', img: 'assets/projects/mara/process/prototype-desk.jpg', half: true, cap: 'A 3D-printed puck with a small face display, a dial, buttons, and a speaker grille, on a Seeed Studio XIAO ESP32S3 Sense.' },
       { title: 'Display states', img: 'assets/projects/mara/process/prototype-display-states.jpg', half: true, cap: 'Pixel icons on the face show when it is transcribing, has saved a flag, is muted, paused, or low on battery.' },
       { essay: {
@@ -295,12 +295,13 @@ export const projects = [
       } },
       { essay: {
         title: 'Design decisions',
+        cols: true,
         body: [
           'Each one came from asking: can the parent use this while six people are talking?',
           '- Each prompt has one label, one question, and one reason, so a glance is enough.\n- The app and the device share one colour key: green matches your records, yellow is maybe, red is important, and blue is get it in writing.\n- Maybe ask cards slide away on their own, so the parent never has to clear them. Only Important alerts take over the screen.\n- Marks look like a lawyer’s annotations. The earlier notebook style looked too much like school.\n- People show up by role (Chair, Psychologist, Teacher), never by name.\n- I cut anything that needed explaining, including the progress bar, placeholder screens, and Back buttons.\n- The whole app uses five text sizes, puts titles at one height, and keeps the main button on the right.\n- Colour is never the only signal, since flags also carry a ?, !, or ✓. Voice setup works by holding or tapping, and small grey text was darkened for contrast.',
         ],
       } },
-      { title: 'Transcript screen, before and after', label: 'Before and after: the transcript screen', phones: [
+      { title: 'Transcript screen, before and after', label: 'Before and after: the transcript screen', big: true, phones: [
         { img: 'assets/projects/mara/iteration/transcript-before.png', label: 'Before', note: 'A boxed panel, a red ruled margin, and “Listening”. It read like a school notebook.', alt: 'Earlier transcript screen with a boxed panel, a red ruled margin line, and a Listening pill' },
         { img: 'assets/projects/mara/iteration/transcript-after.png', label: 'After', note: 'No box, a soft grey divider, a title, “Transcribing”, and a clear way to end the meeting.', alt: 'Current transcript screen with a title, a grey divider, a Transcribing pill, and an End meeting button' },
       ] },

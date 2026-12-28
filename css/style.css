@@ -345,4 +345,18 @@ img { max-width: 100%; display: block; }
 .case__video.case__viz--narrow video { max-width: 320px; margin: 0 auto; background: transparent; }
 .case__video.case__viz--narrow figcaption { max-width: 320px; margin-left: auto; margin-right: auto; }
 .case[data-p="mara"] .case__video video { background: transparent; }
-.case__essay--center { max-width: 640px; }   /* a short block, centred on the page */
+/* My role: a tone-step panel on the shared column, content centred inside it */
+.case__essay--center { background: rgba(31,30,28,.045); padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); }
+.case__essay.case__essay--center > * { max-width: 620px; margin-left: auto; margin-right: auto; }
+/* long lists in two columns, so the right half isn't empty */
+.case__essay--cols ul { max-width: none; column-count: 2; column-gap: 48px; }
+.case__essay--cols ul li { break-inside: avoid; }
+@media (max-width: 760px) { .case__essay--cols ul { column-count: 1; } }
+/* before/after phones at the same size as the clips */
+.case__phones--big .case__phone { max-width: 300px; }
+/* high-res illustrations run wider than the text column so their labels grow */
+@media (min-width: 1100px) { .case__viz--wide { max-width: 1200px; } }
+/* phone clips: crop to the phone outline so no flat box shows on the grained page */
+.case__annot .case__clip, .case__heropair video.is-phone { clip-path: inset(1.78% 3.38% round 12.6% / 6.2%); }
+/* the table demo: darken lets the page show through the video's flat background */
+.case__video--blend video { mix-blend-mode: darken; box-shadow: none !important; background: transparent; }
