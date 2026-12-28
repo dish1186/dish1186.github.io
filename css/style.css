@@ -336,13 +336,11 @@ img { max-width: 100%; display: block; }
 .case__personas-head h3 { font: 700 clamp(22px, 2.4vw, 32px)/1.1 var(--sans); letter-spacing: -0.02em; }
 .case__personas-head p { font: 13px/1.4 var(--mono); color: var(--muted); margin-top: 8px; }
 
-/* MARA: one left edge for header and content, balanced heading wraps, readable fact labels */
-.case[data-p="mara"] .case__head, .case[data-p="mara"] .case__facts { max-width: 960px; margin-left: auto; margin-right: auto; }
+/* MARA: balanced heading wraps */
 .case[data-p="mara"] .case__beat h3,
 .case[data-p="mara"] .case__essay h3,
 .case[data-p="mara"] .case__annot h3 { text-wrap: balance; }
 .case[data-p="mara"] .case__beat h3 { max-width: 30ch; }
-.case[data-p="mara"] .case__facts dt { font-size: 13px; }
 .case[data-p="mara"] .case__phone p:not(.case__phonenote) { font: 700 14px/1.35 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
 .case__video.case__viz--narrow video { max-width: 320px; margin: 0 auto; background: transparent; }
 .case__video.case__viz--narrow figcaption { max-width: 320px; margin-left: auto; margin-right: auto; }

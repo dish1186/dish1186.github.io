@@ -185,7 +185,8 @@ export const projects = [
     title: 'MARA',
     year: '2026',
     context: 'Harvard class project',
-    role: 'UI/UX design · Wireframing · Prototyping · Usability testing (synthetic personas)',
+    role: 'App UI/UX design · 4-person team',
+    skills: ['UI design', 'UX design', 'Wireframing', 'Prototyping', 'Motion design', 'Usability testing (synthetic personas)'],
     duration: 'Fall 2026 · in progress',
     tags: ['UI', 'product', 'AI', 'civic'],   // still used on the home list
     hideTags: true,
