@@ -184,44 +184,177 @@ export const projects = [
     id: 'mara',
     title: 'MARA',
     year: '2026',
-    context: 'Harvard MDE · FDEP',
-    role: 'UI and interaction design: app screens, in-meeting flow, animated demo · with Aino, Derek, Ishmam',
-    duration: 'Fall 2026 · semester-long team project',
+    context: 'Harvard class project',
+    role: 'UI/UX design · Wireframing · Prototyping · Usability testing (synthetic personas)',
+    duration: 'Fall 2026 · in progress',
     tags: ['UI', 'product', 'AI', 'civic'],   // still used on the home list
     hideTags: true,
-    skills: ['UI design', 'Interaction design', 'UX research', 'Prototyping', 'Motion design', 'Illustration'],
-    oneLiner: 'A tabletop device and phone app that help parents follow and speak up in IEP meetings. MARA listens and suggests; the parent decides.',
-    hero: 'assets/projects/mara/render.png',
+    oneLiner: 'A tabletop device and phone app that help parents follow and speak up in school meetings about their child’s special needs accommodations. It transcribes the meeting and flags when what the team says doesn’t match the child’s records.',
+    hero: 'assets/projects/mara/hero-screens.png?v=3',
     heroTop: true,   // show the hero above the gallery
-    heroAlt: 'MARA tabletop device, AI render',
-    heroCaption: 'AI render (Vizcom)',
-    // overview screen: clips from the one-minute demo, then the screen system
+    heroWide: true,
+    heroPair: [
+      { img: 'assets/projects/mara/render.png', alt: 'MARA tabletop device, AI render', glow: [[10.7, 15.1, 'yellow'], [23.6, 27.6, 'red']] },
+      { video: 'assets/projects/mara/hero-phone.mp4?v=3', poster: 'assets/projects/mara/hero-phone.jpg?v=3', cls: 'is-phone', alt: 'MARA app animation: the Transcribing now screen, then a live transcript filling in with marks and a Maybe ask card that the parent answers, then an alert about the disability category' },
+    ],
+    heroAlt: 'Three MARA screens: a live transcript with marks, the grounding screen, and a category flag with a suggested question',
+    // overview screen: demo clips, the problem, the screen system, then the consent testing story
     gallery: [
-      { title: 'In the meeting', img: 'assets/projects/mara/gifs/demo-vague-claim.gif', kicker: 'In the meeting', cap: 'A teacher says the child is “making progress in the group.” MARA underlines the vague claim, the device glows, and a suggested question slides up, backed by the parent’s own evidence.' },
+      { essay: {
+        title: 'My role',
+        body: [
+          '- A four-person team project.\n- I designed the app’s UI/UX, from wireframes to clickable Figma prototypes and animated demos: the setup, consent, meeting, and summary flows, the annotation system, and the type and colour system.\n- I tested the consent flow over five rounds with synthetic personas.',
+        ],
+      } },
       { essay: {
         title: 'The problem',
         body: [
-          'Schools, clinicians and insurers each hold part of a neurodivergent child’s record but rarely share it, so caregivers collect the documentation and advocate in each system themselves. The IEP meeting is where this comes to a head: parents sit across from a chair, teachers and a school psychologist who know the rules and the vocabulary, and small moves in that room, like a vague progress claim or a broad disability category, shape the child’s goals for the year.',
-          'We designed from inside a teammate’s live IEP case, grounded in a federal legal corpus (IDEA, Section 504, ADA Title II, case law). The finding: parents don’t lack information so much as the ability to use it in the room. MARA annotates rather than interrupts, and every prompt can be dismissed with “Not relevant” or “Not now.”',
+          'Getting a neurodivergent child accommodations at school runs into three problems.',
         ],
       } },
-      { title: 'Before the meeting', img: 'assets/projects/mara/gifs/demo-setup.gif', kicker: 'Before the meeting', cap: 'A ready check, then a grounding screen: “Your child is okay. You know them best.”', half: true },
-      { title: 'Category flag', img: 'assets/projects/mara/gifs/demo-category-flag.gif', kicker: 'Category flag', cap: 'When the chair proposes Other Health Impairment, a full-screen flag explains why a broad category can lower goals.', half: true },
-      { title: 'Decision and summary', img: 'assets/projects/mara/gifs/demo-goal-summary.gif', kicker: 'Decision → summary', cap: 'A measurable goal gets an amber highlight to get in writing, then MARA sums up what was decided and what is still open.', half: true },
-      { title: 'After the meeting', img: 'assets/projects/mara/gifs/demo-reassurance.gif', kicker: 'After the meeting', cap: 'The emotional arc is designed as deliberately as the legal one, closing with reassurance and a route to other parents.', half: true },
-      { title: 'Working prototype on a desk', img: 'assets/projects/mara/process/prototype-desk.jpg', kicker: 'Physical prototype · photo', cap: 'The team’s working tabletop device: a 3D-printed puck with a small face display, a dial, buttons and a speaker grille, built on a Seeed Studio XIAO ESP32S3 Sense.', half: true },
-      { title: 'Display states', img: 'assets/projects/mara/process/prototype-display-states.jpg', kicker: 'Display states · photo', cap: 'Pixel icons for the face display: recording, flag saved, low battery, muted, paused and saved.', half: true },
-      { title: 'Screen system', img: 'assets/projects/mara/screens-flow.jpg', kicker: 'Screen system', cap: 'Seven moments, one job each: ready check, grounding, listening, suggestion, category flag, summary, reassurance.' },
-      { title: 'Marking language and supporting screens', img: 'assets/projects/mara/screens-system.jpg', kicker: 'Marking language', cap: 'Green highlights for evidence, amber for decisions, red squiggles for vague claims, a red ring for a category to question. Plus settings, evidence and the marked transcript afterward.' },
-      { title: '8-bit exploration', img: 'assets/projects/mara/explore-8bit.jpg', kicker: 'Exploration', cap: 'An 8-bit style exploration of the same flow.' },
+      { beat: {
+        num: 1,
+        head: 'Too much paperwork to make sense of.',
+        body: 'A child’s records are scattered across doctors, therapists, the school, and insurance, and they rarely share with each other. So the parent ends up chasing down every piece and making sense of it alone.',
+      } },
+      { title: 'Who holds a piece of the record, and what each one hands the parent', img: 'assets/projects/mara/deck/paper-stacks.png?v=4', bare: true },
+      { beat: {
+        num: 2,
+        head: 'Too many steps, repeated every year.',
+        body: 'Before a child gets support, the school has to evaluate them, agree they qualify, and write a plan. Then the plan has to be reviewed again every year.',
+      } },
+      { title: 'The process, step by step', img: 'assets/projects/mara/deck/iep-our-experience.gif?v=4', bare: true },
+      { beat: {
+        num: 3,
+        head: 'The meeting is hard to keep up with.',
+        body: 'One parent sits across from six to eight staff. They talk in legal terms and acronyms, and it can feel like they’re trying to catch you out. Small moves in that room, like a vague progress claim or a broad disability category, can quietly cap a child’s accommodations for the year if the parent doesn’t catch them.',
+      } },
+      { title: 'The school team at the meeting table', img: 'assets/projects/mara/deck/meeting-pitch.gif?v=2', bare: true },
+      { essay: {
+        body: [
+          'We interviewed a parent who is also a litigation attorney. She came fully prepared and still found the meeting intimidating and emotional, and used ChatGPT on the spot to push back.',
+        ],
+      } },
+      { essay: {
+        title: 'What MARA is',
+        body: [
+          'MARA stands for Making Accessibility Resources, Accessible. The full app is meant to help with the whole process, from explaining the law in plain words to tracking deadlines and connecting parents who have been through it. This case study is about the meeting.',
+        ],
+      } },
+      { essay: {
+        body: [
+          'When it’s time for the meeting, the device comes into the room with you. My teammates built a working version and did the legal research behind MARA.',
+        ],
+      } },
+      { title: 'MARA demo at the meeting table, start to finish', video: 'assets/projects/mara/clips/full-table.mp4?v=3', poster: 'assets/projects/mara/clips/full-table.jpg?v=3', cap: 'The whole meeting in one run: the device on the table and the parent’s phone, from teaching MARA the parent’s voice to the summary. The clips below break it down.' },
+      { title: 'Working prototype on a desk', img: 'assets/projects/mara/process/prototype-desk.jpg', half: true, cap: 'A 3D-printed puck with a small face display, a dial, buttons, and a speaker grille, on a Seeed Studio XIAO ESP32S3 Sense.' },
+      { title: 'Display states', img: 'assets/projects/mara/process/prototype-display-states.jpg', half: true, cap: 'Pixel icons on the face show when it is transcribing, has saved a flag, is muted, paused, or low on battery.' },
+      { essay: {
+        title: 'Designing for the meeting',
+        body: [
+          'Four short clips walk through the app, from setup to the end of the meeting.',
+        ],
+      } },
+      { annotated: {
+        video: 'assets/projects/mara/clips/onboarding.mp4', poster: 'assets/projects/mara/clips/onboarding.jpg', alt: 'Setup: the parent says where they are in the process, picks what they want help with, and adds their reports',
+        head: 'Start with what the parent already has',
+        notes: [
+          'Setup asks where the family is in the process and what they want help with, then for the reports they already have.',
+          'Each upload slot says what belongs there, and MARA labels every file, so file names don’t matter. Anything can be skipped.',
+          'In the meeting, MARA checks what the team says against these records.',
+        ],
+      } },
+      { annotated: {
+        video: 'assets/projects/mara/clips/consent.mp4', poster: 'assets/projects/mara/clips/consent.jpg', alt: 'The parent teaches MARA their voice, runs the pre-meeting checklist, and asks the room for consent before transcribing starts',
+        head: 'Make consent impossible to miss',
+        notes: [
+          'MARA learns the parent’s voice first, so their words are marked as theirs in the transcript. It saves nothing and only learns how they sound.',
+          'The screen is titled Consent. It gives the parent one line to say out loud, ticks off each person as they agree, and states the rule: if anyone says no, MARA won’t transcribe.',
+          'A “Not transcribing yet” pill stays up until everyone agrees, then a full orange screen says “Transcribing now.” MARA only transcribes. No audio is saved and nothing plays out loud.',
+        ],
+      } },
+      { annotated: {
+        video: 'assets/projects/mara/clips/transcript.mp4', poster: 'assets/projects/mara/clips/transcript.jpg', alt: 'Live transcript with green highlights, a wavy underline, and handwritten margin notes, and a yellow Maybe ask card that fades on its own',
+        head: 'Mark the transcript, don’t talk over the room',
+        notes: [
+          'MARA marks up the transcript as it fills in: green where the team matches the family’s records, blue for a goal to get in writing, a circle around a label, a wavy underline for vague language, and short notes in the margin.',
+          'A yellow “Maybe ask” card shows one question and one reason, then slides away on its own. The note stays in the margin with a ? so the parent can tap back to it.',
+          'Once the parent asks, the ? turns into a green check and the note fades, so what’s still open stands out.',
+        ],
+      } },
+      { annotated: {
+        video: 'assets/projects/mara/clips/after.mp4', poster: 'assets/projects/mara/clips/after.jpg', alt: 'A pink alert about the disability category, the meeting summary, and a calm closing screen',
+        head: 'Interrupt only for what changes the outcome',
+        notes: [
+          'The disability category shapes every goal after it, so it gets the only full-screen alert: what the team proposed, what to ask, and why, in that order. “Save for later” sits beside “I’ll ask”, so saying no to MARA is one tap.',
+          'The summary splits what was decided, what’s still open, and what to follow up, and lists what to ask for in writing before leaving. The full transcript stays on the phone.',
+          'The attorney we interviewed teared up in her own meeting, so the flow ends on one calm screen, with parents who have been there a message away.',
+        ],
+      } },
+      { essay: {
+        title: 'Design decisions',
+        body: [
+          'Each one came from asking: can the parent use this while six people are talking?',
+          '- Each prompt has one label, one question, and one reason, so a glance is enough.\n- The app and the device share one colour key: green matches your records, yellow is maybe, red is important, and blue is get it in writing.\n- Maybe ask cards slide away on their own, so the parent never has to clear them. Only Important alerts take over the screen.\n- Marks look like a lawyer’s annotations. The earlier notebook style looked too much like school.\n- People show up by role (Chair, Psychologist, Teacher), never by name.\n- I cut anything that needed explaining, including the progress bar, placeholder screens, and Back buttons.\n- The whole app uses five text sizes, puts titles at one height, and keeps the main button on the right.\n- Colour is never the only signal, since flags also carry a ?, !, or ✓. Voice setup works by holding or tapping, and small grey text was darkened for contrast.',
+        ],
+      } },
+      { title: 'Transcript screen, before and after', label: 'Before and after: the transcript screen', phones: [
+        { img: 'assets/projects/mara/iteration/transcript-before.png', label: 'Before', note: 'A boxed panel, a red ruled margin, and “Listening”. It read like a school notebook.', alt: 'Earlier transcript screen with a boxed panel, a red ruled margin line, and a Listening pill' },
+        { img: 'assets/projects/mara/iteration/transcript-after.png', label: 'After', note: 'No box, a soft grey divider, a title, “Transcribing”, and a clear way to end the meeting.', alt: 'Current transcript screen with a title, a grey divider, a Transcribing pill, and an End meeting button' },
+      ] },
+      { essay: {
+        title: 'Testing the consent flow',
+        body: [
+          'MARA transcribes the meeting, so everyone in the room has to agree first. Five **synthetic parent personas** looked at the real screens, thought aloud, and chose what to tap. I logged their confidence, any confusion, and “untrue taps”: claiming something happened in the room that didn’t.',
+        ],
+      } },
+      { title: 'Five synthetic parent personas, from most to least practiced at pushing a school', head: 'Five synthetic personas', personas: [
+        { img: 'assets/projects/mara/personas/dana.svg?v=2', name: 'Dana', skill: 5, line: 'Contracts lawyer, third meeting. Skeptical of AI.' },
+        { img: 'assets/projects/mara/personas/jen.svg?v=2', name: 'Jen', skill: 4, line: 'Night-shift nurse, burned out after years of meetings.' },
+        { img: 'assets/projects/mara/personas/marcus.svg?v=2', name: 'Marcus', skill: 3, line: 'HVAC tech. Has felt talked over before.' },
+        { img: 'assets/projects/mara/personas/tom.svg?v=2', name: 'Tom', skill: 2, line: 'Doesn’t want his son labeled. Pushing back feels confrontational.' },
+        { img: 'assets/projects/mara/personas/lucia.svg?v=2', name: 'Lucía', skill: 1, line: 'First meeting, Spanish first. Defers to the school.' },
+      ] },
+      { essay: {
+        title: 'Five rounds',
+        body: [
+          'The task each time: “Get MARA ready and start the meeting.”',
+        ],
+      } },
+      { title: 'Consent, v1 to v5', phones: [
+        { img: 'assets/projects/mara/consent/v1-ready-check.png', label: 'v1 · A tip', note: 'A tip at the bottom: tell the team MARA is on.', alt: 'v1 ready check with a “tell the team” tip' },
+        { img: 'assets/projects/mara/consent/v2-ready-check-checkbox.png?v=2', label: 'v2 · A checkbox', note: 'A suggested line to say, and an “I’ve told the team” checkbox that unlocks Start.', alt: 'v2 ready check with an “I’ve told the team” checkbox' },
+        { img: 'assets/projects/mara/consent/v3-ready-check-ask-aloud.png?v=2', label: 'v3 · Ask out loud', note: 'A script to read aloud, then one tap for the whole room.', alt: 'v3 ready check with a script to ask the team' },
+        { img: 'assets/projects/mara/consent/v4-confirming-who-said-yes.png', label: 'v4 · Who said yes', note: 'A notice goes out ahead, then each person is ticked off as they say yes.', alt: 'v4 list of who said yes in the room' },
+        { img: 'assets/projects/mara/consent/v5-confirming-waiting.png', label: 'v5 · Replies by email', note: 'Yeses come in by email before the day. In the room, MARA only asks whoever hasn’t replied.', alt: 'v5 screen showing five yeses by email, still waiting on one person' },
+      ] },
+      { essay: {
+        body: [
+          'The question changed from “How do we get consent in the room?” to “How do we move consent out of the room?” Whenever the honest path was hard, the personas took a shortcut: they faked a yes, rushed through, or gave up.',
+          'By v5, all five personas reached transcribing honestly in four taps, with zero untrue taps. For now, the design still asks for consent in the room, and whether to move it out is an open question. Three things from testing carried over: one line to say aloud, each yes ticked off, and nothing starts until everyone agrees.',
+          'Synthetic personas are a quick way to find where a flow breaks, but they aren’t parents. In the lab the quiet teammate always said yes in the end, so refusals and long silences were never tested. That’s what testing with real parents needs to answer, including whether consent can move out of the room.',
+        ],
+      } },
+      { essay: {
+        title: 'Next steps',
+        body: [
+          'MARA is still in progress, and this is what’s left.',
+          '**Product**',
+          '- Design the rest of the app, beyond setup and the meeting.\n- Take the device past the working version.\n- Build community through opt-in matching with parents nearby, private messages, and in-person meetups, since an open forum can turn hostile.\n- Write plain-language guides to the process.\n- Add practice meetings, so parents can rehearse before the real one.',
+          '**Platform**',
+          '- Protect health and school records to HIPAA standards.\n- Build a secure backend for each family’s records and transcripts.',
+          '**Research**',
+          '- Test with real parents, starting with what happens when someone says no.\n- Train the AI model on special-education rules for all fifty states, their counties, and school districts.',
+        ],
+      } },
     ],
     sections: [],
     // case-study outline, kept for a future deep-dive page (not shown)
     notes: [
-      ['Problem', '[[What parents face in IEP meetings.]]'],
+      ['Problem', 'One parent against six to eight coordinated school staff, and an information gap about categories and measurable goals.'],
       ['System', 'The model combines the family’s records with special-education law. The device signals that something matters; the app shows what and why.'],
-      ['What I built', 'I owned MARA’s UI, from the app’s screen system and its in-meeting behavior to the animated demo that tells the story in one minute.'],
-      ['Next', '[[Where you want to take it.]]'],
+      ['What I built', 'MARA’s UI, from the screen system and marking language to the animated demo, plus five rounds of synthetic persona testing on consent.'],
+      ['Next', 'Test with real parents, especially refusals and long silences.'],
     ],
   },
   {

@@ -1,5 +1,5 @@
 // Builds a case-study page from projects.js. URL: project.html?p=<id>
-import { projects, SECTIONS } from './projects.js?v=20261223a';
+import { projects, SECTIONS } from './projects.js?v=20261229m';
 
 const id = new URLSearchParams(location.search).get('p');
 const i = Math.max(0, projects.findIndex(p => p.id === id));
@@ -33,6 +33,7 @@ document.title = `${p.title} — Bidisha Chowdhury`;
 const ctaList = p.ctas || (p.cta ? [p.cta] : []);
 const ctas = ctaList.length ? `<p class="case__cta">${ctaList.map((c, k) =>
   `<a href="${c.href}"${k ? ' class="alt"' : ''}>${c.label} →</a>`).join('')}</p>` : '';
+document.getElementById('case').dataset.p = p.id;
 document.getElementById('case').innerHTML = `
   <header class="case__head">
     <h1 class="case__title"${p.titleColor ? ` style="color:${p.titleColor}"` : ""}>${p.title}</h1>
@@ -48,9 +49,11 @@ document.getElementById('case').innerHTML = `
     ${p.link ? `<div><dt>Live</dt><dd><a class="case__live" href="${p.link}" target="_blank" rel="noopener">View the final website ↗</a></dd></div>` : ''}
   </dl>
   ${p.gallery
-    ? `${p.heroTop ? `<figure class="case__heroimg"><img src="${p.hero}" alt="${p.heroAlt || p.title}">${p.heroCaption ? `<figcaption>${fmt(p.heroCaption)}</figcaption>` : ''}</figure>` : ''}<div class="case__gallery${p.gallery.some(g => g.half) ? ' case__gallery--pairs' : ''}">${p.gallery.map(g => `
-    ${g.essay ? `<article class="case__essay"><h3>${g.essay.title}</h3>${g.essay.body.map(t => `<p>${fmt(t)}</p>`).join('')}${g.essay.refs ? `<h4>References</h4><ol>${g.essay.refs.map(r => `<li>${r}</li>`).join('')}</ol>` : ''}</article>` : `
-    <figure class="case__viz${g.half ? ' case__viz--half' : ''}${g.join ? ' case__viz--join' : ''}">${g.label ? `<h3>${g.label}</h3>` : ''}${g.img ? `<a href="${g.img}" target="_blank" rel="noopener" title="Open full size"><img src="${g.img}" alt="${g.title}" loading="lazy"></a>` : `<iframe src="${g.src}" title="${g.title}" loading="eager"></iframe>`}${g.cap ? `<figcaption>${g.kicker ? `<span>${g.kicker}</span>` : ''}${fmt(g.cap)}</figcaption>` : ''}</figure>`}`).join('')}
+    ? `${p.heroPair ? `<figure class="case__heropair">${p.heroPair.map(h => h.video ? `<video src="${h.video}"${h.poster ? ` poster="${h.poster}"` : ''}${h.cls ? ` class="${h.cls}"` : ''} autoplay muted loop playsinline preload="auto" aria-label="${h.alt}"></video>` : h.glow ? `<span class="case__glowdev" data-glow='${JSON.stringify(h.glow)}'><img src="${h.img}" alt="${h.alt}"></span>` : `<img src="${h.img}" alt="${h.alt}"${h.cls ? ` class="${h.cls}"` : ''}>`).join('')}</figure>` : p.heroTop ? `<figure class="case__heroimg${p.heroWide ? ' case__heroimg--wide' : ''}"><img src="${p.hero}" alt="${p.heroAlt || p.title}">${p.heroCaption ? `<figcaption>${fmt(p.heroCaption)}</figcaption>` : ''}</figure>` : ''}<div class="case__gallery${p.gallery.some(g => g.half) ? ' case__gallery--pairs' : ''}">${p.gallery.map(g => `
+    ${g.personas ? `<figure class="case__personas" aria-label="${g.title}">${g.head ? `<figcaption class="case__personas-head"><h3>${g.head}</h3>${g.sub ? `<p>${g.sub}</p>` : ''}</figcaption>` : ''}<div class="case__personarow">${g.personas.map(x => `<div class="case__persona"><img src="${x.img}" alt="Illustration of ${x.name}" loading="lazy"><b>${x.name}</b><span class="case__skill" title="Advocacy skill ${x.skill} of 5">${[1,2,3,4,5].map(i => `<i class="${i <= x.skill ? 'on' : ''}"></i>`).join('')}</span><p>${x.line}</p></div>`).join('')}</div></figure>` : g.annotated ? `<figure class="case__annot">${g.annotated.video ? `<video class="case__clip" src="${g.annotated.video}"${g.annotated.poster ? ` poster="${g.annotated.poster}"` : ''} autoplay muted loop playsinline preload="metadata" aria-label="${g.annotated.alt || g.annotated.head}"></video>` : `<a href="${g.annotated.img}" target="_blank" rel="noopener" title="Open full size"><img src="${g.annotated.img}" alt="${g.annotated.alt || ''}" loading="lazy"></a>`}<figcaption><h3>${g.annotated.head}</h3><ul>${g.annotated.notes.map(n => `<li>${n}</li>`).join('')}</ul></figcaption></figure>` : g.beat ? `<section class="case__beat"><h3>${g.beat.num ? `<span class="case__num">${g.beat.num}.</span> ` : ''}${g.beat.head}</h3>${g.beat.body ? `<p>${g.beat.body}</p>` : ''}${g.beat.stats ? `<div class="case__stats">${g.beat.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : ''}${g.beat.source ? `<p class="case__source">${g.beat.source}</p>` : ''}</section>` : g.essay ? `<article class="case__essay${g.essay.title ? '' : ' case__essay--cont'}">${g.essay.title ? `<h3>${g.essay.title}</h3>` : ''}${g.essay.body.map(block).join('')}${g.essay.refs ? `<h4>References</h4><ol>${g.essay.refs.map(r => `<li>${r}</li>`).join('')}</ol>` : ''}</article>` : g.video ? `
+    <figure class="case__viz case__video${g.bare ? ' case__viz--bare' : ''}${g.narrow ? ' case__viz--narrow' : ''}"><video src="${g.video}"${g.poster ? ` poster="${g.poster}"` : ''}${g.loop ? ' autoplay muted loop playsinline preload="auto"' : ' controls playsinline preload="metadata"'} aria-label="${g.title}"></video>${g.cap ? `<figcaption>${g.kicker ? `<span>${g.kicker}</span>` : ''}${fmt(g.cap)}</figcaption>` : ''}</figure>` : g.phones ? `
+    <figure class="case__viz case__phones">${g.label ? `<h3>${g.label}</h3>` : ''}<div class="case__phonerow">${g.phones.map(ph => `<div class="case__phone"><a href="${ph.img}" target="_blank" rel="noopener" title="Open full size"><img src="${ph.img}" alt="${ph.alt || ph.label || g.title}" loading="lazy"></a>${ph.label ? `<p>${fmt(ph.label)}</p>` : ''}${ph.note ? `<p class="case__phonenote">${fmt(ph.note)}</p>` : ''}</div>`).join('')}</div>${g.cap ? `<figcaption>${g.kicker ? `<span>${g.kicker}</span>` : ''}${fmt(g.cap)}</figcaption>` : ''}</figure>` : `
+    <figure class="case__viz${g.half ? ' case__viz--half' : ''}${g.bare ? ' case__viz--bare' : ''}${g.narrow ? ' case__viz--narrow' : ''}${g.rounded ? ' case__viz--rounded' : ''}${g.join ? ' case__viz--join' : ''}">${g.label ? `<h3>${g.label}</h3>` : ''}${g.img ? `<a href="${g.img}" target="_blank" rel="noopener" title="Open full size">${g.imgMobile ? `<picture><source media="(max-width: 640px)" srcset="${g.imgMobile}">` : ''}<img src="${g.img}" alt="${g.alt || g.title}" loading="lazy">${g.imgMobile ? '</picture>' : ''}</a>` : `<iframe src="${g.src}" title="${g.title}" loading="eager"></iframe>`}${g.cap ? `<figcaption>${g.kicker ? `<span>${g.kicker}</span>` : ''}${fmt(g.cap)}</figcaption>` : ''}</figure>`}`).join('')}
   </div>`
     : p.heroEmbed
     ? `<figure class="case__hero case__hero--embed"><iframe src="${p.heroEmbed}" title="${p.title}, interactive" loading="eager"></iframe></figure>`
@@ -75,4 +78,18 @@ addEventListener('message', e => {
   const h = e.data && e.data.runnerEmbedHeight;
   const f = [...document.querySelectorAll('.case__hero--embed iframe, .case__viz iframe')].find(f => e.source === f.contentWindow);
   if (h && f) f.style.height = h + 'px';
+});
+
+// hero device glows in time with the phone clip: yellow for a soft prompt, red (with a small shake) for an important one
+document.querySelectorAll('.case__glowdev').forEach(dev => {
+  const vid = dev.parentNode.querySelector('video'); if (!vid) return;
+  const cues = JSON.parse(dev.dataset.glow);
+  let cur = '';
+  const tick = () => {
+    const t = vid.currentTime, c = cues.find(([a, b]) => t >= a && t < b);
+    const next = c ? c[2] : '';
+    if (next !== cur) { dev.classList.remove('is-' + cur); if (next) { void dev.offsetWidth; dev.classList.add('is-' + next); } cur = next; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 });
