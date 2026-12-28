@@ -1,5 +1,5 @@
 // Renders the numbered work index on the home page from projects.js, grouped into sections
-import { projects, SECTIONS as ORDER } from './projects.js?v=20261229p';
+import { projects, SECTIONS as ORDER } from './projects.js?v=20261229q';
 const SECTIONS = ORDER.map(s => ({ ...s, ids: [...s.ids] }));
 
 

@@ -562,12 +562,11 @@ export const projects = [
 
 // section order and which projects go in each (by id, in display order)
 export const SECTIONS = [
-  { title: 'Data visualization', ids: ['moving-normal', 'runner-map'] },
-  { title: 'Web and UI design', ids: ['mara', 'estim-database', 'xcoaching'] },
-  { title: 'Phygital', ids: ['crowd-signal', 'orbit'] },
-  { title: 'Medical design', ids: ['cervicinch'] },
-  { title: 'Conceptual design', ids: ['tangent', 'wiredhug', 'solex'] },
-  { title: 'Research and graphic design', ids: ['polycene'] },
+  { title: 'Physical computing', ids: ['orbit', 'crowd-signal'] },
+  { title: 'Data stories', ids: ['moving-normal', 'runner-map'] },
+  { title: 'Interfaces', ids: ['mara', 'xcoaching', 'estim-database'] },
+  { title: 'Speculative design', ids: ['polycene', 'tangent'] },
+  { title: 'Product and medical design', ids: ['cervicinch', 'wiredhug', 'solex'] },
   { title: 'Fine arts', ids: ['fine-arts'] },
 ];
 
