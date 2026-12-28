@@ -97,7 +97,7 @@ export const projects = [
     title: 'orb.it',
     year: '2026',
     context: 'Harvard MDE · STU 1231 Collaborative Design Engineering Studio I, Fall 2026',
-    role: 'Concept, hardware, haptics, firmware and field testing · with Kate Lee and Ishmam Ahmed',
+    role: 'Hardware, firmware, and field testing · 3-person team with Kate Lee and Ishmam Ahmed',
     duration: 'Fall 2026 · field deployment Dec 4–8',
     link: 'https://orbitthearchive.vercel.app',
     ctas: [
@@ -106,7 +106,7 @@ export const projects = [
     ],
     tags: ['physical computing', 'haptics', 'ESP32', 'data pipeline'],   // still used on the home list
     hideTags: true,
-    skills: ['Industrial design', 'CAD', 'Electronics', 'Embedded systems', 'Haptics', 'Prototyping', 'User testing', 'Data analysis'],
+    skills: ['Physical computing', 'Embedded systems', 'Firmware', 'Electronics', 'Haptics', 'CAD', 'Soft materials', 'Field testing', 'Data analysis'],
     tools: ['ESP32', 'Supabase'],
     oneLiner: 'A sensory archive that records how a day outdoors feels, then plays it back through a felt haptic pebble, a glowing base and a web archive.',
     hero: 'assets/projects/orbit/hero.jpg',   // home-list image
