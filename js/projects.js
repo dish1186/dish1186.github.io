@@ -203,6 +203,7 @@ export const projects = [
     gallery: [
       { essay: {
         title: 'My role',
+        center: true,
         body: [
           '- A four-person team project.\n- I designed the app’s UI/UX, from wireframes to clickable Figma prototypes and animated demos: the setup, consent, meeting, and summary flows, the annotation system, and the type and colour system.\n- I tested the consent flow over five rounds with synthetic personas.',
         ],

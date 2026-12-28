@@ -345,3 +345,4 @@ img { max-width: 100%; display: block; }
 .case__video.case__viz--narrow video { max-width: 320px; margin: 0 auto; background: transparent; }
 .case__video.case__viz--narrow figcaption { max-width: 320px; margin-left: auto; margin-right: auto; }
 .case[data-p="mara"] .case__video video { background: transparent; }
+.case__essay--center { max-width: 640px; }   /* a short block, centred on the page */
