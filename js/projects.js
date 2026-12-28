@@ -55,6 +55,7 @@ export const projects = [
     title: 'Boiling Frogs',
     year: '2026',
     context: 'Harvard MDE Studio Project',
+    role: 'Co-design, scroll story build, data pipeline and sentiment analysis · team project',
     duration: 'Fall 2026',
     tags: ['data viz', 'scrollytelling', 'D3', 'AI auditing'],   // still used on the home list
     listTags: ['UI/UX', 'data viz', 'scrollytelling'],

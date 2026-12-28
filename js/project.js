@@ -1,5 +1,5 @@
 // Builds a case-study page from projects.js. URL: project.html?p=<id>
-import { projects, SECTIONS } from './projects.js?v=20261229q';
+import { projects, SECTIONS } from './projects.js?v=20261229r';
 
 const id = new URLSearchParams(location.search).get('p');
 const i = Math.max(0, projects.findIndex(p => p.id === id));
