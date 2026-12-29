@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>orb.it wiring diagram</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Flat wiring diagrams of the orb.it devices, drawn from the team's "Pebble wiring stack" sheet.
+   One device per page: ?d=in (Edelweiss recorder), ?d=out (pebble), ?d=lamp (Home Base). */
+:root{color-scheme:light;--bg:#eeebe5;--ink:#111;--muted:#77756f;--rule:#cfcdc6;--card:#eeebe5;--chip:#111;--onchip:#eeebe5}
+html,body{margin:0;background:transparent;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+svg text.inv{fill:var(--onchip);stroke:none}
+.part{font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}.tiny{font-size:10.5px;fill:var(--muted)}
+.pinl{font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.03em}.wl{font:400 10px "JetBrains Mono",monospace;fill:var(--muted)}.num{font:500 10px "JetBrains Mono",monospace;text-anchor:middle}
+.sym{fill:none;stroke:var(--ink);stroke-width:1}.symf{fill:var(--card);stroke:var(--ink);stroke-width:1}.chip{fill:var(--chip);stroke:var(--chip)}
+.wb{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.6,0,.3,1) forwards;animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bead{opacity:0;animation:show .2s forwards;animation-delay:calc(var(--d) + 1.2s)}
+@keyframes show{to{opacity:1}}
+.rfarc{fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;opacity:0;animation:rf 2s ease-out infinite}
+@keyframes rf{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.wb{animation:none;stroke-dasharray:none}.bead{display:none}.rfarc{animation:none;opacity:.55}}
+.key{columns:2 260px;gap:32px;margin:14px 0 0;padding:0 0 16px 22px;font:10.5px/1.45 "JetBrains Mono",ui-monospace,monospace;color:var(--muted)}
+.key li{margin-bottom:4px;break-inside:avoid}.key li::marker{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<svg id="fig" role="img"></svg>
+<ol class="key" id="key"></ol>
+<script>
+{
+const DEV=(new URLSearchParams(location.search).get('d'))||'out';
+const COL={touch:'#1f9a5e',press:'#7448e8',pwr:'#e0402f',i2c:'#2a5bd7',motor:'#e0559a',audio:'#ec8a17',i2cin:'#2a5bd7',mic:'#ec8a17',cam:'#14948c',spi:'#9a5a34',pwr3:'#e0402f',bat:'#e0402f',neo:'#d99a06',pwr5:'#e0402f',tec:'#c8372d'};
+const col=()=>'var(--ink)';
+const ORDER={pwr:0,touch:1,press:2,i2c:3,motor:4,audio:5,pwr3:0,bat:0,cam:1,mic:2,spi:3,i2cin:4,pwr5:0,neo:1,tec:2};let wn=0,uid=0;
+function W(d,k,w=2.6,rev=false){const dl=((ORDER[k]??0)*.35+(wn++%6)*.06),id='w'+(uid++),sw=Math.max(1,w*.5).toFixed(2);
+  const kp=rev?' keyPoints="1;0" keyTimes="0;1" calcMode="linear"':'';
+  const bead=[[2.6,1,0],[2,.4,.05],[1.5,.18,.1]].map(([r,o,off])=>`<circle r="${r}" fill="var(--ink)" opacity="${o}"><animateMotion begin="indefinite" dur="2s" repeatCount="indefinite"${kp} data-p="${id}" data-d="${dl+1.2+off}"><mpath href="#${id}"/></animateMotion></circle>`).join('');
+  return `<path d="${d}" fill="none" stroke="var(--bg)" stroke-width="${(+sw+2.6).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/><path id="${id}" class="wb" style="--d:${dl.toFixed(2)}s" pathLength="1" d="${d}" fill="none" stroke="${col(k)}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/><g class="bead" style="--d:${dl.toFixed(2)}s">${bead}</g>`}
+function arm(svg){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  svg.querySelectorAll('animateMotion').forEach(a=>{const p=svg.querySelector('#'+a.dataset.p);let L=80;try{L=p.getTotalLength()}catch(e){}
+    a.setAttribute('dur',Math.max(1.1,L/120).toFixed(2)+'s');try{a.beginElementAt(+a.dataset.d)}catch(e){}})}
+const ANT=(x,y)=>`<path class="sym" d="M${x},${y} V${y-22} M${x-12},${y-38} L${x},${y-22} L${x+12},${y-38} Z"/>`+[0,1,2].map(i=>`<path class="rfarc" style="animation-delay:${i*.35}s" d="M${x+17+i*7},${y-44-i*5} a${12+i*7},${12+i*7} 0 0 1 0,${18+i*10}"/>`).join('');
+const T=(x,y,t,c='pinl',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
+const O=pts=>'M'+pts.map(p=>p.join(',')).join(' L');
+const num=(x,y,n,lx,ly)=>`${lx!=null?`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="var(--ink)" stroke-width=".8"/>`:''}<circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>${T(x,y+4,n,'num','middle')}`;
+const gnd=(x,y)=>`<path class="sym" d="M${x},${y} v10 M${x-11},${y+10} h22 M${x-7},${y+15} h14 M${x-3},${y+20} h6"/>`;
+const tag=(x,y,t,left=false)=>left?`<path class="symf" d="M${x},${y} l-10,-9 h-32 v18 h32 z"/>${T(x-26,y+4,t,'pinl','middle')}`:`<path class="symf" d="M${x},${y} l10,-9 h32 v18 h-32 z"/>${T(x+26,y+4,t,'pinl','middle')}`;
+const zig=(x,y1,y2)=>{let d=`M${x},${y1} v6`;const n=6,h=(y2-y1-12)/n;for(let i=0;i<n;i++)d+=` l${i%2?-7:7},${h/2} l${i%2?7:-7},${h/2}`;return d+` V${y2}`};
+
+// ===== the touch pebble =====
+function pebble(){
+  let g='';
+  g+=`<rect class="chip" x="400" y="190" width="170" height="300" rx="2"/><circle cx="485" cy="190" r="11" fill="var(--bg)"/><circle cx="485" cy="490" r="11" fill="var(--bg)"/>${T(485,222,'XIAO ESP32S3','part inv','middle')}`;
+  g+=`<path class="sym" d="M424,190 V150"/>`+ANT(424,150)+T(464,122,'Wi-Fi antenna','tiny')+T(464,136,'2.4 GHz · u.FL','wl');
+  for(let x=450;x<=508;x+=8)for(let y=244;y<=468;y+=8)g+=`<circle cx="${x}" cy="${y}" r="${(.5+(x-450)/58*1.7).toFixed(2)}" fill="var(--onchip)"/>`;
+  const LP=[['D8',240],['D9',270],['D10',300],['3V3',350],['D3',410],['GND',460]],RP=[['D4 SDA',240],['D5 SCL',270],['D1 BCLK',340],['D0 LRC',370],['D2 DIN',400],['5V',460]];
+  LP.forEach(([n,y])=>{g+=`<line x1="388" y1="${y}" x2="400" y2="${y}" stroke="var(--ink)" stroke-width="1"/>${T(408,y+4,n,'pinl inv')}`});
+  RP.forEach(([n,y])=>{g+=`<line x1="570" y1="${y}" x2="582" y2="${y}" stroke="var(--ink)" stroke-width="1"/>${T(562,y+4,n,'pinl inv','end')}`});
+  const EY=[150,200,250],EN=['e1 wrist','e2 middle','e3 finger'];
+  EY.forEach((y,i)=>{let d=`M70,${y}`;for(let x=70;x<190;x+=12)d+=` v-9 h6 v18 h6 v-9`;g+=`<path class="sym" d="${d} H210"/>${T(70,y-16,EN[i],'tiny')}`});
+  g+=`<path class="sym" d="${zig(150,355,400)}"/><path class="sym" d="M130,395 l40,-36 m-8,-1 l8,1 l-1,8"/>${T(176,382,'Velostat','tiny')}`;
+  g+=`<path class="sym" d="${zig(150,425,470)}"/>${T(164,452,'220 Ω','tiny')}`+gnd(150,470)+`<circle cx="150" cy="410" r="3" fill="var(--ink)"/>`;
+  g+=gnd(360,470);
+  g+=`<rect class="symf" x="650" y="190" width="100" height="120" rx="4"/>${T(700,212,'TCA9548A','part','middle')}${T(700,228,'0x70','tiny','middle')}`;
+  const NAMES=['spare','palm','thumb','index','middle','hypothenar','pinky','thenar'];
+  const DY=i=>96+i*64;
+  NAMES.forEach((n,i)=>{const y=DY(i),sp=i===0;g+=`<rect class="symf" x="850" y="${y}" width="66" height="36" rx="3"${sp?' stroke-dasharray="4 3"':''}/>${T(883,y+15,'DRV2605L','tiny','middle')}${T(883,y+29,'ch'+i,'pinl','middle')}`;
+    if(!sp)g+=`<circle class="symf" cx="980" cy="${y+18}" r="13"/>${T(980,y+22,'M','num','middle')}${T(1000,y+22,n,'tiny')}`;});
+  g+=`<rect class="symf" x="640" y="540" width="100" height="90" rx="4"/>${T(690,562,'MAX98357A','part','middle')}${T(690,578,'I2S amp','tiny','middle')}`;
+  g+=`<rect class="symf" x="790" y="600" width="44" height="30" rx="3"/><path class="sym" d="M846,606 q6,9 0,18 M854,601 q9,14 0,28"/>${T(812,650,'bone conductor','tiny','middle')}`;
+  let w='';
+  w+=W(O([[210,150],[330,150],[330,240],[388,240]]),'touch')+W(O([[210,200],[310,200],[310,270],[388,270]]),'touch')+W(O([[210,250],[290,250],[290,300],[388,300]]),'touch');
+  w+=W(O([[388,350],[150,350],[150,355]]),'pwr',2.6,true);
+  w+=W(O([[150,410],[388,410]]),'press');
+  w+=W(O([[582,240],[650,240]]),'i2c')+W(O([[582,270],[650,270]]),'i2c');
+  const XV=[790,800,838,830,822,814,806,798];
+  for(let i=0;i<8;i++){const yo=200+i*13,yd=DY(i)+18;w+=W(O([[750,yo],[XV[i],yo],[XV[i],yd],[850,yd]]),'i2c',1.8)}
+  for(let i=1;i<8;i++){const y=DY(i)+18;w+=W(O([[916,y-4],[967,y-4]]),'motor',1.8)+W(O([[916,y+4],[967,y+4]]),'motor',1.8)}
+  w+=W(O([[582,340],[610,340],[610,560],[640,560]]),'audio',2)+W(O([[582,370],[600,370],[600,585],[640,585]]),'audio',2)+W(O([[582,400],[590,400],[590,610],[640,610]]),'audio',2);
+  w+=W(O([[740,605],[790,605]]),'audio',2)+W(O([[740,620],[760,620],[760,625],[790,625]]),'audio',2);
+  g+=w;
+  g+=tag(582,460,'5V')+tag(700,190,'3V3')+gnd(700,310)+tag(690,540,'5V')+`${T(690,648,'SD → VIN','tiny','middle')}`;
+  g+=`<path class="sym" d="M388,460 H360 V470"/>`+T(883,80,'each driver: VIN 5V · GND','tiny','middle');
+  g+=T(228,144,'D8','wl')+T(228,194,'D9','wl')+T(228,244,'D10','wl')+T(230,344,'3V3','wl')+T(230,404,'D3','wl')+T(596,234,'SDA','wl')+T(596,264,'SCL','wl');
+  g+=T(700,366,'SD0–7 / SC0–7 →','wl','middle')+T(614,334,'BCLK','wl')+T(604,364,'LRC','wl')+T(744,598,'+','wl')+T(744,640,'−','wl');
+  g+=num(485,170,1,485,190)+num(40,200,2,68,200)+num(110,380,3,142,378)+num(110,448,4,142,448)+num(700,330,5)+num(826,96,6,850,108)+num(1048,140,7,992,170)+num(620,650,8,640,630)+num(856,660,9,834,630)+num(392,108,10,412,116);
+  g+=T(20,700,'Orb.it touch pebble · wiring diagram · GND rail shared, drawn only at the sensor','tiny');
+  return ['0 0 1080 720',g,'Wiring diagram of the touch pebble',
+    ['Seeed XIAO ESP32S3','Thread electrodes e1–e3, sewn through the felt','Velostat patch between two foil electrodes','220 Ω pull-down, D3 to GND','TCA9548A I2C mux, address 0x70','DRV2605L haptic driver ×8, all 0x5A (ch0 spare)','Coin LRA VG1030001XH ×7, 210 Hz','MAX98357A I2S amp, SD tied to VIN (left)','Adafruit 1674 bone conductor','2.4 GHz Wi-Fi antenna on the XIAO’s u.FL connector']];
+}
+
+// ===== Home Base =====
+function base(){
+  let g='';
+  g+=`<rect class="chip" x="330" y="120" width="230" height="250" rx="3"/><circle cx="330" cy="245" r="10" fill="var(--bg)"/>${T(350,150,'Mini Sparkle Motion','part inv')}${T(350,168,'ESP32 · runs WLED','pinl inv')}`;
+  for(let x=360;x<=470;x+=9)for(let y=200;y<=340;y+=9)g+=`<circle cx="${x}" cy="${y}" r="${(.5+(x-360)/110*1.7).toFixed(2)}" fill="var(--onchip)"/>`;
+  g+=T(350,358,'onboard: I2S mic · STEMMA QT','wl inv');
+  const TT=[['32',200],['33',236],['5V',272],['G',308]];
+  g+=`<rect class="symf" x="560" y="182" width="40" height="144" rx="2"/>`;
+  TT.forEach(([n,y])=>{g+=`<circle class="sym" cx="580" cy="${y}" r="9"/><path class="sym" d="M574,${y-6} l12,12"/>${T(548,y+4,n,'pinl inv','end')}`});
+  g+=`<rect class="symf" x="220" y="232" width="44" height="26" rx="10"/>${T(242,249,'USB-C','pinl','middle')}${T(242,278,'5V · up to 4 A','tiny','middle')}`;
+  const cx=840,cy=254,R=96;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" class="symf"/><circle cx="${cx}" cy="${cy}" r="${R-38}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>`;
+  for(let i=0;i<12;i++){const t=-Math.PI/2+i/12*2*Math.PI,x=cx+(R-19)*Math.cos(t),y=cy+(R-19)*Math.sin(t);g+=`<rect class="symf" x="${(x-9).toFixed(1)}" y="${(y-9).toFixed(1)}" width="18" height="18" rx="2" transform="rotate(${(i*30).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="var(--ink)"/>`}
+  g+=T(cx,cy-6,'12 × RGBW','pinl','middle')+T(cx,cy+10,'~3000K','tiny','middle');
+  const PADS=[['DIN',228],['5V',254],['GND',280]];
+  PADS.forEach(([n,y])=>{g+=`<rect class="symf" x="${cx-R-14}" y="${y-6}" width="14" height="12"/>${T(cx-R-20,y-10,n,'pinl','end')}`});
+  let w='';
+  w+=W(O([[264,245],[330,245]]),'pwr5',2.4);
+  w+=W(O([[589,200],[680,200],[680,228],[cx-R-14,228]]),'neo',2.6);
+  w+=W(O([[589,272],[700,272],[700,254],[cx-R-14,254]]),'pwr5',2.6);
+  w+=`<path class="sym" d="M589,308 H720 V280 H${cx-R-14}"/>`;
+  g+=w;
+  g+=T(612,192,'GPIO32 · data','wl')+T(612,264,'5V','wl')+T(612,300,'GND','wl')+T(604,232,'33 free','tiny');
+  g+=num(330,96,1,350,120)+num(580,350,2,580,326)+num(840,128,3,840,158)+num(200,214,4,220,232);
+  g+=`<line x1="20" y1="420" x2="1060" y2="420" stroke="var(--rule)" stroke-width="1"/>`+T(20,440,'Thermal · separate circuit, not wired to the Sparkle Motion','tiny');
+  let tw=W(O([[346,600],[346,646],[600,646],[600,478],[748,478]]),'tec',2.6)+`<path class="sym" d="M286,600 V664 H620 V490 H748"/>`;
+  g+=`<rect class="symf" x="230" y="476" width="150" height="124" rx="3"/><rect x="250" y="490" width="110" height="52" fill="var(--chip)"/>${T(305,512,'30.00 V','pinl inv','middle')}${T(305,530,'10.00 A','pinl inv','middle')}<circle class="symf" cx="286" cy="578" r="8"/><circle cx="346" cy="578" r="8" fill="var(--ink)" stroke="var(--ink)"/>${T(286,566,'−','pinl','middle')}${T(346,566,'+','pinl','middle')}`+tw;
+  g+=`<rect x="748" y="470" width="80" height="24" fill="#f6f5f0" stroke="var(--ink)" stroke-width="1"/><rect class="symf" x="728" y="494" width="120" height="10"/>`;
+  for(let i=0;i<10;i++)g+=`<rect class="symf" x="${732+i*12}" y="504" width="4" height="50"/>`;
+  g+=`<rect class="symf" x="730" y="556" width="116" height="26" rx="3"/><circle class="sym" cx="788" cy="569" r="10"/><path class="sym" d="M778,569 h20 M788,559 v20"/>`;
+  g+=T(214,560,'DC bench supply','part','end')+T(214,576,'0–30 V · 0–10 A','tiny','end');
+  g+=T(868,486,'Peltier tile','part')+T(868,502,'heats one face, cools the other','tiny')+T(868,548,'heat sink + fan','part')+T(868,564,'pulls heat off the back face','tiny');
+  g+=T(470,640,'+ red','wl')+T(470,678,'− black','wl');
+  g+=num(212,476,5,230,490)+num(788,446,6,788,468)+num(708,590,7,730,578);
+  g+=T(20,706,'Orb.it base · Adafruit #6314 + #2851 · Peltier on a bench supply · swap the Peltier leads to switch heat and cool','tiny');
+  return ['0 0 1080 720',g,'Wiring diagram of Home Base: the Sparkle Motion Mini drives a 12-pixel RGBW ring, and a Peltier tile runs from its own bench supply',
+    ['Adafruit Mini Sparkle Motion (#6314): ESP32 running WLED, set over Wi-Fi through WLED’s HTTP JSON API; USB-C 5V in behind a 4 A fuse','Pre-soldered terminal block: data outputs 32 and 33 (level-shifted to 5V), plus 5V and G','NeoPixel Ring, 12 × 5050 RGBW, warm white ~3000K (#2851): 36.8 mm across, 5V','USB-C power: 5V, up to 4 A','DC bench power supply, 0–30 V, 0–10 A','Peltier tile: one face heats, the other cools','Heat sink and fan on the Peltier’s back face']];
+}
+
+// ===== Edelweiss recorder =====
+function recorder(){
+  let g='';
+  g+=`<rect x="300" y="78" width="430" height="590" rx="14" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="8 5"/>${T(316,100,'case','tiny')}`;
+  g+=`<rect class="symf" x="380" y="120" width="280" height="96" rx="6"/>${T(392,140,'XIAO Sense board','part')}`;
+  g+=`<rect class="symf" x="430" y="156" width="46" height="32" rx="3"/><circle class="sym" cx="453" cy="172" r="9"/><circle cx="453" cy="172" r="3" fill="var(--ink)"/>${T(486,186,'OV3660','tiny')}`;
+  g+=`<circle class="symf" cx="590" cy="172" r="14"/><path class="sym" d="M584,166 v12 M590,163 v18 M596,166 v12"/>${T(612,176,'PDM mic','tiny')}`;
+  g+=`<rect class="chip" x="380" y="256" width="280" height="96" rx="2"/><circle cx="380" cy="304" r="10" fill="var(--bg)"/>${T(396,300,'XIAO ESP32S3','part inv')}`;
+  g+=`<path class="sym" d="M660,276 H692 V252"/>`+ANT(692,252)+T(742,236,'Wi-Fi antenna','tiny')+T(742,250,'2.4 GHz · u.FL','wl');
+  for(let x=500;x<=566;x+=8)for(let y=278;y<=326;y+=8)g+=`<circle cx="${x}" cy="${y}" r="${(.5+(x-500)/66*1.7).toFixed(2)}" fill="var(--onchip)"/>`;
+  [['D2',400],['D8',424],['D9',448],['D10',474]].forEach(([n,x])=>{g+=T(x,344,n,'pinl inv','middle')});
+  g+=T(600,344,'D4','pinl inv','middle')+T(626,344,'D5','pinl inv','middle')+T(453,272,'B2B','pinl inv','middle')+T(590,272,'41 · 42','pinl inv','middle');
+  g+=`<rect class="symf" x="340" y="392" width="360" height="120" rx="6"/>${T(690,502,'Expansion board v1.2','part','end')}`;
+  g+=`<rect class="symf" x="398" y="452" width="80" height="34" rx="3"/>${T(438,474,'microSD','pinl','middle')}${T(438,502,'32 GB','tiny','middle')}`;
+  g+=`<rect class="symf" x="664" y="420" width="36" height="46" rx="3"/>${T(682,480,'STEMMA QT','tiny','middle')}`;
+  let w='';
+  [-8,0,8].forEach(o=>{w+=W(O([[453+o,188],[453+o,256]]),'cam',2.2)});
+  w+=W(O([[584,186],[584,256]]),'mic',2.2)+W(O([[596,186],[596,256]]),'mic',2.2);
+  [400,424,448,474].forEach((x,i)=>{const xe=412+i*18;w+=W(O([[x,352],[x,376+i*4],[xe,376+i*4],[xe,452]]),'spi',2)});
+  const CH=[['pwr3',424],['i2cin',436],['i2cin',448]];
+  CH.forEach(([k,y])=>{w+=W(O([[880,y-40],[760,y-40],[740,y],[700,y]]),k==='pwr3'?'pwr3':'i2cin',2.4,k==='pwr3')});
+  w+=W(O([[664,436],[626,436],[626,352]]),'i2cin',2.2)+W(O([[664,448],[600,448],[600,352]]),'i2cin',2.2);
+  [['pwr3',830],['i2cin',846],['i2cin',862]].forEach(([k,x])=>{w+=W(O([[x,520],[x,440]]),k,2.4,k==='pwr3')});
+  w+=`<path class="sym" d="M878,520 V440" stroke-width="2"/><path class="sym" d="M892,384 H760 L742,460 H700" stroke-width="2"/>`;
+  g+=w;
+  g+=`<rect class="symf" x="820" y="360" width="120" height="80" rx="4"/>${T(880,386,'TSL2591','part','middle')}${T(880,402,'light · 0x29','tiny','middle')}${T(880,418,'lux, full, IR','tiny','middle')}`;
+  g+=`<rect class="symf" x="820" y="520" width="120" height="70" rx="4"/>${T(880,546,'SHT31-D','part','middle')}${T(880,562,'temp + RH · 0x44','tiny','middle')}`;
+  g+=T(880,612,'outside the case, in shade','tiny','middle');
+  g+=T(472,232,'DVP','wl')+T(602,232,'CLK · DATA','wl')+T(356,372,'SPI','wl')+T(758,334,'3V3 · SDA · SCL · GND','wl')+T(854,482,'chain','wl')+T(758,320,'STEMMA QT cable','tiny');
+  g+=num(410,172,1,430,172)+num(548,146,2,578,162)+num(660,286,3,660,286)+num(320,452,4,340,452)+num(470,532,5,450,486)+num(960,370,6,940,380)+num(964,548,7,940,552)+num(742,210,8,704,222);
+  g+=`<rect class="symf" x="352" y="480" width="26" height="16" rx="2"/>`+T(365,474,'BAT','pinl','middle');
+  g+=W(O([[420,592],[420,560],[360,560],[360,496]]),'bat',2.4)+`<path class="sym" d="M440,592 V572 H372 V496"/>`;
+  g+=`<rect class="symf" x="400" y="592" width="220" height="50" rx="6"/><rect class="symf" x="620" y="607" width="8" height="20" rx="1"/>${T(510,614,'LiPo · 3.7 V · 2,500 mAh','pinl','middle')}${T(510,630,'Adafruit #328 · protection circuit','tiny','middle')}${T(420,588,'+','pinl','middle')}${T(440,588,'−','pinl','middle')}`;
+  g+=num(660,618,9,628,618);
+  g+=T(20,722,'Orb.it input device · daisy-chained I2C over STEMMA QT → TSL2591 → SHT31-D · LiPo on the expansion board JST · AS7341 removed Dec 3','tiny');
+  return ['0 0 1080 740',g,'Wiring diagram of the Edelweiss recorder: Sense board, XIAO, expansion board with microSD, and daisy-chained light and temperature sensors',
+    ['OV3660 camera on the Sense board: one small sky photo per capture while it’s light out','Onboard PDM mic on the Sense board: 16 kHz audio clips','Seeed XIAO ESP32S3','Seeed XIAO expansion board v1.2','32 GB microSD card in the expansion board’s slot','Adafruit TSL2591 light sensor, 0x29: lux plus full-spectrum and infrared counts (replaced the AS7341 on Dec 3)','Adafruit SHT31-D temperature and humidity, 0x44 (added Dec 3): outside the case, in shade','Adafruit #328 LiPo battery, 3.7 V 2,500 mAh, with a protection circuit that cuts power if it’s over-charged, over-drained, or shorted','2.4 GHz Wi-Fi antenna on the XIAO’s u.FL connector']];
+}
+
+const s=document.getElementById('fig');
+const [vb,g,aria,key]=(DEV==='in'?recorder:DEV==='lamp'?base:pebble)();
+s.setAttribute('viewBox',vb);s.setAttribute('aria-label',aria);
+s.style.aspectRatio=vb.split(' ').slice(2).join(' / ');
+document.getElementById('key').innerHTML=key.map(k=>`<li>${k}</li>`).join('');
+// draw the wires in only once the diagram scrolls into sight
+let done=false;
+const go=()=>{if(done)return;done=true;s.innerHTML=g;arm(s)};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{threshold:.25});io.observe(s)}else go();
+}
+</script>
+</body>
+</html>

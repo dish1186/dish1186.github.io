@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>orb.it: who's cut off from nature</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* Rebuilt from deck slides 46-48. Layers tween like the slides' Smart Animate
+   (0.8 s, ease in and out): today's groups fold into the ring, crews in extreme
+   places grow out, then the unknown ones. Transparent, so it sits on the page. */
+html,body{margin:0;background:transparent;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+text{font-family:"Roboto Mono",ui-monospace,Menlo,monospace;text-anchor:middle}
+</style>
+</head>
+<body>
+<svg id="fig" viewBox="380 70 1160 965" role="img" aria-label="People already cut off from nature today fold into a ring, then crews in extreme places grow out, then unknown future groups marked with question marks"></svg>
+<script>
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('fig');
+const INK='#141414', GREY='#55524d', C=[960,560];
+const mk=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const rad=d=>d*Math.PI/180;
+
+// [name, label, angle°, photo centre, spoke length]
+const present=[['apartments','High-rise apartments',-60,[1160,214],131.4],['nightshift','Night-shift workers',0,[1360,560],102],['warehouse','Warehouse workers',60,[1160,906],131.4],['subway','Subway commuters',120,[760,906],131.4],['hospital','Hospital patients',180,[560,560],102],['airline','Airline crews',240,[760,214],131.4]];
+const future=[['mars','Mars crew',-90,[960,170],135],['antarctic','Antarctic winter crew',-18,[1331,439],85.6],['offshore','Offshore rig crew',54,[1189,876],115.3],['mine','Mine crew',126,[731,876],115.3],['submarine','Submarine crew',198,[589,439],85.6]];
+const spec=[[1,'?',-45,[1250,270],119.9],[2,'?',45,[1250,850],119.9],[3,'?',135,[670,850],119.9],[4,'?',225,[670,270],119.9]];
+
+// state per slide: ring radii, and per group {r: anchor radius, open 0..1, dot size}
+const R0=170, R1=56.67, R2=18.89;
+const S=[
+  {rings:[R0,R0,R0], sw0:1.5, sw1:1.5, P:{r:R0,o:1,d:0}, F:{r:R0,o:0,d:0}, Q:{r:R0,o:0,d:0}, fut:0},
+  {rings:[R1,R0,R0], sw0:1,   sw1:1.5, P:{r:R1,o:0,d:6.2}, F:{r:R0,o:1,d:0}, Q:{r:R0,o:0,d:0}, fut:0},
+  {rings:[R2,R1,R0], sw0:1,   sw1:1,   P:{r:R2,o:0,d:4}, F:{r:R1,o:0,d:6.2}, Q:{r:R0,o:1,d:0}, fut:1},
+];
+
+const rings=[0,1,2].map(()=>mk('circle',{cx:C[0],cy:C[1],fill:'none',stroke:INK}));
+const defs=mk('defs',{});
+function build(list,kind){return list.map(([id,label,ang,pc,len])=>{
+  const g={ang,pc,len,kind};
+  g.spoke=mk('line',{stroke:INK,'stroke-width':1});
+  g.dot=mk('circle',{fill:INK});
+  if(kind==='Q'){g.box=mk('rect',{fill:'none',stroke:GREY,'stroke-width':1.5,'stroke-dasharray':'5 4'});g.q=mk('text',{'font-size':16,fill:GREY});g.q.textContent=label}
+  else{const cp=mk('clipPath',{id:'c'+id},defs);g.clip=mk('rect',{},cp);
+    g.img=mk('image',{href:`assets/projects/orbit/cutoff/${id}.jpg`,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#c${id})`});
+    g.frame=mk('rect',{fill:'none',stroke:INK});
+    g.lab=mk('text',{'font-size':16,'font-weight':500,fill:INK});g.lab.textContent=label}
+  return g})}
+const groups={P:build(present,'P'),F:build(future,'F'),Q:build(spec,'Q')};
+const fut=mk('text',{x:960,y:667,'font-size':15,'font-weight':500,'letter-spacing':'0.9',fill:INK});fut.textContent='THE FUTURE?';
+
+const L=(a,b,t)=>a+(b-a)*t;
+function draw(s){
+  rings.forEach((c,i)=>{c.setAttribute('r',s.rings[i]);c.setAttribute('stroke-width',i===0?s.sw0:i===1?s.sw1:1.5)});
+  for(const k of ['P','F','Q']){const st=s[k];for(const g of groups[k]){
+    const u=[Math.cos(rad(g.ang)),Math.sin(rad(g.ang))], a=[C[0]+u[0]*st.r,C[1]+u[1]*st.r];
+    const len=g.len*st.o, e=[a[0]+u[0]*len,a[1]+u[1]*len];
+    g.spoke.setAttribute('x1',a[0]);g.spoke.setAttribute('y1',a[1]);g.spoke.setAttribute('x2',e[0]);g.spoke.setAttribute('y2',e[1]);
+    g.spoke.style.opacity=st.o>0.002?1:0;
+    g.dot.setAttribute('cx',a[0]);g.dot.setAttribute('cy',a[1]);g.dot.setAttribute('r',st.d/2);
+    const w=L(1,256,st.o),h=L(1,170,st.o),cx=L(a[0],g.pc[0],st.o),cy=L(a[1],g.pc[1],st.o),x=cx-w/2,y=cy-h/2;
+    const vis=st.o>0.002?1:0;
+    if(g.box){for(const [k2,v] of Object.entries({x,y,width:w,height:h}))g.box.setAttribute(k2,v);g.box.style.opacity=vis;
+      g.q.setAttribute('x',cx);g.q.setAttribute('y',cy+6);g.q.style.opacity=st.o}
+    else{for(const el of [g.clip,g.img,g.frame])for(const [k2,v] of Object.entries({x,y,width:w,height:h}))el.setAttribute(k2,v);
+      g.img.style.opacity=vis;g.frame.style.opacity=vis;g.frame.setAttribute('stroke-width',st.o);
+      g.lab.setAttribute('x',cx);g.lab.setAttribute('y',y+h+8+15*st.o);g.lab.style.opacity=st.o}
+  }}
+  fut.style.opacity=s.fut;
+}
+function mix(A,B,t){const o={rings:A.rings.map((v,i)=>L(v,B.rings[i],t)),sw0:L(A.sw0,B.sw0,t),sw1:L(A.sw1,B.sw1,t),fut:L(A.fut,B.fut,t)};
+  for(const k of ['P','F','Q'])o[k]={r:L(A[k].r,B[k].r,t),o:L(A[k].o,B[k].o,t),d:L(A[k].d,B[k].d,t)};return o}
+// Figma "ease in and out" = cubic-bezier(.42,0,.58,1)
+function ease(x){let lo=0,hi=1,t=x;for(let i=0;i<24;i++){t=(lo+hi)/2;const bx=3*(1-t)*(1-t)*t*.42+3*(1-t)*t*t*.58+t*t*t;if(bx<x)lo=t;else hi=t}return 3*(1-t)*t*t+t*t*t}
+
+const HOLD=[2600,2600,3200], T=800, CYCLE=HOLD.reduce((a,b)=>a+b)+3*T;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=null;
+function frame(now){if(t0===null)t0=now;let t=(now-t0)%CYCLE;
+  for(let i=0;i<3;i++){if(t<HOLD[i]){draw(S[i]);break}t-=HOLD[i];if(t<T){draw(mix(S[i],S[(i+1)%3],ease(t/T)));break}t-=T}
+  requestAnimationFrame(frame)}
+draw(S[0]); if(!still) requestAnimationFrame(frame);
+</script>
+</body>
+</html>
