@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowd Signal · parts</title>
+<style>
+  :root {
+    --paper: #eeebe5; --ink: #161616; --muted: #6d6a64;
+    --red: #e2321f; --cobalt: #2b3fd6; --lime: #d6f23a;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "Courier New", Courier, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; color: var(--ink); font: 15px/1.4 var(--sans); }
+  body { padding: 2px 0 4px; }
+  .part { display: none; }
+  .part.on { display: block; }
+  .lbl { font: 700 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* need */
+  .intro { font: 17px/1.4 var(--sans); margin-bottom: 14px; }
+  .axis { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .axis i { flex: 1; height: 1px; background: var(--ink); }
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .tile .sq { aspect-ratio: 1; overflow: hidden; }
+  .tile .sq.me { background: var(--lime); display: flex; align-items: flex-end; padding: 10%; }
+  .tile .sq.me b { font: 700 clamp(15px, 2.2vw, 26px)/1 var(--sans); letter-spacing: -.01em; text-transform: uppercase; }
+  .tile p { margin-top: 10px; }
+  .tile p + p { margin-top: 2px; }
+  .tile .hit { background: var(--lime); display: inline; padding: 0 3px; }
+  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(3, 1fr); row-gap: 18px; } }
+
+  /* sleeve */
+  .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .use { display: flex; flex-direction: column; }
+  .use .ph { aspect-ratio: 1; overflow: hidden; }
+  .use .band { flex: 1; padding: 18px 20px 22px; color: var(--paper); }
+  .use .band h4 { font: 700 22px/1 var(--sans); text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 10px; }
+  .use.vis .band { background: var(--lime); color: var(--ink); }
+  .use.crowd .band { background: var(--cobalt); }
+  .use.perf .band { background: var(--ink); }
+  @media (max-width: 640px) { .uses { grid-template-columns: 1fr; } }
+
+  /* fabric */
+  .fab { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: 16px; align-items: start; }
+  .fibers h4 { font: 500 19px/1.3 var(--sans); margin-bottom: 12px; }
+  .row { padding: 11px 0; border-top: 1px solid var(--ink); font: 16px/1.3 var(--sans); }
+  .row:last-child { border-bottom: 1px solid var(--ink); }
+  .todo { background: #f7e94a; padding: 0 3px; }
+  .fibers .note { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--ink); }
+  .fab .wrist { aspect-ratio: 514 / 738; }
+  .fab .stack { display: grid; gap: 16px; }
+  .fab .stack div { aspect-ratio: 298 / 358; }
+  figure figcaption { margin-top: 6px; }
+  @media (max-width: 760px) { .fab { grid-template-columns: 1fr 1fr; } .fibers { grid-column: 1 / -1; } }
+
+  /* circuit: components and connections */
+  .comp { display: grid; grid-template-columns: 1.15fr 120px 1fr 120px .95fr; grid-template-rows: auto repeat(3, auto) auto; column-gap: 0; row-gap: 10px; }
+  .zone { font: 700 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; border-bottom: 1px solid var(--ink); align-self: end; }
+  .zgap { border-bottom: 1px solid var(--ink); }
+  .part-c { padding: 14px 16px; }
+  .part-c b { display: block; font: 700 16px/1.2 var(--sans); }
+  .part-c span { display: block; margin-top: 4px; font-size: 14px; }
+  .sens { background: var(--lime); }
+  .mcu2 { background: var(--ink); color: var(--paper); grid-column: 3; grid-row: 2 / 5; display: flex; flex-direction: column; justify-content: center; }
+  .bat { grid-column: 3; grid-row: 5; border: 1.5px solid var(--ink); }
+  .lap { background: var(--cobalt); color: var(--paper); grid-column: 5; grid-row: 2 / 5; display: flex; flex-direction: column; justify-content: center; }
+  .link { position: relative; display: flex; align-items: center; justify-content: center; }
+  .link::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid var(--ink); }
+  .link em { position: relative; background: var(--paper); padding: 2px 6px; font: normal 11.5px/1.3 var(--mono); text-align: center; }
+  .vlink { grid-column: 3; grid-row: 5; }
+  @media (max-width: 760px) {
+    .comp { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 0; }
+    .comp > * { grid-column: 1 !important; grid-row: auto !important; }
+    .zone { margin: 18px 0 8px; } .zgap { display: none; }
+    .link { height: 44px; } .link::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 1.5px solid var(--ink); }
+    .part-c { margin: 0; }
+    .slink { height: auto; justify-content: flex-start; padding: 6px 0 12px; } .slink::before { display: none; } .slink em { padding: 0; } .slink em br { display: none; } .slink em::before { content: "↳ to the Feather · "; }
+    .bat { margin-top: 10px; }
+  }
+
+  /* signal */
+  .pipe { display: grid; grid-template-columns: 1fr 28px 1.15fr 28px 1.2fr 28px 1.2fr; align-items: stretch; }
+  .stage { padding: 16px 16px 18px; border: 1.5px solid var(--ink); }
+  .stage h4 { margin-bottom: 10px; }
+  .stage p + p { margin-top: 8px; }
+  .stage.feather { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .stage.wire2 { background: var(--lime); border-color: var(--lime); }
+  .stage.web { background: var(--cobalt); color: var(--paper); border-color: var(--cobalt); }
+  .stage code { font: 12.5px/1.45 var(--mono); }
+  .arrow { display: flex; align-items: center; justify-content: center; font: 700 18px/1 var(--mono); }
+  .steps { list-style: none; }
+  .steps li { padding: 5px 0; border-top: 1px solid rgba(238,235,229,.3); }
+  .steps li:first-child { border-top: 0; padding-top: 0; }
+  @media (max-width: 760px) { .pipe { grid-template-columns: 1fr; } .arrow { height: 30px; transform: rotate(90deg); } }
+
+  /* model */
+  .model { display: grid; grid-template-columns: 4fr 6fr; gap: 32px; align-items: start; }
+  .classes { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 20px; }
+  .classes span { border: 1.5px solid var(--ink); margin: 0 -1.5px -1.5px 0; padding: 6px 10px; }
+  .facts > div { border-top: 1px solid var(--ink); padding: 10px 0 12px; }
+  .big { font: 700 clamp(48px, 8vw, 92px)/.9 var(--sans); letter-spacing: -.03em; color: var(--red); margin-top: 8px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 4px; background: var(--cobalt); color: var(--paper); padding: 14px 12px; font: 14px/1 var(--sans); }
+  th { font: 700 10px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-align: center; padding: 6px 2px; }
+  th.rowh { text-align: left; }
+  td { text-align: center; padding: 14px 2px; box-shadow: inset 0 0 0 1px rgba(238,235,229,.28); }
+  td.z { color: rgba(238,235,229,.45); }
+  td.d { background: var(--lime); color: var(--ink); font-weight: 700; font-size: 17px; box-shadow: none; }
+  tr.f1 td { box-shadow: none; color: var(--lime); font-weight: 700; padding-top: 10px; }
+  th.uns { color: rgba(238,235,229,.6); }
+  @media (max-width: 760px) { .model { grid-template-columns: 1fr; } table { font-size: 12px; padding: 8px 4px; } td.d { font-size: 13px; } }
+</style>
+</head>
+<body>
+
+<section class="part" id="need">
+  <p class="intro">Crowd tech today, arranged from shared community objects to things worn on the body, and what each one senses.</p>
+  <div class="axis"><span class="lbl">← Community</span><i></i><span class="lbl">Embodied →</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="sq"><img src="../../assets/projects/crowd-signal/parts/need-kandi.jpg" alt="Hands exchanging rave kandi bracelets"></div><p class="lbl">Rave kandi</p><p class="lbl muted">Senses nothing</p></div>
+    <div class="tile"><div class="sq"><img src="../../assets/projects/crowd-signal/parts/need-lightsticks.jpg" alt="A light stick held up in a concert crowd"></div><p class="lbl">Light sticks</p><p class="lbl muted">Senses nothing</p></div>
+    <div class="tile"><div class="sq"><img src="../../assets/projects/crowd-signal/parts/need-ledbands.jpg" alt="An LED wristband on a raised arm at a concert"></div><p class="lbl">LED bands</p><p class="lbl muted">Senses nothing</p></div>
+    <div class="tile"><div class="sq"><img src="../../assets/projects/crowd-signal/parts/need-syncedapps.jpg" alt="A phone showing a synced concert app"></div><p class="lbl">Synced apps</p><p class="lbl">Senses music</p></div>
+    <div class="tile"><div class="sq"><img src="../../assets/projects/crowd-signal/parts/need-hapticwear.jpg" alt="A person wearing a haptic shirt"></div><p class="lbl">Haptic wear</p><p class="lbl muted">Outputs only</p></div>
+    <div class="tile"><div class="sq me"><b>Crowd<br>Signal</b></div><p class="lbl">Crowd Signal</p><p class="lbl"><span class="hit">Senses wearer motion</span></p></div>
+  </div>
+</section>
+
+<section class="part" id="sleeve">
+  <div class="uses">
+    <div class="use vis"><div class="ph"><img src="../../assets/projects/crowd-signal/gifs/sleeve-visual.gif" alt="Red and grey generative pattern, mirrored left to right"></div><div class="band"><h4>The visuals</h4><p>Generative visuals on the screen follow how the wearers move.</p></div></div>
+    <div class="use perf"><div class="ph"><img src="../../assets/projects/crowd-signal/gifs/sleeve-stage.gif" alt="A performer and crowd under green stage light"></div><div class="band"><h4>The performer</h4><p>One sleeve on a DJ or dancer becomes a gesture instrument.</p></div></div>
+    <div class="use crowd"><div class="ph"><img src="../../assets/projects/crowd-signal/gifs/sleeve-crowd.gif" alt="A dense crowd seen from above"></div><div class="band"><h4>The crowd</h4><p>Every wrist steers the screen. Touch to drop.</p></div></div>
+  </div>
+</section>
+
+<section class="part" id="fabric">
+  <div class="fab">
+    <div class="fibers">
+      <h4>Sensing fibers woven in</h4>
+      <div class="row">Accelerometer</div>
+      <div class="row">Temperature × 2 (one survived)</div>
+      <div class="row">Capacitive yarn × 2</div>
+    </div>
+    <figure><div class="wrist"><img src="../../assets/projects/crowd-signal/parts/fabric-on-wrist.jpg" alt="The woven sleeve on a forearm, wired to a Feather on a small breadboard"></div><figcaption class="lbl muted">On the wrist</figcaption></figure>
+    <div class="stack">
+      <figure><div><img src="../../assets/projects/crowd-signal/parts/fabric-weave-close.jpg" alt="Close-up of the weave with the sensing fibers laid in"></div><figcaption class="lbl muted">The weave</figcaption></figure>
+      <figure><div><img src="../../assets/projects/crowd-signal/parts/fabric-feather.jpg" alt="The Feather ESP32 V2 on a breadboard with the fiber leads attached"></div><figcaption class="lbl muted">Feather ESP32 V2</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="circuit">
+  <div class="comp">
+    <div class="zgap" style="grid-column:2;grid-row:1"></div>
+    <div class="zgap" style="grid-column:4;grid-row:1"></div>
+
+    <div class="zone" style="grid-column:1;grid-row:1">Woven into the sleeve</div>
+    <div class="part-c sens" style="grid-column:1;grid-row:2"><b>Sensor fiber</b><span>Accelerometer (MXC400x) and temperature</span></div>
+    <div class="link slink" style="grid-column:2;grid-row:2"><em>I2C <br>STEMMA QT</em></div>
+    <div class="part-c sens" style="grid-column:1;grid-row:3"><b>Capacitive row 1</b><span>Copper-in-silk yarn</span></div>
+    <div class="link slink" style="grid-column:2;grid-row:3"><em>Touch pin T7, <br>soldered jumper</em></div>
+    <div class="part-c sens" style="grid-column:1;grid-row:4"><b>Capacitive row 2</b><span>Copper-in-silk yarn</span></div>
+    <div class="link slink" style="grid-column:2;grid-row:4"><em>Touch pin T8, <br>soldered jumper</em></div>
+
+    <div class="zone" style="grid-column:3;grid-row:1">On the forearm</div>
+    <div class="part-c mcu2"><b>Feather ESP32 V2</b><span>Runs the gesture model</span></div>
+    <div class="part-c bat"><b>LiPo 3.7 V</b><span>Powers the sleeve</span></div>
+    <div class="link" style="grid-column:4;grid-row:2 / 5"><em>USB-C<br>Web Serial 115200</em></div>
+
+    <div class="zone" style="grid-column:5;grid-row:1">Off the body</div>
+    <div class="part-c lap"><b>Laptop · Chrome</b><span>Live visuals page</span></div>
+  </div>
+</section>
+
+<section class="part" id="signal">
+  <div class="pipe">
+    <div class="stage">
+      <h4 class="lbl">On the sleeve</h4>
+      <p>Accelerometer and temperature over I2C.</p>
+      <p>Two capacitive yarn rows on touch pins T7 and T8.</p>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="stage feather">
+      <h4 class="lbl">On the Feather</h4>
+      <ul class="steps"><li>2 s windows of motion</li><li>Spectral features</li><li>Small neural net</li><li>4 gesture probabilities</li></ul>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="stage wire2">
+      <h4 class="lbl">Web Serial · 115200</h4>
+      <p><code>P,<wbr>id,<wbr>still,<wbr>sway,<wbr>clap,<wbr>raised,<wbr>touch</code><br>a few times a second</p>
+      <p><code>M,id,sway</code><br>about 50 times a second</p>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="stage web">
+      <h4 class="lbl">In the browser</h4>
+      <ul class="steps"><li>Probabilities modulate the scenes, easing 5% per frame</li><li>First touch fires the drop, a burst that fades over 1.3 s</li><li>3 s sway correlation × activity gives the sync score</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="model">
+  <div class="model">
+    <div>
+      <div class="classes lbl"><span>Still</span><span>Sway</span><span>Clap</span><span>Raised arm</span></div>
+      <div class="facts">
+        <div><p class="lbl">Training set</p><p>13 recordings · 3 people · 2.5 min each</p></div>
+        <div><p class="lbl">Runs on the Feather</p><p>Spectral features + small neural net<br>2 s windows · motion and temperature</p></div>
+        <div><p class="big">94.2%</p><p class="lbl">Accuracy on held-out data</p></div>
+      </div>
+    </div>
+    <div>
+      <table aria-label="Confusion matrix, actual class by row, predicted class by column">
+        <tr><th class="rowh">Actual ↓ / Predicted →</th><th>Still</th><th>Sway</th><th>Clap</th><th>Raised arm</th><th class="uns">Unsure</th></tr>
+        <tr><th class="rowh">Still</th><td class="d">96.1%</td><td>2.9%</td><td class="z">0</td><td class="z">0</td><td>1.0%</td></tr>
+        <tr><th class="rowh">Sway</th><td>5.2%</td><td class="d">91.5%</td><td class="z">0</td><td class="z">0</td><td>3.3%</td></tr>
+        <tr><th class="rowh">Clap</th><td>2.2%</td><td>0.9%</td><td class="d">91.7%</td><td>3.0%</td><td>2.2%</td></tr>
+        <tr><th class="rowh">Raised arm</th><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="d">99.3%</td><td>0.7%</td></tr>
+        <tr class="f1"><th class="rowh">F1</th><td>0.92</td><td>0.94</td><td>0.96</td><td>0.97</td><td></td></tr>
+      </table>
+      <p class="lbl muted" style="margin-top:8px">Confusion matrix</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const part = new URLSearchParams(location.search).get('part') || 'need';
+  document.getElementById(part)?.classList.add('on');
+  if (parent !== window) {
+    const tell = () => parent.postMessage({ runnerEmbedHeight: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+    addEventListener('load', tell); addEventListener('resize', tell);
+    new ResizeObserver(tell).observe(document.body);
+  }
+</script>
+</body>
+</html>

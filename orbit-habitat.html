@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>orb.it: against habitat rules</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* orb.it checked against NASA habitability rules. Desk analysis, no testing.
+   Sources: OCHMO-TB-009 Touch Temperature (Nov 15, 2022; NASA-STD-3001 Vol 2 V2 9102, V2 9103),
+   OCHMO-TB-026 Rev C Lighting Design (Dec 19, 2023; V2 3006, V2 8055, V2 8056, V2 8057),
+   NASA-STD-6001B Test 1, JSC-20793 Rev D, NTRS 20110013001, NTRS 20220006013.
+   Transparent, so it sits on the case-study page. */
+:root{--ink:#161616;--muted:#6d6a64;--rule:#cfcdc6;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+html,body{margin:0;background:transparent;color:var(--ink);font:15px/1.45 var(--sans)}
+table{width:100%;border-collapse:collapse}
+th{font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 10px 0;border-bottom:1px solid var(--ink)}
+td{vertical-align:top;padding:14px 14px 14px 0;border-bottom:1px solid var(--rule)}
+td:first-child{width:27%}td:nth-child(2){width:23%}td:nth-child(3){width:30%}
+.src{display:block;margin-top:6px;font:11px/1.35 var(--mono);color:var(--muted)}
+.st{display:inline-block;font:500 11px/1 var(--mono);padding:5px 7px;border:1px solid var(--ink);border-radius:3px;white-space:nowrap;margin-bottom:6px}
+.st.met{background:var(--ink);color:#eeebe5}
+.st.part{border-style:solid}
+.st.open{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+.note{display:block;font-size:13px;color:var(--muted)}
+@media (max-width:640px){
+  thead{display:none}
+  tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}
+  td{display:block;width:auto!important;padding:4px 0;border:0}
+  td::before{content:attr(data-h);display:block;font:500 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+}
+</style>
+</head>
+<body>
+<table>
+<thead><tr><th>Habitat rule</th><th>What it means for orb.it</th><th>Where it stands</th><th>Status</th></tr></thead>
+<tbody>
+<tr>
+  <td data-h="Habitat rule">Surfaces the crew touch with bare skin should stay between 15 and 43 °C for unlimited contact. 43 °C is where hot pain starts and 15 °C where cold pain starts. Anything built to heat or cool needs controls.<span class="src">NASA OCHMO-TB-009, Touch Temperature (2022), from NASA-STD-3001 Vol 2</span></td>
+  <td data-h="What it means for orb.it">The Peltier tile has to keep the felt between 15 and 43 °C, with a cutoff that doesn’t depend on the crew.</td>
+  <td data-h="Where it stands">The tile runs on a bench supply and is switched by hand. There is no firmware for it yet, so nothing stops it at a limit.</td>
+  <td data-h="Status"><span class="st open">Open</span><span class="note">Needs a sensor on the tile and a cutoff below 43 °C.</span></td>
+</tr>
+<tr>
+  <td data-h="Habitat rule">Interior lights must switch on and off and be dimmable. Blue light suits the crew’s morning, and red light suits the evening before sleep.<span class="src">NASA OCHMO-TB-026, Lighting Design (2023), NASA-STD-3001 Vol 2</span></td>
+  <td data-h="What it means for orb.it">A recorded day can’t set the colour on its own. A blue noon sky at the crew’s bedtime works against sleep, so the ring has to follow the crew’s clock as well as the recording.</td>
+  <td data-h="Where it stands">The ring runs WLED, which switches on and off and dims. Its colour comes from a rule on the recorder’s readings, with no link to the crew’s schedule.</td>
+  <td data-h="Status"><span class="st part">Partly</span><span class="note">On, off, and dimming are there. Timing to the crew’s day isn’t.</span></td>
+</tr>
+<tr>
+  <td data-h="Habitat rule">Materials in crew areas are screened with NASA’s upward flame-spread test, run at the highest oxygen level the cabin will see.<span class="src">NASA-STD-6001B, Test 1</span></td>
+  <td data-h="What it means for orb.it">The wool felt cover and the 3D-printed shell would both need testing, or a barrier around them.</td>
+  <td data-h="Where it stands">Neither material has been tested.</td>
+  <td data-h="Status"><span class="st open">Open</span></td>
+</tr>
+<tr>
+  <td data-h="Habitat rule">Every battery on a crewed vehicle, crew equipment included, falls under NASA’s battery safety requirements for handling and use in the sealed cabin.<span class="src">NASA JSC-20793 Rev D (2017)</span></td>
+  <td data-h="What it means for orb.it">A cordless pebble would need a qualified cell and its own safety case.</td>
+  <td data-h="Where it stands">The pebble runs on a USB cable, so it carries no battery. The recorder’s 2,500 mAh LiPo stays outdoors on Earth.</td>
+  <td data-h="Status"><span class="st part">Avoided</span><span class="note">Only while the pebble stays on a cable.</span></td>
+</tr>
+<tr>
+  <td data-h="Habitat rule">On the ISS, regular wiping with disinfectant wipes keeps microbial growth down. There is no laundry, so clothes are worn until they are too dirty to use.<span class="src">NASA NTRS 20110013001; NTRS 20220006013 (ICES 2022)</span></td>
+  <td data-h="What it means for orb.it">Shared felt can’t be wiped like a hard panel or washed. Each crew member would need their own cover, or the touch surface would have to be wipeable.</td>
+  <td data-h="Where it stands">The felt can only be spot-cleaned, and the electronics are not water-resistant.</td>
+  <td data-h="Status"><span class="st open">Open</span><span class="note">One cover per person is the simplest fix.</span></td>
+</tr>
+<tr>
+  <td data-h="Habitat rule">Every crewed program has to run a human-centred task analysis for its systems.<span class="src">NASA-STD-3001 Vol 2, V2 3006</span></td>
+  <td data-h="What it means for orb.it">Every step it takes costs crew time, so using it should take one step and no screen.</td>
+  <td data-h="Where it stands">Today it takes a browser tool to pick a texture, a USB cable, and holding the pebble to the cheekbone for sound.</td>
+  <td data-h="Status"><span class="st open">Open</span><span class="note">A task analysis is the first thing to write.</span></td>
+</tr>
+</tbody>
+</table>
+<script>
+const report=()=>parent.postMessage({runnerEmbedHeight:Math.ceil(document.documentElement.getBoundingClientRect().height)+2},'*');
+addEventListener('load',report); addEventListener('resize',report); report();
+document.fonts && document.fonts.ready.then(report);
+</script>
+</body>
+</html>

@@ -223,6 +223,11 @@ img { max-width: 100%; display: block; }
 /* gallery captions: Courier label + one Helvetica line */
 .case__viz figcaption { margin-top: 12px; font-size: 15px; line-height: 1.4; color: var(--ink); max-width: 60ch; }
 .case__viz figcaption span { display: block; font: 700 11px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.case[data-p="xcoaching"] .case__viz figcaption span { font: 600 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 2px; }
+.case[data-p="xcoaching"] .case__viz { display: flex; flex-direction: column; }
+.case[data-p="xcoaching"] .case__viz figcaption { order: -1; margin: 0 0 12px; }
+.case[data-p="xcoaching"] .case__essay:not(:has(> :nth-child(2))) { margin-bottom: -44px; }
+.case[data-p="xcoaching"] .case__essay:not(:has(> :nth-child(2))) h3 { margin-bottom: 0; }
 .case__viz--half figcaption { font-size: 14px; }
 .case__viz picture img { max-height: none; }
 .case__viz img[src$=".gif"] { box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
@@ -295,6 +300,9 @@ img { max-width: 100%; display: block; }
 /* "Live" fact: a filled button to the finished site */
 .case__facts a.case__live { display: inline-block; margin-top: 2px; font: 700 12px/1 var(--mono); color: var(--paper); background: var(--ink); border: 1px solid var(--ink); padding: 13px 18px; text-decoration: none; white-space: nowrap; }
 .case__facts a.case__live:hover { background: transparent; color: var(--ink); }
+.case__facts dd:has(> a.case__live--alt) { display: flex; flex-wrap: wrap; gap: 8px; }
+.case__facts a.case__live--alt { background: transparent; color: var(--ink); }
+.case__facts a.case__live--alt:hover { background: var(--ink); color: var(--paper); }
 
 /* a chart that continues the one above it: no title, no gap, one panel */
 .case__viz--join { margin-top: -64px; }

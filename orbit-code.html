@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>orb.it: pebble firmware excerpts</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Verbatim excerpts from firmware/touch_pebble/orbit_textures/orbit_textures.ino
+   (orbit repo snapshot, commit 381df62). "// …" marks lines left out. */
+:root{--ink:#161616;--muted:#6d6a64;--rule:#cfcdc6;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+html,body{margin:0;background:transparent;color:var(--ink);font:15px/1.45 var(--sans)}
+section{padding:18px 0 22px;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:1px solid var(--ink)}
+h3{margin:0 0 6px;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+h3 .n{color:var(--muted);margin-right:10px}
+p{margin:0 0 12px;max-width:62ch}
+pre{margin:0;padding:14px 16px;background:rgba(22,22,22,.045);border-radius:4px;overflow-x:auto;font:12.5px/1.55 var(--mono);tab-size:2}
+.c{color:var(--muted)}
+.foot{font:11px/1.4 var(--mono);color:var(--muted);margin:4px 0 0}
+</style>
+</head>
+<body>
+<section>
+<h3><span class="n">01</span>One mux, six drivers, one address</h3>
+<p>Every DRV2605L answers at 0x5A, so the firmware switches the TCA9548A to a driver’s channel before each write. In real-time mode each write is one amplitude byte, and unchanged values are skipped to save bus time.</p>
+<pre><code>constexpr uint8_t MUX_ADDR = 0x70;
+constexpr int LRA_N = 8;
+const char* LRA_NAMES[LRA_N] = { &quot;none&quot;, &quot;palm&quot;, &quot;none&quot;, &quot;index&quot;, &quot;middle&quot;, &quot;hypothenar&quot;, &quot;pinky&quot;, &quot;thenar&quot; };
+
+void muxSelect(int ch) {
+  if (ch == muxCh) return;
+  Wire.beginTransmission(MUX_ADDR); Wire.write(ch &lt; 0 ? 0 : (1 &lt;&lt; ch)); Wire.endTransmission();
+  muxCh = ch;
+}
+
+void lraWrite(int ch, uint8_t v) {
+  if (!found[ch] || v == lastV[ch]) return;
+  muxSelect(ch); drv.setRealtimeValue(v); lastV[ch] = v;
+}</code></pre>
+</section>
+<section>
+<h3><span class="n">02</span>Holding the pressure reading while a motor ticks</h3>
+<p>Motor shake wobbled the Velostat and read as a press. While a tick plays, the firmware keeps the last pressure value and leaves it out of the motion estimate.</p>
+<pre><code><span class="c">// LRA shake can wobble the Velostat: while a grain is playing, hold the pressure reading</span>
+bool blanked = millis() - lastGrainMs &lt; (uint32_t)S(G_LEN) + 10;
+if (!blanked) readPressure();
+
+<span class="c">// motion = how fast pressure and the e3 reading are changing</span>
+float e3 = constrain(fmaxf(0, tRise[2]) / E3_FULL, 0.0f, 1.0f);
+float dE = fabsf(e3 - prevE) / dt; prevE = e3;
+float dP = blanked ? 0 : fabsf(pressure - prevP) / dt;
+if (!blanked) prevP = pressure;
+float mRaw = hand ? constrain((dE + dP) / mFull, 0.0f, 1.0f) : 0;
+motion += (mRaw &gt; motion ? 0.3f : 1 - expf(-dt / 0.25f)) * (mRaw - motion);</code></pre>
+</section>
+<section>
+<h3><span class="n">03</span>Choosing a Penn texture model by speed and force</h3>
+<p>Penn’s toolkit records each surface at many stroke speeds and forces. The firmware picks the nearest recording, crossfades to it over 64 steps, and goes quiet when the hand is still. Its output sets how hard the motors tick.</p>
+<pre><code>float hattStep(int set, bool on, float motion, float press) {
+  const HattSet&amp; S = HATT_SET[set];
+  if (set != hSet) { hSet = set; hFading = false; hAmp = 0; hStart(S, hvA, hNearest(S, S.minSpeed, S.minForce)); }
+  float sp = motion * S.maxSpeed;                       <span class="c">// full motion = HaTT&#x27;s fastest measured stroke</span>
+  float f = S.minForce + press * (S.maxForce - S.minForce);
+  float pick = fmaxf(sp, S.minSpeed);                   <span class="c">// HaTT has no slow strokes: use the slowest model, quieter</span>
+  if (!hFading) {
+    int want = hNearest(S, pick, f);
+    if (want != hvA.m &amp;&amp; hDist(S, want, pick, f) &lt; 0.8f * hDist(S, hvA.m, pick, f)) { hStart(S, hvB, want); hFading = true; hFade = 0; }
+  }
+  float y = hRun(S, hvA);
+  if (hFading) {                                        <span class="c">// 64 ms crossfade to the new model</span>
+    y = y * (1 - hFade) + hRun(S, hvB) * hFade;
+    hFade += 1.0f / 64;
+    if (hFade &gt;= 1) { hvA = hvB; hFading = false; }
+  }
+  float target = on ? fminf(1.0f, sp / S.minSpeed) : 0.0f;   <span class="c">// still hand = silent, like dragging nothing</span>
+  hAmp += (target &gt; hAmp ? 0.10f : 0.03f) * (target - hAmp);
+  hattLevelNow = S.m[hvA.m].level * hAmp;
+  return y * S.scale * hAmp;
+}</code></pre>
+</section>
+<p class="foot">From orbit_textures.ino, the pebble firmware (820 lines). The team repository is private because it holds field recordings.</p>
+<script>
+const report=()=>parent.postMessage({runnerEmbedHeight:Math.ceil(document.documentElement.getBoundingClientRect().height)+2},'*');
+addEventListener('load',report); addEventListener('resize',report); report();
+document.fonts && document.fonts.ready.then(report);
+</script>
+</body>
+</html>
