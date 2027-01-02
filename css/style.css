@@ -308,7 +308,7 @@ img { max-width: 100%; display: block; }
 .case__viz--bare video { box-shadow: none !important; background: transparent; }
 /* deck-style context beats between graphics (MARA) */
 .case__beat { grid-column: 1 / -1; width: 100%; max-width: 960px; margin: 0 auto; }
-.case__beat .case__num { color: #e8913a; }
+.case__beat .case__num { color: #9a5214; } /* darkened from #e8913a to pass 4.5:1 on the paper */
 .case__beat h3 { font: 700 clamp(26px, 3.2vw, 44px)/1.08 var(--sans); letter-spacing: -0.025em; max-width: 28ch; }
 .case__beat > p { font-size: 18px; line-height: 1.5; max-width: 56ch; margin-top: 12px; color: var(--ink); }
 .case__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
@@ -335,7 +335,7 @@ img { max-width: 100%; display: block; }
 .case__persona b { display: block; font: 700 20px/1.1 var(--sans); letter-spacing: -0.01em; }
 .case__skill { display: flex; gap: 3px; margin: 8px 0 10px; }
 .case__skill i { width: 16px; height: 5px; border-radius: 3px; background: #ddd8cf; }
-.case__skill i.on { background: #e8913a; }
+.case__skill i.on { background: #9a5214; }
 .case__persona p { font-size: 14px; line-height: 1.4; color: var(--muted); margin: 0; }
 @media (max-width: 900px) { .case__personarow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 

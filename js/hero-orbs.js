@@ -5,6 +5,7 @@
   if (!stage) return;
   const orbs = Array.from(stage.querySelectorAll('.borb'));
   if (!orbs.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Gentle blob shape pairs: [base, morphed] — only ±4% variation
   const blobBase = {
@@ -65,7 +66,8 @@
   let velX = 0, velY = 0, velMag = 0;
   let stageRect = { left:0, top:0, width:800, height:680 };
 
-  function updateRect() { stageRect = stage.getBoundingClientRect(); }
+  let orbK = 1; // --orb-scale from hero-orbs.css: smaller orbs on phones
+  function updateRect() { stageRect = stage.getBoundingClientRect(); orbK = parseFloat(getComputedStyle(stage).getPropertyValue('--orb-scale')) || 1; }
   window.addEventListener('resize', updateRect);
   window.addEventListener('scroll', updateRect, {passive:true});
   updateRect();
@@ -84,7 +86,7 @@
 
   // Option C trail spawner — clones orb gradient at cursor pos, fades out over 2s
   function spawnTrail(orb, cx, cy, vx, vy, speed, baseBlur) {
-    const size   = parseFloat(orb.style.getPropertyValue('--size')) || 120;
+    const size   = (parseFloat(orb.style.getPropertyValue('--size')) || 120) * orbK;
     const len    = Math.sqrt(vx*vx + vy*vy) || 1;
     const nx     = vx / len;
     const ny     = vy / len;
@@ -137,7 +139,7 @@
 
     state.forEach(s => {
       const orb = s.orb;
-      const size = parseFloat(orb.style.getPropertyValue('--size')) || 120;
+      const size = (parseFloat(orb.style.getPropertyValue('--size')) || 120) * orbK;
 
       // Idle drift — very slow sine oscillation, unique phase per orb
       const speed = 0.12 + (s.idx % 3) * 0.03;
@@ -230,7 +232,7 @@
       }
     });
 
-    requestAnimationFrame(tick);
+    if (onScreen) requestAnimationFrame(tick); else running = false;
   }
 
   // Initialize — set current == target so first frame has zero delta
@@ -261,5 +263,9 @@
   });
 
 
-  requestAnimationFrame(tick);
+  // reduced motion: the orbs stay where they were placed; otherwise the loop runs only while the cover is on screen
+  let running = false, onScreen = true;
+  const start = () => { if (!running && onScreen && !reduce) { running = true; requestAnimationFrame(tick); } };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; start(); }).observe(stage);
+  start();
 })();

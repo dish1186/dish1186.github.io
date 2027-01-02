@@ -13,20 +13,20 @@
   .sh { margin-top: 22px; }
   .sh canvas { margin-top: 2px; }
   /* overview: numbers and notes live in the deep dive */
-  #block .vsub, #block .credit, #kinds span, .sh header span { display: none; }
+  #block .credit, #kinds span, .sh header span { display: none; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
   <!-- one visualization per frame: viz.html?part=measure or viz.html?part=shadows -->
   <section id="measure" hidden>
-    <h3 class="vtitle">Current running tech that measures effort</h3>
+    <h3 class="vtitle">How runners measure effort today</h3>
     <p class="vsub">Mentions per 1,000 r/AdvancedRunning messages, Nov 2025–Nov 2026</p>
     <div class="bar"></div>
     <div class="row" id="row"></div>
   </section>
   <section id="block" hidden>
-    <h3 class="vtitle">Top complaints about the two best effort proxies</h3>
+    <h3 class="vtitle">What runners complain about in lactate tests and Tymewear, a breathing strap</h3>
     <p class="vsub">Share of messages about each tool that raise a problem</p>
     <div class="kinds" id="kinds"></div>
     <div id="shadows"></div>
@@ -39,6 +39,6 @@
 </script>
 <script src="effort_data.js?v=20261222"></script>
 <script src="shadows_data.js?v=20261222"></script>
-<script src="effort.js?v=20261222"></script>
+<script src="effort.js?v=20270102a"></script>
 </body>
 </html>

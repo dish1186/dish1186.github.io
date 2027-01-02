@@ -42,8 +42,10 @@ html.p-cloud .ht>.plate:not([aria-labelledby="h-c"]){display:none}
 /* sit on the portfolio page: no cream stock, no paper grain */
 html,body{background:transparent!important}
 body::before,body::after{display:none!important}
+/* embedded in the case study: keep Order, City, Words, and Topic; hide the tuning sliders (Layout & motion, Per group, Word size, Word cloud) */
+html.embedded .ctl .sl,html.embedded .ctl>.grp:last-child{display:none}
 </style>
-<script>document.documentElement.classList.add('p-'+(new URLSearchParams(location.search).get('part')||'dens'))</script>
+<script>document.documentElement.classList.add('p-'+(new URLSearchParams(location.search).get('part')||'dens'));if(parent!==window)document.documentElement.classList.add('embedded')</script>
 </head>
 <body>
 <div class="book">

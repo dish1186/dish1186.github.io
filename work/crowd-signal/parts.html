@@ -37,6 +37,7 @@
   .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
   .use { display: flex; flex-direction: column; }
   .use .ph { aspect-ratio: 1; overflow: hidden; }
+  .use .ph video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .use .band { flex: 1; padding: 18px 20px 22px; color: var(--paper); }
   .use .band h4 { font: 700 22px/1 var(--sans); text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 10px; }
   .use.vis .band { background: var(--lime); color: var(--ink); }
@@ -131,9 +132,9 @@
 
 <section class="part" id="sleeve">
   <div class="uses">
-    <div class="use vis"><div class="ph"><img src="../../assets/projects/crowd-signal/gifs/sleeve-visual.gif" alt="Red and grey generative pattern, mirrored left to right"></div><div class="band"><h4>The visuals</h4><p>Generative visuals on the screen follow how the wearers move.</p></div></div>
-    <div class="use perf"><div class="ph"><img src="../../assets/projects/crowd-signal/gifs/sleeve-stage.gif" alt="A performer and crowd under green stage light"></div><div class="band"><h4>The performer</h4><p>One sleeve on a DJ or dancer becomes a gesture instrument.</p></div></div>
-    <div class="use crowd"><div class="ph"><img src="../../assets/projects/crowd-signal/gifs/sleeve-crowd.gif" alt="A dense crowd seen from above"></div><div class="band"><h4>The crowd</h4><p>Every wrist steers the screen. Touch to drop.</p></div></div>
+    <div class="use vis"><div class="ph"><video src="../../assets/projects/crowd-signal/gifs/sleeve-visual.mp4" poster="../../assets/projects/crowd-signal/gifs/sleeve-visual-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Red and grey generative pattern, mirrored left to right"></video></div><div class="band"><h4>The visuals</h4><p>Generative visuals on the screen follow how the wearers move.</p></div></div>
+    <div class="use perf"><div class="ph"><video src="../../assets/projects/crowd-signal/gifs/sleeve-stage.mp4" poster="../../assets/projects/crowd-signal/gifs/sleeve-stage-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A performer and crowd under green stage light"></video></div><div class="band"><h4>The performer</h4><p>One sleeve on a DJ or dancer becomes a gesture instrument.</p></div></div>
+    <div class="use crowd"><div class="ph"><video src="../../assets/projects/crowd-signal/gifs/sleeve-crowd.mp4" poster="../../assets/projects/crowd-signal/gifs/sleeve-crowd-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A dense crowd seen from above"></video></div><div class="band"><h4>The crowd</h4><p>Every wrist steers the screen, and a touch fires the drop, a burst of light.</p></div></div>
   </div>
 </section>
 
@@ -235,5 +236,6 @@
     new ResizeObserver(tell).observe(document.body);
   }
 </script>
+<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".use .ph video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });</script>
 </body>
 </html>

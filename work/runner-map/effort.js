@@ -17,7 +17,7 @@ const BANDS = [
   { name: "Close", note: "breathing, no needle", sigs: ["Breathing", "Talk test"] },
   { name: "Indirect", note: "stand-ins that drift with heat, hills, fatigue", sigs: ["Power", "RPE / feel", "Heart rate", "Pace"] },
 ];
-const HOW = { "Lactate": "Lactate meter", "Breathing": "Breathing sensor", "Talk test": "Talk test", "Power": "Power footpod",
+const HOW = { "Lactate": "Lactate test", "Breathing": "Breathing sensor", "Talk test": "Talk test", "Power": "Power footpod",
   "RPE / feel": "Feel", "Heart rate": "Heart-rate strap", "Pace": "GPS watch" };
 const READS = { "Lactate": "blood lactate, finger prick", "Breathing": "breathing, chest strap or lab", "Talk test": "breathing, no device", "Power": "running power",
   "RPE / feel": "perceived effort, no device", "Heart rate": "heart rate, strap or watch", "Pace": "pace" };

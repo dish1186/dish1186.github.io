@@ -2,7 +2,7 @@
   .borb {
     position: absolute;
     left: var(--x); top: var(--y);
-    width: var(--size); height: var(--size);
+    width: calc(var(--size) * var(--orb-scale, 1)); height: calc(var(--size) * var(--orb-scale, 1));
     filter: blur(15px) saturate(1.4);
     transform: translate(-50%, -50%);
     cursor: pointer; z-index: 3;
@@ -99,8 +99,14 @@
   height: 88vw; width: auto;
   opacity: .18; pointer-events: none; z-index: 1;
 }
+/* phones: smaller orbs so they don't merge into one blob over the outline (hero-orbs.js reads the same scale) */
 @media (max-width: 720px) {
-  }
+  .orb-stage { --orb-scale: .45; }
+}
+/* reduced motion: the orbs hold still (hero-orbs.js skips its loop too) */
+@media (prefers-reduced-motion: reduce) {
+  .borb { animation: none; }
+}
 
 /* top-left greeting (from bidisha-chowdhury.github.io) */
 .cover__hello { position: absolute; left: 0; top: 16px; z-index: 10; pointer-events: none; }
