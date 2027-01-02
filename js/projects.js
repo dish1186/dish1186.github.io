@@ -10,7 +10,7 @@ export const projects = [
     year: '2026',
     context: 'Harvard MDE · Studio I, Project 1',
     role: 'Speculative design · solo',
-    duration: 'One-week sprint, Sept 2026',
+    duration: 'One-week sprint, Sept 2026 · illustrated concept, not built',
     tags: ['systems mapping', 'speculative design', 'information design'],   // still used on the home list
     hideTags: true,
     skills: ['Design research', 'Systems mapping', 'Speculative design', 'Information design', 'Illustration', 'Writing'],
@@ -19,7 +19,7 @@ export const projects = [
     hero: 'assets/projects/polycene/hero.jpg',   // home-list image
     // overview screen: the finished boards, stacked
     gallery: [
-      { title: 'Final board: the dispenser and its sprue', img: 'assets/projects/polycene/hero.jpg', kicker: 'Final board', cap: 'The dispenser and the sprue of miniatures it hands out: a fish, a boat, a brain, lungs, a heart, a bird, an adult, a child, and an elder. The essay printed on the board is set below for reading.', alt: 'Illustration of a clear-walled dispenser with a coin slot, a wheel of tokens, tangled colored wires, and water pooling at its base, with a pair of lungs on the ground beside it. Next to it, a model-kit sprue holds a fish, a boat, a brain, lungs, a heart, a bird, an adult, a child, and an elder. The board’s printed essay is set below.' },
+      { title: 'Final board: the dispenser and its sprue', img: 'assets/projects/polycene/hero.jpg', kicker: 'Final board', cap: 'An illustration of the proposed dispenser and the sprue of miniatures it would hand out: a fish, a boat, a brain, lungs, a heart, a bird, an adult, a child, and an elder. The essay printed on the board is set below for reading.', alt: 'Illustration of a clear-walled dispenser with a coin slot, a wheel of tokens, tangled colored wires, and water pooling at its base, with a pair of lungs on the ground beside it. Next to it, a model-kit sprue holds a fish, a boat, a brain, lungs, a heart, a bird, an adult, a child, and an elder. The board’s printed essay is set below.' },
       { essay: {
         title: 'Invisible Architecture with Tangible Costs',
         body: [
@@ -31,7 +31,7 @@ export const projects = [
       { essay: {
         body: [
           'Hogan (2023) positions data center art as a critical intervention to expose the cloud’s hidden materiality. Education through visual, auditory, and tangible media may be able to do what case studies and technical reports cannot.',
-          'My project takes a dual-interface approach. The first is a machine that functions as a metaphorical data center. Unlike the black-boxed servers it critiques, it is completely transparent and entirely analog by design. The user inserts “tokens,” another instance of the language around the internet abstracting and gamifying the act, and the machine dispenses miniatures that are tangible analogues of the hidden costs of computation. This exchange materializes the systemic damage across environmental, communal, and personal scales described by Gour et al. (2026). The second interface, a printed pamphlet, mediates between the reader and the physical realities of data centers. Paired, the two make those costs audible, tangible, and readable.',
+          'My project proposes two interfaces, designed as illustrations rather than built. The first is a machine that functions as a metaphorical data center. Unlike the black-boxed servers it critiques, it is completely transparent and entirely analog by design. The user inserts “tokens,” another instance of the language around the internet abstracting and gamifying the act, and the machine dispenses miniatures that are tangible analogues of the hidden costs of computation. This exchange materializes the systemic damage across environmental, communal, and personal scales described by Gour et al. (2026). The second interface, a printed pamphlet, mediates between the reader and the physical realities of data centers. Paired, the two make those costs audible, tangible, and readable.',
           'Ultimately, this interface is meant to provoke. Today, the internet runs on privately owned data centers driven by unscrutinized resource extraction. What would it look like if they were governed as a public good?',
         ],
         refs: [
@@ -49,7 +49,7 @@ export const projects = [
       ['The Dalles', '[[The withheld-records story and the 12% → ⅓ figure.]]'],
       ['Effects map', '[[The 32-node effects map, plus a detail crop of the “nothing points upward” insight.]]', 'assets/projects/polycene/process/systems-map-vertical.jpg'],
       ['Camouflage map', 'Four bands of concealment: physical, institutional, numerical, symbolic. [[Caption on conditioning vs. concealment.]]', 'assets/projects/polycene/process/camouflage-map.jpg'],
-      ['Interface', 'A dispenser and printed pamphlet that turn data center resource use into take-away objects. [[Photos or drawings, sprue pieces, pamphlet in hand.]]', 'assets/projects/polycene/process/systems-map-flows.jpg'],
+      ['Interface', 'A dispenser and printed pamphlet that turn data center resource use into take-away objects. Illustrated concept, not built.', 'assets/projects/polycene/process/systems-map-flows.jpg'],
       ['Iteration', '[[The 141-O terminal as a development step.]]'],
       ['Reflection', '[[Pin-up feedback and what you would do next.]]'],
     ],
@@ -556,7 +556,9 @@ export const projects = [
     id: 'runner-map',
     title: 'Running Tech Market Research',
     year: '2026',
-    duration: 'Fall 2026 · Personal project',
+    context: 'Personal project',
+    role: 'Research, analysis, and data viz · solo',
+    duration: 'Fall 2026',
     tags: ['market research', 'data viz', 'NLP', 'running'],   // still used on the home list
     hideTags: true,
     skills: ['Market research', 'Web scraping', 'Data cleaning', 'NLP', 'Topic modeling', 'Data visualization'],
