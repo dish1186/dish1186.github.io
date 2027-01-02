@@ -431,7 +431,7 @@ if (document.documentElement.classList.contains("embed")) {
     "Life, sleep & motivation": "Life & sleep", "Injury, pain & illness": "Injury", "Weather & heat": "Weather" };
   const sh = document.createElement("div"); sh.className = "share";
   let x = 0;
-  sh.innerHTML = `<div class="cap">Share of the ${tot.toLocaleString()} messages that fit a topic (${Math.round(100 * tot / N)}% of all)</div>
+  sh.innerHTML = `<div class="cap">Share of the ${tot.toLocaleString()} messages that fit a topic, across all six forums (${Math.round(100 * tot / N)}% of all)</div>
     <div class="bar">${rows.map(([th, n]) => `<i data-theme="${th}" title="${th} · ${(100 * n / tot).toFixed(1)}%" style="flex:${n};background:${FAM[th][0]}"></i>`).join("")}</div>
     <div class="lab">${rows.map(([th, n]) => { const l = x; x += n / tot; return n / tot >= .07 ? `<span style="left:${(100 * l).toFixed(2)}%"><b>${short[th]}</b>${Math.round(100 * n / tot)}%</span>` : ""; }).join("")}</div>`;
   sh.addEventListener("mouseover", e => { const b = e.target.closest("[data-theme]"); hiTheme = b ? b.dataset.theme : null; hiTopic = null; draw(); });

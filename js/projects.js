@@ -9,13 +9,13 @@ export const projects = [
     title: 'Interface for the Polycene',
     year: '2026',
     context: 'Harvard MDE · STU 1231 Studio I, Project 1',
-    role: 'Solo: research, systems mapping, concept, physical/visual design, writing',
+    role: 'Speculative design · solo',
     duration: 'One-week sprint, Sept 2026',
     tags: ['systems mapping', 'speculative design', 'information design'],   // still used on the home list
     hideTags: true,
     skills: ['Design research', 'Systems mapping', 'Speculative design', 'Information design', 'Illustration', 'Writing'],
     tools: ['Figma'],
-    oneLiner: 'A speculative civic interface that makes the water, health and land costs of data centers physically tangible.',
+    oneLiner: 'A speculative civic interface that makes the water, health, and land costs of data centers physically tangible.',
     hero: 'assets/projects/polycene/hero.jpg',   // home-list image
     // overview screen: the finished boards, stacked
     gallery: [
@@ -55,14 +55,14 @@ export const projects = [
     title: 'Boiling Frogs',
     year: '2026',
     context: 'Harvard MDE Studio Project',
-    role: 'Co-design, scroll story build, data pipeline and sentiment analysis · team project',
+    role: 'Co-design, front-end build, and data analysis · team project',
     duration: 'Fall 2026',
     tags: ['data viz', 'scrollytelling', 'D3', 'AI auditing'],   // still used on the home list
     listTags: ['UI/UX', 'data viz', 'scrollytelling'],
     hideTags: true,
     skills: ['Interactive visualization', 'Scrollytelling', 'Web scraping', 'API data collection', 'Data cleaning', 'Data integration', 'NLP', 'Sentiment analysis', 'LLM evaluation'],
     tools: ['Python', 'pandas', 'D3.js', 'JavaScript', 'HTML', 'CSS', 'GitHub', 'Claude'],
-    oneLiner: 'A scroll story asking whether people react to bad air because it’s harmful, or because it’s unusual.',
+    oneLiner: 'A scroll story asking whether people react to bad air because it’s harmful, or because it’s unusual. Mostly, it’s because it’s unusual.',
     hero: 'assets/projects/moving-normal/hero.jpg',   // home-list image
     link: 'https://dish1186.github.io/studio-dataviz/',
     // overview screen: the visualizations and interactions, as screen recordings
@@ -72,7 +72,8 @@ export const projects = [
         'I co-designed and built the interactive scroll story, wrote the pipeline that gathers and combines ten years of air, news, search, and Reddit data, and ran and hand-checked the sentiment analysis.',
         'The charts below are the interactive pieces of the final story.',
       ] } },
-      { title: 'San Francisco air fence', label: 'San Francisco air, 2016–2026: what environmental sensors measured against what people saw, read and searched', src: 'work/boiling-frogs/fence.html?v=20261223d', kicker: 'San Francisco, 2016–Sep 2026', cap: 'This interactive visualizes PM2.5 levels from air sensors (OpenAQ), how hazy the sky looked (METAR airport visibility reports), the share of local news about air quality (Media Cloud), and searches for air purifiers (Google Trends). I made this early form exploration to get a feel for the combined data before designing the final charts.' },
+      { beat: { head: 'What we found', body: 'In 8 of 9 city pairs, the city whose worst week was more unusual for it talked about the air more. Bakersfield and Indianapolis both had a worst week of about 55 µg/m³ of PM2.5. For Indianapolis that was 4.4× a normal week, and air talk on its local Reddit jumped 9.5×. For Bakersfield it was 2.9× a normal week, and air talk jumped 4.8×.', stats: [['8 of 9', 'city pairs went the way we predicted'], ['9.5×', 'jump in air talk, Indianapolis'], ['4.8×', 'jump in air talk, Bakersfield']], source: 'Nine cities, one worst week each, so read this as a pattern, not a statistical test.' } },
+      { title: 'San Francisco air fence', label: 'San Francisco air, 2016–2026: what environmental sensors measured against what people saw, read, and searched', src: 'work/boiling-frogs/fence.html?v=20261223d', kicker: 'San Francisco, 2016–Sep 2026', cap: 'This interactive visualizes PM2.5 levels from air sensors (OpenAQ), how hazy the sky looked (METAR airport visibility reports), the share of local news about air quality (Media Cloud), and searches for air purifiers (Google Trends). I made this early form exploration to get a feel for the combined data before designing the final charts.' },
       { title: 'Tone stars, two cities side by side', label: 'Cities used to bad air quality talked about it differently from cities that aren’t', src: 'work/boiling-frogs/bf/stars.html?v=20261223z' },
       { title: 'How people talked: ridgelines', join: true, src: 'work/boiling-frogs/bf/viz.html?part=dens&v=20261223z' },
       { title: 'What people said: trembling quotes', label: 'Real Reddit comments from each city, colored by tone', src: 'work/boiling-frogs/bf/viz.html?part=quotes&v=20261223z' },
@@ -97,7 +98,7 @@ export const projects = [
     title: 'orb.it',
     year: '2026',
     context: 'Harvard MDE · STU 1231 Collaborative Design Engineering Studio I, Fall 2026',
-    role: 'Electronics, haptics, and data analysis · 3-person team with Kate Lee and Ishmam Ahmed',
+    role: 'Electronics, haptics, and data analysis · 3-person team',
     duration: 'Fall 2026 · field deployment Dec 4–8',
     link: 'https://orbitthearchive.vercel.app',
     linkLabel: 'View the team website',
@@ -220,7 +221,7 @@ export const projects = [
     title: 'Crowd Signal',
     year: '2026',
     context: 'MIT Computing Fabrics (3.173/373)',
-    role: 'Weaving, prototyping, and visuals · with Edwin (MIT)',
+    role: 'Weaving, prototyping, and visuals · 2-person team',
     duration: '~1 week, presented Dec 8, 2026',
     link: 'https://dish1186.github.io/computing-fabrics/live',
     linkLabel: 'Play with the live visuals',
@@ -459,7 +460,7 @@ export const projects = [
     title: 'E-Stim Clinician Database',
     year: '2026',
     context: 'Principles of Neuroengineering, final project',
-    role: 'UX / product design and research · 5-person team',
+    role: 'Product design · 5-person team',
     duration: 'Fall 2026 · concept and clickable prototype, not yet tested with clinicians',
     tags: ['UX', 'healthcare', 'research'],   // still used on the home list
     hideTags: true,
@@ -468,8 +469,15 @@ export const projects = [
     hero: 'assets/projects/estim-database/hero.jpg',   // home-list image
     // overview screen: the 13-screen prototype, as screen recordings (all numbers are simulated)
     gallery: [
+      { essay: { title: 'The problem', body: [
+        'Electrical stimulation can help nerves recover after surgery, and several trials say it works for ulnar nerve repair. But each trial used its own dose, timing, and outcome measures, so their results can’t be combined into one answer. Our team started out to design a better stimulator, and changed the brief to making cases comparable: one shared place where clinicians log every case the same way.',
+      ] } },
+      { essay: { title: 'What I did', body: [
+        'I designed all of the screens and flows and built the 13-screen clickable prototype shown below. I also helped with the research behind it.',
+      ] } },
+      { section: 'The prototype' },
       { title: 'Upload a case', img: 'assets/projects/estim-database/gifs/upload.gif', kicker: 'Core flow', cap: 'Six short steps (patient, injury, surgery, e-stim dose, outcomes, review) so every clinic records a case the same way.' },
-      { title: 'Explore the data', img: 'assets/projects/estim-database/gifs/explore.gif', kicker: 'Explore the data', cap: 'Overview charts of what is in the database: recovery over time, injury and repair types, dose spread. All numbers are simulated.', half: true },
+      { title: 'Explore the data', img: 'assets/projects/estim-database/gifs/explore.gif', kicker: 'Explore the data', cap: 'Overview charts of what is in the database: recovery over time, injury and repair types, and dose spread. All numbers are simulated.', half: true },
       { title: 'Look for patterns', img: 'assets/projects/estim-database/gifs/patterns.gif', kicker: 'Look for patterns', cap: 'Scatter plots of dose against outcome, plus bias checks and where cases come from.', half: true },
       { title: 'Search and case detail', img: 'assets/projects/estim-database/gifs/search.gif', kicker: 'Search → case detail', cap: 'Filter by any form field, scan the results, then open one case with every field and its outcomes over time.' },
       { title: 'Clinician sign-up', img: 'assets/projects/estim-database/gifs/onboarding.gif', kicker: 'Clinician sign-up', cap: 'Clinicians are verified before they can upload, and agree to share de-identified records only.', half: true },
@@ -480,7 +488,7 @@ export const projects = [
     notes: [
       ['Hook', 'Six of eight trials say e-stim helps nerve repair, yet nobody can combine them.'],
       ['Reframe', 'From “build a better stimulator” to “make trials comparable”: 7 trials, 229 patients, a 10× spread in dose, no pooled analysis.'],
-      ['Prototype', 'A 13-screen clinician prototype with simulated data. [[Screens.]]'],
+      ['Prototype', 'A 13-screen clinician prototype with simulated data.'],
       ['Honest scope', 'Concept and clickable prototype; not tested with clinicians.'],
     ],
   },
@@ -489,7 +497,7 @@ export const projects = [
     title: 'XCoaching',
     year: '2026',
     context: 'Freelance website for Xian Shively, a post-collegiate distance-running coach',
-    role: 'Front-end web design (solo)',
+    role: 'Front-end web design · solo',
     duration: 'About a month, 2026',
     link: 'https://dish1186.github.io/xcoaching/',
     linkLabel: 'See the site preview',
@@ -543,7 +551,7 @@ export const projects = [
     hero: 'assets/projects/runner-map/hero.jpg',   // home-list image
     // overview screen: the finished visualizations only; the story lives in work/runner-map/story.html
     gallery: [
-      { title: 'What runners talk about', label: 'What runners talk about', src: 'work/runner-map/index.html?embed=1&v=20261222p' },
+      { title: 'What runners talk about', label: 'What runners talk about', src: 'work/runner-map/index.html?embed=1&v=20270101a' },
       { title: 'Current running tech that measures effort', src: 'work/runner-map/viz.html?part=measure&v=20261222p' },
       { title: 'Top complaints about the two best effort proxies', src: 'work/runner-map/viz.html?part=shadows&v=20261222p' },
     ],
@@ -558,7 +566,7 @@ export const projects = [
     title: 'Tangent',
     year: '2025',
     context: 'Personal project',
-    role: 'Solo',
+    role: 'Material and object design · solo',
     duration: '2025 · material speculation',
     tags: ['material speculation', 'somatic object'],   // still used on the home list
     hideTags: true,
@@ -576,7 +584,7 @@ export const projects = [
     title: 'CerviCinch',
     year: '2022',
     context: 'UT Austin BME senior design',
-    role: 'Team lead: research, design, CAD, prototyping, silicone molding and testing · team of 5',
+    role: 'Team lead · 5-person team',
     duration: '2022 · working prototype',
     tags: ['medical engineering', 'women’s health'],   // still used on the home list
     hideTags: true,
@@ -592,8 +600,8 @@ export const projects = [
       { title: 'Final working prototype', img: 'assets/projects/cervicinch/prototype.jpg', kicker: 'Working prototype · photo', cap: 'The final 3D-printed prototype, tested on a cervix model.', half: true },
       { essay: { title: 'My part', body: [
         'I led the team of five and worked on every stage: need-finding on short cervix and cerclage alternatives, clinician interviews, and design requirements and specifications.',
-        'Design and build: concept sketches, the buckle mechanism, tape design and material selection, CAD, 3D printing, silicone mold fabrication and physical prototypes.',
-        'Testing and delivery: bench tests on the cervix model, and helping with animal testing, rheological testing and slip testing. Plus FDA pathway research, renders, and the final report and presentation.',
+        'Design and build: concept sketches, the buckle mechanism, tape design and material selection, CAD, 3D printing, silicone mold fabrication, and physical prototypes.',
+        'Testing and delivery: bench tests on the cervix model, and helping with animal testing, rheological testing, and slip testing. Plus FDA pathway research, renders, and the final report and presentation.',
       ] } },
     ],
     sections: [],
@@ -603,7 +611,7 @@ export const projects = [
     title: 'WiredHug',
     year: '2021',
     context: 'UT Austin BME senior design',
-    role: 'Team lead: research, concept, pneumatic and electronics design, illustration · team of 5',
+    role: 'Team lead · 5-person team',
     duration: '2021 · conceptual design',
     tags: ['neuro-inclusive design', 'soft wearable'],   // still used on the home list
     hideTags: true,
@@ -616,12 +624,12 @@ export const projects = [
         title: 'Problem and context',
         body: [
           'Children with autism spectrum disorder (ASD) often experience sensory overload, especially in classroom settings. Deep pressure therapy helps them regulate their emotions.',
-          'Current solutions, like weighted vests, blankets and caregiver-led massage, are static, inconsistent or time-intensive. WiredHug automates that support so it is the same every time.',
+          'Current solutions, like weighted vests, blankets, and caregiver-led massage, are static, inconsistent, or time-intensive. WiredHug automates that support so it is the same every time.',
         ],
       } },
       { title: 'How it works', img: 'assets/projects/wiredhug/diagramgroup.jpg', kicker: 'How it works', cap: '14 inflatable bladders with pneumatic tubes routed through the garment. One microcontroller drives 14 solenoid valves, and an emergency stop glows when the sweater is on.' },
       { essay: { title: 'My part', body: [
-        'A conceptual design, not built. I led the team of five and worked across it: research on deep-pressure therapy and sensory overload, and interviews with teachers, parents and occupational therapists.',
+        'A conceptual design, not built. I led the team of five and worked across it: research on deep-pressure therapy and sensory overload, and interviews with teachers, parents, and occupational therapists.',
         'Design: the garment, the layout of the 14 bladders, the pneumatics (tubing, pump, solenoid valves), the electronics and emergency stop, and the logic for programmable inflation patterns. Also how it would be sewn, and how it would be pressure- and safety-tested.',
         'The illustrations and diagrams, and the final report and presentation.',
       ] } },
@@ -633,15 +641,15 @@ export const projects = [
     title: 'Solex',
     year: '2021',
     context: 'UT Austin BME Design',
-    role: 'Solo: research, industrial design, CAD, UI/UX and illustration',
+    role: 'Industrial and UI design · solo',
     duration: '2021 · conceptual design, device and app',
     tags: ['emotional interaction', 'modular design', 'UI/UX'],   // still used on the home list
     hideTags: true,
     skills: ['Industrial design', 'CAD', 'Rendering', 'UI/UX design', 'User research', 'Illustration'],
-    oneLiner: 'A modular UV detector and companion app that use form, interaction and a playful illustrated language to make sun care approachable.',
+    oneLiner: 'A modular UV detector and companion app that use form, interaction, and a playful illustrated language to make sun care approachable.',
     hero: 'assets/projects/solex/group.jpg',
     gallery: [
-      { title: 'Solex modules', img: 'assets/projects/solex/group.jpg', kicker: 'Modular system', cap: 'One UV-sensing core with a clip, a carabiner case and a watch band.' },
+      { title: 'Solex modules', img: 'assets/projects/solex/group.jpg', kicker: 'Modular system', cap: 'One UV-sensing core with a clip, a carabiner case, and a watch band.' },
       { title: 'Three ways to wear it', img: 'assets/projects/solex/diagram.jpg', kicker: 'Wear it your way', cap: 'Clip it to a hat, hang it from a belt loop, or wear it as a watch.', half: true },
       { title: 'Device UI', img: 'assets/projects/solex/ui.jpg', kicker: 'Device UI', cap: 'Illustrated screens on the device, including time before you need to reapply SPF.', half: true },
       { title: 'App mockups', img: 'assets/projects/solex/app.jpg', kicker: 'App', cap: 'The companion app: daily UV levels, a reapply timer, and a profile with skin tone.' },
@@ -652,16 +660,16 @@ export const projects = [
     id: 'fine-arts',
     title: 'Fine Arts',
     year: '',
-    context: 'Personal practice: painting, ceramics and weaving',
-    role: 'Solo',
+    context: 'Personal practice: painting, ceramics, and weaving',
+    role: 'Artist · solo',
     duration: '2023–2025 · ongoing',
     tags: ['painting', 'ceramics', 'craft'],   // still used on the home list
     hideTags: true,
     skills: ['Oil painting', 'Figure painting', 'Graphite and ink', 'Ceramics', 'Basket weaving', 'Fiber weaving'],
-    oneLiner: 'Figure paintings, ceramics and woven vessels: the hands-on practice behind my design work on the body.',
+    oneLiner: 'Figure paintings, ceramics, and woven vessels: the hands-on practice behind my design work on the body.',
     hero: 'assets/projects/fine-arts/soma-painting.jpg',
     gallery: [
-      { title: 'Emotional Cartography', img: 'assets/projects/fine-arts/soma-painting.jpg', kicker: 'Emotional Cartography · oil on canvas, 27.5 × 13.5 in, 2025', cap: 'A map of where specific emotions exert their spheres of influence in my body, overlaid with the vagus nerve: the main nerve between brain and body, which governs rest, regulation and recovery.' },
+      { title: 'Emotional Cartography', img: 'assets/projects/fine-arts/soma-painting.jpg', kicker: 'Emotional Cartography · oil on canvas, 27.5 × 13.5 in, 2025', cap: 'A map of where specific emotions exert their spheres of influence in my body, overlaid with the vagus nerve: the main nerve between brain and body, which governs rest, regulation, and recovery.' },
       { title: 'Seated figure', img: 'assets/projects/fine-arts/seated-figure.jpg', kicker: 'Figure painting', cap: 'From a series exploring 3D form in 2D media. Oil, 2023–2025.', half: true },
       { title: 'Standing figure', img: 'assets/projects/fine-arts/standing-figure.jpg', kicker: 'Figure painting', cap: 'From a series exploring 3D form in 2D media. Oil, 2023–2025.', half: true },
       { title: 'Two figures', img: 'assets/projects/fine-arts/two-figures.jpg', kicker: 'Figure painting', cap: 'From a series exploring 3D form in 2D media. Oil, 2023–2025.', half: true },

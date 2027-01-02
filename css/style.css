@@ -16,7 +16,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   background: var(--paper);
   color: var(--ink);
@@ -184,10 +184,9 @@ img { max-width: 100%; display: block; }
 .case__gallery--pairs .case__viz--half { grid-column: auto; }
 .case__viz--half img { width: 100%; max-height: none; }
 @media (max-width: 720px) { .case__gallery--pairs .case__viz--half { grid-column: 1 / -1; } }
-.case__cta { text-align: center; }
+.case__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .case__viz img { display: block; margin: 0 auto; max-width: 100%; max-height: 92vh; width: auto; height: auto; cursor: zoom-in; }
 .case__viz iframe { display: block; width: 100%; height: 60vw; border: 0; }
-.case__cta a + a { margin-left: 12px; }
 .case__cta a.alt { border-color: var(--muted); color: var(--muted); }
 .case__cta a.alt:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .case__viz h3 { font: 500 clamp(24px, 2.6vw, 38px)/1.1 var(--sans); letter-spacing: -0.02em; margin-bottom: 18px; }
@@ -399,3 +398,21 @@ img { max-width: 100%; display: block; }
 .case__sechead span { color: var(--muted); margin-right: 14px; }
 .case__gallery--pairs .case__viz--half.case__video { align-self: center; }
 .case__viz--half iframe { height: auto; }
+
+/* ---- shared fixes from the Jan 2027 portfolio review ---- */
+/* visible keyboard focus on the grainy paper */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.case__cta a:focus-visible, .case__live:focus-visible { outline-offset: 4px; }
+/* half-width boards fill their cell so captions line up under the image (the old rule lost to .case__viz img) */
+.case__viz.case__viz--half img { width: 100%; max-height: 80vh; object-fit: contain; object-position: left top; margin: 0; }
+/* pause/play for looping GIFs and clips */
+.case__motion { position: relative; display: block; width: fit-content; max-width: 100%; margin: 0 auto; }
+.case__viz--half .case__motion, .case__heropair .case__motion, .case__clips .case__motion { width: 100%; margin: 0; }
+.case__motion > a, .case__motion > video { display: block; }
+.case__motionbtn { position: absolute; right: 10px; top: 10px; z-index: 3; font: 700 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--paper); background: rgba(22, 22, 22, .72); border: 0; padding: 8px 10px; cursor: pointer; }
+.case__motionbtn:hover { background: var(--ink); }
+.case__still { display: block; max-width: 100%; height: auto; }
+/* GIFs now ship as looping MP4s (same file name, .mp4 + -poster.jpg); drawn like the GIF images were */
+.case__viz video.case__gifclip { display: block; margin: 0 auto; max-width: 100%; max-height: 92vh; width: auto; height: auto; box-shadow: 0 0 0 1px rgba(0,0,0,.12); background: #fff; }
+.case__viz--half video.case__gifclip { width: 100%; max-height: 80vh; object-fit: contain; }
+.case__viz--bare video.case__gifclip { box-shadow: none; background: transparent; }
